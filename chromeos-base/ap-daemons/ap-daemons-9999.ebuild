@@ -68,6 +68,9 @@ src_install() {
 
 	insinto /etc
 	doins "${S}"/gcd/apkeys.default
+
+	insinto /etc/init
+	doins "${S}"/init/*
 }
 
 src_test() {
