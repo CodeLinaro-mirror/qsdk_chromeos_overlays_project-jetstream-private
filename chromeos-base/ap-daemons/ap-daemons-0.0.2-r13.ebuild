@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("572b0f7777f23be66d7d9cb459dd326d350cf76d" "d16d5700f1acea3347882c9e50c755defd2a7261")
-CROS_WORKON_TREE=("b5b7bf2db1db7fb260346b36d18e0962a9e9276e" "980ac32ae5349ba55a2e5143e5b36b1e52b878ae")
+CROS_WORKON_COMMIT=("572b0f7777f23be66d7d9cb459dd326d350cf76d" "9c1e0823aa465b75436289d8a00c28e31e1ee4cd")
+CROS_WORKON_TREE=("b5b7bf2db1db7fb260346b36d18e0962a9e9276e" "b75e4eecac6e58504da23a38869a8c1a960b12c3")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -70,6 +70,9 @@ src_install() {
 
 	insinto /etc
 	doins "${S}"/gcd/apkeys.default
+
+	insinto /etc/init
+	doins "${S}"/init/*
 }
 
 src_test() {
