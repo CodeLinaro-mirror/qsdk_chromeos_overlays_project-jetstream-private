@@ -62,6 +62,7 @@ src_install() {
 	dosbin "${OUT}"/gmond
 
 	dosbin "${OUT}"/ap-controller
+	dosbin "${OUT}"/ap-monitor
 
 	exeinto /usr/www/cgi-bin
 	doexe "${S}"/www/cgi-bin/*.cgi
