@@ -13,6 +13,7 @@ KEYWORDS="*"
 IUSE="rebooter"
 
 RDEPEND="
+	app-arch/gzip
 	chromeos-base/ap-daemons
 	chromeos-base/feedback
 	rebooter? ( chromeos-base/rebooter )
