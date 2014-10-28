@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("d3db6fc64f4ab08a672585c6e8774c7506da9ef7" "cd1ae55b745ca439a31a9be110b468736998863f")
-CROS_WORKON_TREE=("84769d8485adfbf58fe6bc5825421bb00d991fe5" "cb1d4f57eb3b5fae25b9c5c80b4d72479a95516c")
+CROS_WORKON_COMMIT=("d3db6fc64f4ab08a672585c6e8774c7506da9ef7" "3d0794c92fb72abeaef4796c913e4b96873d0cf8")
+CROS_WORKON_TREE=("84769d8485adfbf58fe6bc5825421bb00d991fe5" "31a08ad705357f0ebd55b5c3ae386002653d394b")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -64,6 +64,7 @@ src_install() {
 	dosbin "${OUT}"/gmond
 
 	dosbin "${OUT}"/ap-controller
+	dosbin "${OUT}"/ap-monitor
 
 	exeinto /usr/www/cgi-bin
 	doexe "${S}"/www/cgi-bin/*.cgi
