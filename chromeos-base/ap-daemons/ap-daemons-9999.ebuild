@@ -59,7 +59,6 @@ src_install() {
 	dosbin "${OUT}"/gcd
 	dosbin "${OUT}"/gcmd
 	dosbin "${OUT}"/gctl
-	dosbin "${OUT}"/gmond
 
 	dosbin "${OUT}"/ap-controller
 	dosbin "${OUT}"/ap-monitor
