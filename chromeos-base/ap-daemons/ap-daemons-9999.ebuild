@@ -29,7 +29,7 @@ inherit cros-workon platform
 LICENSE="BSD-Google"
 SLOT="0"
 KEYWORDS="~*"
-IUSE="test"
+IUSE="test ap-init-ng"
 
 RDEPEND="
 	chromeos-base/libchromeos
@@ -71,6 +71,10 @@ src_install() {
 
 	insinto /etc/init
 	doins "${S}"/init/*
+
+	if use ap-init-ng; then
+		doins "${S}"/init-ng/*
+	fi
 }
 
 src_test() {
