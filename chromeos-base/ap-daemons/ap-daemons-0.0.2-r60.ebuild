@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("9a3626a505970f874cff6566c5d893e742a94b6d" "015b4153cd80dcefead8030e4b69fd8fe44e12c8")
-CROS_WORKON_TREE=("cc777828bf168b60d6ea078fd3128ebfdf103ad5" "fe922069263c6d4ee7d8e35752f2c0ce78ee3626")
+CROS_WORKON_COMMIT=("5405a9db946726d0633c4e4b7161e4a01a2c8b9f" "d01d9653bed84b5134d57da1bed2ab3e9d613a55")
+CROS_WORKON_TREE=("a32d1375ab07b4cfc5bb29179ca832d34dd580a2" "4beb2b04ba394dbad51d5b0d570d2d241c47256e")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -31,7 +31,7 @@ inherit cros-workon platform
 LICENSE="BSD-Google"
 SLOT="0"
 KEYWORDS="*"
-IUSE="test"
+IUSE="test ap-init-ng"
 
 RDEPEND="
 	chromeos-base/libchromeos
@@ -73,6 +73,10 @@ src_install() {
 
 	insinto /etc/init
 	doins "${S}"/init/*
+
+	if use ap-init-ng; then
+		doins "${S}"/init-ng/*
+	fi
 }
 
 src_test() {
