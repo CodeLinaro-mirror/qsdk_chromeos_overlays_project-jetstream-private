@@ -2,6 +2,9 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+lighttpd ALL = NOPASSWD: /sbin/reboot
 lighttpd ALL = NOPASSWD: /usr/bin/update_engine_client
+lighttpd ALL = NOPASSWD: /usr/sbin/factory_reset
 lighttpd ALL = NOPASSWD: /usr/sbin/gctl
 lighttpd ALL = NOPASSWD: /usr/sbin/send-feedback
+
