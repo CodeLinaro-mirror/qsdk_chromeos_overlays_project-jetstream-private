@@ -1,0 +1,51 @@
+From: Toshi Kikuchi <toshik@chromium.org>
+
+This patch fixes build issues with NART-CART-GOOG-Brillo-Release.
+
+--- a/devlib/makefile_qc98xx.ap
++++ b/devlib/makefile_qc98xx.ap
+@@ -85,15 +85,18 @@ SRCS =  Qc98xxEepromPrint.c \
+         mCal98xx.c \
+         Compress.c
+ 
+-LDFLAGS	:= -shared -L$(ART_ROOT)/libtlv/libtlvutil/Linux/ -L$(ART_ROOT)/libtlv/outputTemplate/Linux \
++LDFLAGS	+= -shared
++LDLIBS	+= -L$(ART_ROOT)/libtlv/libtlvutil/Linux/ -L$(ART_ROOT)/libtlv/outputTemplate/Linux \
+ 		-ltlvutil -ltlvtemplate -lrt
+ USE_NETLINK=1
+ #ifeq ($(USE_NETLINK),1)
+-CFLAGS += -I$(STAGING_DIR)/usr/include/libnl3 -DUSE_NETLINK
+-#LDFLAGS += -lnl-3 -lnl-genl-3
+-#LDFLAGS += -L$(STAGING_DIR)/usr/lib -lnl-3 -lnl-genl-3
+-LDFLAGS += -L$(STAGING_DIR)/usr/lib/libnl3 -lnl-3 -lnl-genl-3
+-#LIBADD += -L$(ART_ROOT)/libnlx.a
++CFLAGS += -DUSE_NETLINK
++PKG_CONFIG ?= pkg-config
++PC_DEPS = libnl-3.0 libnl-genl-3.0
++PC_CFLAGS := $(shell $(PKG_CONFIG) --cflags $(PC_DEPS))
++PC_LIBS := $(shell $(PKG_CONFIG) --libs $(PC_DEPS))
++CFLAGS += $(PC_CFLAGS)
++LDLIBS += $(PC_LIBS)
+ SRCS  += os_if_nl.c
+ 
+ #else
+@@ -107,7 +110,7 @@ LIB 	:= $(OUTPUT_DIR)/libqc98xx.so
+ all: $(LIB)
+ 
+ $(LIB): $(OUTPUT_DIR) $(OBJS)
+-	$(LD) -o $@ $(OBJS) $(LDFLAGS)
++	$(LD) $(LDFLAGS) -o $@ $(OBJS) $(LDLIBS)
+ 
+ dirs:
+ 	mkdir -p $(OUTPUT_DIR)
+--- a/libtlv/outputTemplate/makefile.ap
++++ b/libtlv/outputTemplate/makefile.ap
+@@ -23,7 +23,7 @@ all: dirs $(GENOUTTEMPLATE)
+ dirs:
+ 	mkdir -p $(OUTPUT_DIR)
+ 
+-$(GENOUTTEMPLATE): $(OUTPUT_DIR) $(OBJS_GENTEMPSEQ)
++$(GENOUTTEMPLATE): $(OBJS_GENTEMPSEQ)
+ 	$(LD) $(LDFLAGS) -o $@ $(OBJS_GENTEMPSEQ)
+ 
+ $(OUTPUT_DIR)/%.o : %.c
