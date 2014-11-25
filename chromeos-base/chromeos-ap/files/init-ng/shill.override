@@ -1,0 +1,1 @@
+env BLACKLISTED_DEVICES=eth1,wifi0,wifi1,wifi0_pub,wifi1_pub,br-lan,br-pub,qca-nss-dev0
