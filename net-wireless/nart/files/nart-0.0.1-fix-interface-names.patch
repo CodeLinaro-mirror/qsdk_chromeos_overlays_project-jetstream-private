@@ -1,0 +1,17 @@
+--- a/devlib/DEV_common/tlvCmd_if.c	2014-11-26 08:55:05.914873093 -0800
++++ b/devlib/DEV_common/tlvCmd_if.c	2014-11-26 08:56:52.536003383 -0800
+@@ -633,11 +633,11 @@
+ #ifdef USE_NETLINK
+ 
+ 	    if (pcie==0)
+-            errorNo = cmd_init("wlan0",receiveCmdReturn);
++            errorNo = cmd_init("wifi0",receiveCmdReturn);
+ 	    else if(pcie==1)
+-    	    errorNo = cmd_init("wlan1",receiveCmdReturn);
++    	    errorNo = cmd_init("wifi1",receiveCmdReturn);
+ 	    else if(pcie==2)
+-    	    errorNo = cmd_init("wlan2",receiveCmdReturn);
++    	    errorNo = cmd_init("wifi2",receiveCmdReturn);
+ #else
+ 	    if (pcie==0)
+             errorNo = cmd_init("wifi0",receiveCmdReturn);

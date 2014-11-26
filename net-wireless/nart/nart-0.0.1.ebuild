@@ -38,6 +38,7 @@ src_prepare() {
 	epatch "${FILESDIR}/${P}-fix-build.patch"
 	epatch "${FILESDIR}/${P}-fix-cal-2p-build.patch"
 	epatch "${FILESDIR}/${P}-fix-write-to-vpd.patch"
+	epatch "${FILESDIR}/${P}-fix-interface-names.patch"
 }
 
 src_configure() {
