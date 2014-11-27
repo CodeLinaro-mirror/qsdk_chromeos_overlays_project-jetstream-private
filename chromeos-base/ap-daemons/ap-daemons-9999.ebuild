@@ -62,6 +62,7 @@ src_install() {
 
 	dosbin "${OUT}"/ap-controller
 	dosbin "${OUT}"/ap-monitor
+	dosbin "${OUT}"/default_config_builder
 	dosbin "${OUT}"/logos
 
 	exeinto /usr/www/cgi-bin
