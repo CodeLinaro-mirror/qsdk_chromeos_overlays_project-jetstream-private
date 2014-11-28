@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("e9e1317b2f6656007f2d24ef1270e35508646472" "3c56b068f1d615fa170b658650dfba0114eed58f")
-CROS_WORKON_TREE=("50546687f61673c37161924ccb4da4aad69963d1" "826ff59e7538abf33933806bdac020bcc33f92da")
+CROS_WORKON_COMMIT=("e9e1317b2f6656007f2d24ef1270e35508646472" "e1fe3ad966fe36e44f8b0eef3d4ac586c7c6d465")
+CROS_WORKON_TREE=("50546687f61673c37161924ccb4da4aad69963d1" "eb72f7c81a0eb6c05d7dffd602eab40671435703")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -64,6 +64,7 @@ src_install() {
 
 	dosbin "${OUT}"/ap-controller
 	dosbin "${OUT}"/ap-monitor
+	dosbin "${OUT}"/default_config_builder
 	dosbin "${OUT}"/logos
 
 	exeinto /usr/www/cgi-bin
