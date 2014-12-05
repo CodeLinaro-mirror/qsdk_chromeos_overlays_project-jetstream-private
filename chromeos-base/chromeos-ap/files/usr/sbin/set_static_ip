@@ -1,0 +1,97 @@
+#!/bin/sh
+# Copyright (c) 2014 The Chromium OS Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+#
+# Set Static IP
+
+FLAGS_HELP="Usage:
+
+  $(basename $0)
+
+or
+
+  $(basename $0) [interface] <address>"
+
+FLIMFLAM=org.chromium.flimflam
+IMANAGER="${FLIMFLAM}.Manager"
+ISERVICE="${FLIMFLAM}.Service"
+IIPCONFIG="${FLIMFLAM}.IPConfig"
+PROPERTY_NAME_SERVICES=Services
+PROPERTY_NAME_ADDRESS=StaticIP.Address
+
+usage() {
+  echo "Invalid invocation: $*"
+  echo
+  echo $FLAGS_HELP
+  exit 1
+}
+
+dbus () {
+  local obj="$1"
+  local meth="$2"
+  shift 2
+
+  dbus-send --system --print-reply --fixed --dest="${FLIMFLAM}" "${obj}" "${meth}" "$@"
+}
+
+get_property () {
+  dbus "$1" "$2.GetProperties" | sed -n "/$3[/ ]/s/.* //p"
+}
+
+get_manager_property () {
+  get_property / "${IMANAGER}" "$1"
+}
+
+get_service_property () {
+  get_property "$1" "${ISERVICE}" "$2"
+}
+
+set_service_property () {
+  dbus "$1" "${ISERVICE}.SetProperty" string:"$2" "variant:string:$3"
+}
+
+refresh_ipconfig () {
+  dbus "$1" "${IIPCONFIG}.Refresh"
+}
+
+find_ethernet_services () {
+  for service in $(get_manager_property "${PROPERTY_NAME_SERVICES}"); do
+    if [ "$(get_service_property "${service}" Type)" = ethernet ] ; then
+      echo "$service"
+    fi
+  done
+}
+
+find_service_by_device () {
+  for service in $(get_manager_property "${PROPERTY_NAME_SERVICES}"); do
+    if [ "$(get_service_property "${service}" Device)" = "/device/$1" ] ; then
+      echo "$service"
+    fi
+  done
+}
+
+main () {
+  local interface
+  local address
+  if [ -z "$1" ] ; then
+    usage
+  fi
+
+  if [ -n "$2" ] ; then
+    service=$(find_service_by_device "$1")
+    address="$2"
+  else
+    address="$1"
+    service="$(find_ethernet_services | head -1)"
+  fi
+
+  if [ -z "$service" ] ; then
+    echo "Could not find Ethernet interface"
+    return
+  fi
+  set_service_property "$service" "$PROPERTY_NAME_ADDRESS" "$address"
+  refresh_ipconfig $(get_service_property "$service" ipconfig)
+}
+
+main "$@"
