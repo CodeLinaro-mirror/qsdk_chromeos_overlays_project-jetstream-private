@@ -38,6 +38,7 @@ src_prepare() {
 	epatch "${FILESDIR}/${P}-fix-build.patch"
 	epatch "${FILESDIR}/${P}-fix-write-to-vpd.patch"
 	epatch "${FILESDIR}/${P}-fix-interface-names.patch"
+	epatch "${FILESDIR}/${P}-fix-read-from-vpd.patch"
 }
 
 src_configure() {
@@ -46,8 +47,7 @@ src_configure() {
 
 src_compile() {
  	emake -f makefile.nart all \
-		AKRONITE=1 GDB=1 ART_ROOT="${S}" WORKAREA="${S}" TOOL_PREFIX=${CHOST}- \
-		STAGING_DIR=${ROOT}
+		AKRONITE=1 GDB=1 ART_ROOT="${S}" WORKAREA="${S}"
 }
 
 src_install() {
