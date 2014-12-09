@@ -11,14 +11,15 @@ FLAGS_HELP="Usage:
 
 or
 
-  $(basename $0) [interface] <address>"
+  $(basename $0) [interface] get|default|<address>"
 
 FLIMFLAM=org.chromium.flimflam
 IMANAGER="${FLIMFLAM}.Manager"
 ISERVICE="${FLIMFLAM}.Service"
-IIPCONFIG="${FLIMFLAM}.IPConfig"
-PROPERTY_NAME_SERVICES=Services
+PROPERTY_NAME_DEVICES=ServiceCompleteList
+PROPERTY_NAME_SERVICES=ServiceCompleteList
 PROPERTY_NAME_ADDRESS=StaticIP.Address
+PROPERTY_NAME_PREFIX=StaticIP.Prefixlen
 
 usage() {
   echo "Invalid invocation: $*"
@@ -32,7 +33,8 @@ dbus () {
   local meth="$2"
   shift 2
 
-  dbus-send --system --print-reply --fixed --dest="${FLIMFLAM}" "${obj}" "${meth}" "$@"
+  dbus-send --system --print-reply --fixed --dest="${FLIMFLAM}" "${obj}" \
+      "${meth}" "$@"
 }
 
 get_property () {
@@ -47,12 +49,39 @@ get_service_property () {
   get_property "$1" "${ISERVICE}" "$2"
 }
 
-set_service_property () {
-  dbus "$1" "${ISERVICE}.SetProperty" string:"$2" "variant:string:$3"
+connect_service() {
+  dbus "$1" "${ISERVICE}.Connect"
 }
 
-refresh_ipconfig () {
-  dbus "$1" "${IIPCONFIG}.Refresh"
+disconnect_service() {
+  dbus "$1" "${ISERVICE}.Disconnect"
+}
+
+set_service_property () {
+  local type=${4-string}
+  dbus "$1" "${ISERVICE}.SetProperty" string:"$2" "variant:${type}:$3"
+}
+
+clear_service_property () {
+  dbus "$1" "${ISERVICE}.ClearProperty" string:"$2"
+}
+
+set_static_ip () {
+  local service="$1"
+  local slash_position=$(expr index "$2" /)
+  local address
+  local prefix
+
+  if [ "$slash_position" = "0" ] ; then
+    address="$2"
+    prefix=24
+    echo "Using default address prefix $prefix"
+  else
+    address=$(expr substr "$2" 1 $(expr "$slash_position" - 1))
+    prefix=$(expr substr "$2" $(expr "$slash_position" + 1) 3)
+  fi
+  set_service_property "$service" "$PROPERTY_NAME_ADDRESS" "$address"
+  set_service_property "$service" "$PROPERTY_NAME_PREFIX" "$prefix" int32
 }
 
 find_ethernet_services () {
@@ -90,8 +119,23 @@ main () {
     echo "Could not find Ethernet interface"
     return
   fi
-  set_service_property "$service" "$PROPERTY_NAME_ADDRESS" "$address"
-  refresh_ipconfig $(get_service_property "$service" ipconfig)
+
+  if [ "$address" = "get" ] ; then
+    address="$(get_service_property "$service" "$PROPERTY_NAME_ADDRESS")"
+    if [ -n "$address" ] ; then
+      echo "Static address is $address"
+    else
+      echo "Static address is not configured"
+    fi
+    return
+  elif [ "$address" = "default" ] ; then
+    clear_service_property "$service" "$PROPERTY_NAME_ADDRESS"
+    clear_service_property "$service" "$PROPERTY_NAME_PREFIX"
+  else
+    set_static_ip "$service" "$address"
+  fi
+  disconnect_service "$service"
+  connect_service "$service"
 }
 
 main "$@"
