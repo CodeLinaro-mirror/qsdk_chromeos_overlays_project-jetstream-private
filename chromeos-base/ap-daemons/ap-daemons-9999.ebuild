@@ -42,6 +42,7 @@ RDEPEND="
 	dev-libs/openssl
 	dev-libs/protobuf
 	net-misc/curl
+	net-misc/socat
 	sys-apps/dbus
 	sys-apps/iproute2
 	"
@@ -66,6 +67,8 @@ src_install() {
 	dosbin "${OUT}"/ap-monitor
 	dosbin "${OUT}"/logos
 	dosbin "${OUT}"/upload_logs
+
+	dosbin "${OUT}"/boostd
 
 	exeinto /usr/www/cgi-bin
 	doexe "${S}"/www/cgi-bin/*.cgi
