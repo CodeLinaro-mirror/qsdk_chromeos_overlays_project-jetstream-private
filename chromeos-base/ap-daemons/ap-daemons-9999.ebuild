@@ -35,6 +35,7 @@ RDEPEND="
 	chromeos-base/libchromeos
 	dev-cpp/gflags
 	dev-cpp/glog
+	dev-libs/glib
 	dev-libs/jsoncpp
 	dev-libs/libnl
 	dev-libs/openssl
@@ -64,6 +65,7 @@ src_install() {
 	dosbin "${OUT}"/ap-monitor
 	dosbin "${OUT}"/default_config_builder
 	dosbin "${OUT}"/logos
+	dosbin "${OUT}"/upload_logs
 
 	exeinto /usr/www/cgi-bin
 	doexe "${S}"/www/cgi-bin/*.cgi
