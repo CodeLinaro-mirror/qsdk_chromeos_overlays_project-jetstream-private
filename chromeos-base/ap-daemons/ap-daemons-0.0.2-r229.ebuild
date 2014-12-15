@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("c95cacaa4b52c6a8fdaa870d66d5eef5d67c7e05" "670b9714ae38955dab07617136bd2a8496deabf6")
-CROS_WORKON_TREE=("6fa54d71960ae77852b01af726fc193d7ac979d8" "19c75f91058c1374237ca9fa8342d7c23fe798a8")
+CROS_WORKON_COMMIT=("32cfa166d19a04d90029f9804a7381632352a322" "f93fd88f34094cfc8dcf4a98ccafe0bf49e67188")
+CROS_WORKON_TREE=("b47f42e6f82f5ce2d4e56df82e67410213863cff" "360188585831b12b6125044daecadf714faf4adb")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -37,6 +37,7 @@ RDEPEND="
 	chromeos-base/libchromeos
 	dev-cpp/gflags
 	dev-cpp/glog
+	dev-libs/glib
 	dev-libs/jsoncpp
 	dev-libs/libnl
 	dev-libs/openssl
@@ -66,6 +67,7 @@ src_install() {
 	dosbin "${OUT}"/ap-monitor
 	dosbin "${OUT}"/default_config_builder
 	dosbin "${OUT}"/logos
+	dosbin "${OUT}"/upload_logs
 
 	exeinto /usr/www/cgi-bin
 	doexe "${S}"/www/cgi-bin/*.cgi
