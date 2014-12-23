@@ -61,6 +61,10 @@ src_install() {
 	dosbin "${OUT}"/gcmd
 	dosbin "${OUT}"/gctl
 
+	if use ap-init-ng; then
+		dosbin "${OUT}"/ap-configure
+	fi
+
 	dosbin "${OUT}"/ap-controller
 	dosbin "${OUT}"/ap-monitor
 	dosbin "${OUT}"/default_config_builder
