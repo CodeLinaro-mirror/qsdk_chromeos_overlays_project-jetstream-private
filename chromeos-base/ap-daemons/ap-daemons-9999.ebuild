@@ -85,6 +85,12 @@ src_install() {
 
 	if use ap-init-ng; then
 		doins "${S}"/init-ng/*
+
+		# TODO(kemp): Remove the existence check after 190068 goes in.
+		if test -r "${OUT}"/defaults.pbf; then
+			insinto /usr/share/ap
+			doins "${OUT}"/defaults.pbf
+		fi
 	fi
 }
 
