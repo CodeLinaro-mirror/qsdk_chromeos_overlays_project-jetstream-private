@@ -67,7 +67,6 @@ src_install() {
 
 	dosbin "${OUT}"/ap-controller
 	dosbin "${OUT}"/ap-monitor
-	dosbin "${OUT}"/default_config_builder
 	dosbin "${OUT}"/logos
 	dosbin "${OUT}"/upload_logs
 
@@ -85,13 +84,10 @@ src_install() {
 
 	if use ap-init-ng; then
 		doins "${S}"/init-ng/*
-
-		# TODO(kemp): Remove the existence check after 190068 goes in.
-		if test -r "${OUT}"/defaults.pbf; then
-			insinto /usr/share/ap
-			doins "${OUT}"/defaults.pbf
-		fi
 	fi
+
+	insinto /usr/share/ap
+	doins "${OUT}"/defaults.pbf
 }
 
 src_test() {
