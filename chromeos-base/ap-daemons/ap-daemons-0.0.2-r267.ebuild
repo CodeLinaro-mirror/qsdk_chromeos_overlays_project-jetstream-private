@@ -35,6 +35,7 @@ IUSE="test ap-init-ng"
 
 RDEPEND="
 	chromeos-base/libchromeos
+	chromeos-base/shill
 	dev-cpp/gflags
 	dev-cpp/glog
 	dev-libs/glib
