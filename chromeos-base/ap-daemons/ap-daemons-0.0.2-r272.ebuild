@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("801be526a8462fb738d13e8377ad94f6638f0dcf" "0f3d4e09555ba4016133d927162821da7cc1e550")
-CROS_WORKON_TREE=("107d3684a5c5c41dc558df3b3f37dbf7fbec374f" "02c2097eaae775e3e061b1358ac8833181b929d9")
+CROS_WORKON_COMMIT=("cfa6fdffb170528d6d176648598ea32528140528" "4adc640bde5d3c140371862cb7adf240d2835ae3")
+CROS_WORKON_TREE=("54fefd428af607e1a942ab2d94bd5758060f5613" "ae6bb6abaa60f93020fd22043bc7f06f0f4edac5")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -31,7 +31,7 @@ inherit cros-workon platform
 LICENSE="BSD-Google"
 SLOT="0"
 KEYWORDS="*"
-IUSE="test ap-init-ng"
+IUSE="test"
 
 RDEPEND="
 	chromeos-base/libchromeos
@@ -61,13 +61,9 @@ src_unpack() {
 
 src_install() {
 	dosbin "${OUT}"/gcd
-	dosbin "${OUT}"/gcmd
 	dosbin "${OUT}"/gctl
 
-	if use ap-init-ng; then
-		dosbin "${OUT}"/ap-configure
-	fi
-
+	dosbin "${OUT}"/ap-configure
 	dosbin "${OUT}"/ap-controller
 	dosbin "${OUT}"/ap-monitor
 	dosbin "${OUT}"/logos
@@ -83,11 +79,7 @@ src_install() {
 	doins "${S}"/controller/ap-controller.sh
 
 	insinto /etc/init
-	doins "${S}"/init/*
-
-	if use ap-init-ng; then
-		doins "${S}"/init-ng/*
-	fi
+	doins "${S}"/init-ng/*
 
 	insinto /usr/share/ap
 	doins "${OUT}"/defaults.pbf
