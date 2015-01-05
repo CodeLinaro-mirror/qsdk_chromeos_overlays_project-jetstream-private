@@ -10,7 +10,7 @@ DESCRIPTION="ChromeOS WiFi Access Point"
 LICENSE="BSD-Google"
 SLOT="0"
 KEYWORDS="*"
-IUSE="rebooter ap-init-ng"
+IUSE="rebooter"
 
 RDEPEND="
 	app-arch/gzip
@@ -42,11 +42,7 @@ src_install() {
 	dosbin "${FILESDIR}"/usr/sbin/*
 
 	insinto /etc/init
-	if use ap-init-ng; then
-		doins "${FILESDIR}"/init-ng/*
-	else
-		doins "${FILESDIR}"/init/*
-	fi
+	doins "${FILESDIR}"/init-ng/*
 
 	exeinto "$(get_udevdir)"
 	doexe "${FILESDIR}"/udev/net.*

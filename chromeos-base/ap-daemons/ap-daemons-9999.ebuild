@@ -29,7 +29,7 @@ inherit cros-workon platform
 LICENSE="BSD-Google"
 SLOT="0"
 KEYWORDS="~*"
-IUSE="test ap-init-ng"
+IUSE="test"
 
 RDEPEND="
 	chromeos-base/libchromeos
@@ -59,13 +59,9 @@ src_unpack() {
 
 src_install() {
 	dosbin "${OUT}"/gcd
-	dosbin "${OUT}"/gcmd
 	dosbin "${OUT}"/gctl
 
-	if use ap-init-ng; then
-		dosbin "${OUT}"/ap-configure
-	fi
-
+	dosbin "${OUT}"/ap-configure
 	dosbin "${OUT}"/ap-controller
 	dosbin "${OUT}"/ap-monitor
 	dosbin "${OUT}"/logos
@@ -81,11 +77,7 @@ src_install() {
 	doins "${S}"/controller/ap-controller.sh
 
 	insinto /etc/init
-	doins "${S}"/init/*
-
-	if use ap-init-ng; then
-		doins "${S}"/init-ng/*
-	fi
+	doins "${S}"/init-ng/*
 
 	insinto /usr/share/ap
 	doins "${OUT}"/defaults.pbf
