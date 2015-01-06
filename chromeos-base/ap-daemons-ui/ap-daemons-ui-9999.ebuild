@@ -25,19 +25,6 @@ src_configure() { :; }
 src_compile() { :; }
 
 src_install() {
-	insinto /usr/www
-	doins "${S}"/www/*.html
-
-	insinto /usr/www/css
-	doins "${S}"/www/css/*
-
-	insinto /usr/www/images
-	doins "${S}"/www/images/*
-
-	insinto /usr/www/js
-	doins "${S}"/www/js/*.js
-	doins "${S}"/www/js/*.map
-
 	dodir "/usr/www/cgi-bin"
 	touch "${D}/usr/www/cgi-bin/disable_xsrf"
 }
