@@ -1,2 +1,3 @@
 # Initialize networks when added.
 SUBSYSTEM=="net", SUBSYSTEMS=="usb", ACTION=="add", RUN+="net.usb.start.sh"
+SUBSYSTEM=="net", RUN+="emit-upstart-event.sh"
