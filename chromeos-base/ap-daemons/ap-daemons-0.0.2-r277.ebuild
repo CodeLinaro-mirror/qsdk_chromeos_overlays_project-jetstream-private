@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("11d37c5aa8f197e2b0cbf5063725337b20929c8c" "cad078a132ce389c312a1d7dfa2d452a21b3f884")
-CROS_WORKON_TREE=("cc49eee4c32e143bebdb19fa710eca4b39cf49dd" "dda6c4fa6b89c3246b9abe5370e24c915ca78a24")
+CROS_WORKON_COMMIT=("11d37c5aa8f197e2b0cbf5063725337b20929c8c" "d9bcb8907b49532fa1f084d287fd312c10174860")
+CROS_WORKON_TREE=("cc49eee4c32e143bebdb19fa710eca4b39cf49dd" "4c145a0e5768b8a639cfab3c59397af1036d92a6")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -44,6 +44,7 @@ RDEPEND="
 	dev-libs/openssl
 	dev-libs/protobuf
 	net-misc/curl
+	net-misc/socat
 	sys-apps/dbus
 	sys-apps/iproute2
 	"
@@ -68,6 +69,8 @@ src_install() {
 	dosbin "${OUT}"/ap-monitor
 	dosbin "${OUT}"/logos
 	dosbin "${OUT}"/upload_logs
+
+	dosbin "${OUT}"/boostd
 
 	exeinto /usr/www/cgi-bin
 	doexe "${S}"/www/cgi-bin/*.cgi
