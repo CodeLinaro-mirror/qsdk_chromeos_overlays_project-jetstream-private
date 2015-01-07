@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT="99e2adb596a9d9dd64b4dc2c3364dc7f45465c25"
-CROS_WORKON_TREE="1922946d35b4067b06f7658a1c0ea4689bc4a8d6"
+CROS_WORKON_COMMIT="7b1f3a32c4ec9627f729360687bf679af827c9f1"
+CROS_WORKON_TREE="74b28d1c3f346f43b3f6c3ada3112a5dbd5ff698"
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_PROJECT="chromeos/ap-daemons"
 CROS_WORKON_LOCALNAME="platform/ap-daemons"
@@ -27,19 +27,6 @@ src_configure() { :; }
 src_compile() { :; }
 
 src_install() {
-	insinto /usr/www
-	doins "${S}"/www/*.html
-
-	insinto /usr/www/css
-	doins "${S}"/www/css/*
-
-	insinto /usr/www/images
-	doins "${S}"/www/images/*
-
-	insinto /usr/www/js
-	doins "${S}"/www/js/*.js
-	doins "${S}"/www/js/*.map
-
 	dodir "/usr/www/cgi-bin"
 	touch "${D}/usr/www/cgi-bin/disable_xsrf"
 }
