@@ -83,6 +83,12 @@ src_install() {
 	insinto /etc/init
 	doins "${S}"/init-ng/*
 
+	insinto /etc/buffet/commands
+	doins "${S}"/etc/buffet/commands/*
+
+	insinto /etc/buffet/states
+	doins "${S}"/etc/buffet/states/*
+
 	insinto /usr/share/ap
 	doins "${OUT}"/defaults.pbf
 }
