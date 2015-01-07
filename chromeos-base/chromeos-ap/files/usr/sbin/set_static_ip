@@ -11,7 +11,7 @@ FLAGS_HELP="Usage:
 
 or
 
-  $(basename $0) [interface] get|default|<address>"
+  $(basename $0) [interface] get|default|<address> <gateway address>"
 
 FLIMFLAM=org.chromium.flimflam
 IMANAGER="${FLIMFLAM}.Manager"
@@ -20,6 +20,7 @@ PROPERTY_NAME_DEVICES=ServiceCompleteList
 PROPERTY_NAME_SERVICES=ServiceCompleteList
 PROPERTY_NAME_ADDRESS=StaticIP.Address
 PROPERTY_NAME_PREFIX=StaticIP.Prefixlen
+PROPERTY_NAME_GATEWAY=StaticIP.Gateway
 
 usage() {
   echo "Invalid invocation: $*"
@@ -103,15 +104,18 @@ find_service_by_device () {
 main () {
   local interface
   local address
+  local gateway
   if [ -z "$1" ] ; then
     usage
   fi
 
-  if [ -n "$2" ] ; then
+  if [ -n "$3" ] ; then
     service=$(find_service_by_device "$1")
     address="$2"
+    gateway="$3"
   else
     address="$1"
+    gateway="$2"
     service="$(find_ethernet_services | head -1)"
   fi
 
@@ -122,8 +126,9 @@ main () {
 
   if [ "$address" = "get" ] ; then
     address="$(get_service_property "$service" "$PROPERTY_NAME_ADDRESS")"
+    gateway="$(get_service_property "$service" "$PROPERTY_NAME_GATEWAY")"
     if [ -n "$address" ] ; then
-      echo "Static address is $address"
+      echo "Static address is $address (gateway ${gateway})"
     else
       echo "Static address is not configured"
     fi
@@ -131,8 +136,10 @@ main () {
   elif [ "$address" = "default" ] ; then
     clear_service_property "$service" "$PROPERTY_NAME_ADDRESS"
     clear_service_property "$service" "$PROPERTY_NAME_PREFIX"
+    clear_service_property "$service" "$PROPERTY_NAME_GATEWAY"
   else
     set_static_ip "$service" "$address"
+    set_service_property "${service}" "${PROPERTY_NAME_GATEWAY}" "${gateway}"
   fi
   disconnect_service "$service"
   connect_service "$service"
