@@ -32,6 +32,7 @@ KEYWORDS="~*"
 IUSE="test"
 
 RDEPEND="
+	chromeos-base/buffet
 	chromeos-base/libchromeos
 	chromeos-base/shill
 	dev-cpp/gflags
