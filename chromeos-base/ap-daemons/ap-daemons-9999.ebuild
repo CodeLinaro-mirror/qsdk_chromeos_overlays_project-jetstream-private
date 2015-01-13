@@ -91,6 +91,7 @@ src_install() {
 
 	insinto /usr/share/ap
 	doins "${OUT}"/defaults.pbf
+	doins "${OUT}"/device_configuration_defaults.pbf
 }
 
 src_test() {
