@@ -68,6 +68,7 @@ src_install() {
 	dosbin "${OUT}"/ap-controller
 	dosbin "${OUT}"/ap-monitor
 	dosbin "${OUT}"/logos
+	dosbin "${OUT}"/shill-configure
 	dosbin "${OUT}"/upload_logs
 
 	dosbin "${OUT}"/boostd
