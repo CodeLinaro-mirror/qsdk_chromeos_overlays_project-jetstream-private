@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("96d912518c158ef2c5dc608de9c0d420039788b3" "abbf466a78445fa2a55fc383b925ff9308da0bc8")
-CROS_WORKON_TREE=("f78b6a285a2edddd1c15af4f07863ae1870ad4bb" "75eec66a8ab4bf8d50426bec94cfa9f852ca7602")
+CROS_WORKON_COMMIT=("648c91da7da479b2bb41e50bd1a97e5f77737454" "fa5efee888935fc3e85f52cbe0adcedaf2e1d6f7")
+CROS_WORKON_TREE=("72075170f2f05e914277dabc74d6d608e83732c4" "692ea13c51f2a2c0bcd6a101adb5c587d246945c")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -31,7 +31,7 @@ inherit cros-workon platform
 LICENSE="BSD-Google"
 SLOT="0"
 KEYWORDS="*"
-IUSE="test"
+IUSE="test ap-buffet"
 
 RDEPEND="
 	chromeos-base/buffet
@@ -94,6 +94,11 @@ src_install() {
 	insinto /usr/share/ap
 	doins "${OUT}"/defaults.pbf
 	doins "${OUT}"/device_configuration_defaults.pbf
+
+	mkdir ${D}/etc/ap
+	if use ap-buffet; then
+		touch ${D}/etc/ap/use-buffet
+	fi
 }
 
 src_test() {
