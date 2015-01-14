@@ -29,7 +29,7 @@ inherit cros-workon platform
 LICENSE="BSD-Google"
 SLOT="0"
 KEYWORDS="~*"
-IUSE="test"
+IUSE="test ap-buffet"
 
 RDEPEND="
 	chromeos-base/buffet
@@ -92,6 +92,11 @@ src_install() {
 	insinto /usr/share/ap
 	doins "${OUT}"/defaults.pbf
 	doins "${OUT}"/device_configuration_defaults.pbf
+
+	mkdir ${D}/etc/ap
+	if use ap-buffet; then
+		touch ${D}/etc/ap/use-buffet
+	fi
 }
 
 src_test() {
