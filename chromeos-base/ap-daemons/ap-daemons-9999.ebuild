@@ -32,7 +32,7 @@ KEYWORDS="~*"
 IUSE="test ap-buffet"
 
 RDEPEND="
-	chromeos-base/buffet
+	ap-buffet? ( chromeos-base/buffet )
 	chromeos-base/libchromeos
 	chromeos-base/shill
 	dev-cpp/gflags
