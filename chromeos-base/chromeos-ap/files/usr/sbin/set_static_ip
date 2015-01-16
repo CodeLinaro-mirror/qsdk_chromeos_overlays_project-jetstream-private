@@ -21,6 +21,7 @@ PROPERTY_NAME_SERVICES=ServiceCompleteList
 PROPERTY_NAME_ADDRESS=StaticIP.Address
 PROPERTY_NAME_PREFIX=StaticIP.Prefixlen
 PROPERTY_NAME_GATEWAY=StaticIP.Gateway
+PROPERTY_NAME_NAME_SERVERS=StaticIP.NameServers
 
 usage() {
   echo "Invalid invocation: $*"
@@ -137,9 +138,11 @@ main () {
     clear_service_property "$service" "$PROPERTY_NAME_ADDRESS"
     clear_service_property "$service" "$PROPERTY_NAME_PREFIX"
     clear_service_property "$service" "$PROPERTY_NAME_GATEWAY"
+    clear_service_property "$service" "$PROPERTY_NAME_NAME_SERVERS"
   else
     set_static_ip "$service" "$address"
     set_service_property "${service}" "${PROPERTY_NAME_GATEWAY}" "${gateway}"
+    set_service_property "${service}" "${PROPERTY_NAME_NAME_SERVERS}" "8.8.8.8"
   fi
   disconnect_service "$service"
   connect_service "$service"
