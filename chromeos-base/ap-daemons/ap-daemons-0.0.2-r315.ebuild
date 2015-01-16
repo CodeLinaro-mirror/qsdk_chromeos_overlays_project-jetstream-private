@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("5fa9cae6932cd3f3a2c17f53c5a8cd88bb4f5b17" "72c5a6951906d068e2e7f59053b40bfbbc4d3c01")
-CROS_WORKON_TREE=("119fcca529af0491a43a597d67f579ffbeb4c158" "01986622f353cdf9edec38f3cc01886e6a38951e")
+CROS_WORKON_COMMIT=("da4303b2b296711ec1b72d8f6e557157971db1ca" "72c5a6951906d068e2e7f59053b40bfbbc4d3c01")
+CROS_WORKON_TREE=("5ed3cf446dde93955021a80e4862ee79aef0a551" "2a475fdd99513ffeebf35d9c28d313a0b21ce342")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -34,7 +34,7 @@ KEYWORDS="*"
 IUSE="test ap-buffet"
 
 RDEPEND="
-	chromeos-base/buffet
+	ap-buffet? ( chromeos-base/buffet )
 	chromeos-base/libchromeos
 	chromeos-base/shill
 	dev-cpp/gflags
