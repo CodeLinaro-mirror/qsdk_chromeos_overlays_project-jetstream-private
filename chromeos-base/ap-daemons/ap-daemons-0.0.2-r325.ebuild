@@ -36,6 +36,7 @@ IUSE="test ap-buffet"
 RDEPEND="
 	ap-buffet? ( chromeos-base/buffet )
 	chromeos-base/libchromeos
+	chromeos-base/libwebserv
 	chromeos-base/shill
 	dev-cpp/gflags
 	dev-cpp/glog
@@ -83,7 +84,11 @@ src_install() {
 	doins "${S}"/controller/ap-controller.sh
 
 	insinto /etc/init
-	doins "${S}"/init-ng/*
+	if [ -d "${S}"/etc/init ]; then
+		doins "${S}"/etc/init/*
+	else
+		doins "${S}"/init-ng/*
+	fi
 
 	insinto /etc/buffet/commands
 	doins "${S}"/etc/buffet/commands/*
