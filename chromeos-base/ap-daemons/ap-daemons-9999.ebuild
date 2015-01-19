@@ -34,6 +34,7 @@ IUSE="test ap-buffet"
 RDEPEND="
 	ap-buffet? ( chromeos-base/buffet )
 	chromeos-base/libchromeos
+	chromeos-base/libwebserv
 	chromeos-base/shill
 	dev-cpp/gflags
 	dev-cpp/glog
