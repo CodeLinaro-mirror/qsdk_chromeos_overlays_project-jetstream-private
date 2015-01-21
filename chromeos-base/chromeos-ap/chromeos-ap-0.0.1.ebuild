@@ -45,7 +45,6 @@ src_install() {
 	doins "${FILESDIR}"/init-ng/*
 
 	exeinto "$(get_udevdir)"
-	doexe "${FILESDIR}"/udev/net.usb.start.sh
 	doexe "${FILESDIR}"/udev/emit-upstart-event.sh
 
 	udev_dorules "${FILESDIR}"/udev/rules.d/*
