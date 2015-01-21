@@ -10,7 +10,7 @@ DESCRIPTION="ChromeOS WiFi Access Point"
 LICENSE="BSD-Google"
 SLOT="0"
 KEYWORDS="*"
-IUSE="rebooter"
+IUSE="rebooter ap-api-ng"
 
 RDEPEND="
 	app-arch/gzip
@@ -25,7 +25,7 @@ RDEPEND="
 	net-wireless/hostapd
 	net-wireless/wireless-regdb
 	sys-apps/ethtool
-	www-servers/lighttpd
+	!ap-api-ng? ( www-servers/lighttpd )
 "
 
 S=${WORKDIR}
@@ -35,9 +35,11 @@ src_install() {
 	dosym /var/lib/ppp-secrets /etc/ppp/pap-secrets
 	dosym /var/lib/ppp-secrets /etc/ppp/chap-secrets
 
-	insinto /etc
-	doins -r "${FILESDIR}"/etc/*
-	fperms 600 /etc/sudoers.d/90_www
+	if ! use ap-api-ng; then
+		insinto /etc
+		doins -r "${FILESDIR}"/etc/*
+		fperms 600 /etc/sudoers.d/90_www
+	fi
 
 	dosbin "${FILESDIR}"/usr/sbin/*
 
