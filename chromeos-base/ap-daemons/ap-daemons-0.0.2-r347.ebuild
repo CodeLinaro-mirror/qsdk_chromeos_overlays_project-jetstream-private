@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("1a1e122f98fe626abff6231d631bdf307c8d5394" "f8ec50bcb373a7b54e20ba6f1b549046972f4772")
-CROS_WORKON_TREE=("514775e9ade110d99e2cee1a53696df32118d72e" "5aba8bb2b0674e80d9070567780821fce1e5314a")
+CROS_WORKON_COMMIT=("0ee6c8fc0c72b3ecbcf1a177200ddc9a30fb35a3" "70300f5591eec92cc552beca425bb234ea6f8805")
+CROS_WORKON_TREE=("b15d41d6f95a1ee893f2650d261336774059460e" "fb0d5d1c9203016a4924f5772c9fffb4490bff79")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -31,7 +31,7 @@ inherit cros-workon platform
 LICENSE="BSD-Google"
 SLOT="0"
 KEYWORDS="*"
-IUSE="test ap-buffet"
+IUSE="test ap-buffet ap-api-ng"
 
 RDEPEND="
 	ap-buffet? ( chromeos-base/buffet )
@@ -66,6 +66,9 @@ src_install() {
 	dosbin "${OUT}"/gcd
 	dosbin "${OUT}"/gctl
 
+	if use ap-api-ng; then
+		dosbin "${OUT}"/ap-api-server
+	fi
 	dosbin "${OUT}"/ap-configure
 	dosbin "${OUT}"/ap-controller
 	dosbin "${OUT}"/ap-monitor
