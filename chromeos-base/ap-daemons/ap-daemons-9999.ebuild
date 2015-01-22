@@ -76,6 +76,11 @@ src_install() {
 
 	dosbin "${OUT}"/boostd
 
+	# TODO(kemp): Remove test for directory existence.
+	if [ -x "${S}"/usr/sbin ]; then
+		dosbin "${S}"/usr/sbin/*
+	fi
+
 	exeinto /usr/www/cgi-bin
 	doexe "${S}"/www/cgi-bin/*.cgi
 
