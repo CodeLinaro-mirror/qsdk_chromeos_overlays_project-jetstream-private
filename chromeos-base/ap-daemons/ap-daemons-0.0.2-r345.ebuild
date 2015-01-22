@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("bed2ec206a590dc81fe0beb110fe69c83884ba0e" "d59c0165108ff68b1c00e6e38df5b4fb0441bf87")
-CROS_WORKON_TREE=("18e398318c841c6018924242465eb9125337f0b9" "7f496bb2c2164518fdb878af24ec84ebe52d214d")
+CROS_WORKON_COMMIT=("bed2ec206a590dc81fe0beb110fe69c83884ba0e" "b52622d73c45bb068a51fbf5889c5b31b43670cd")
+CROS_WORKON_TREE=("18e398318c841c6018924242465eb9125337f0b9" "5aba8bb2b0674e80d9070567780821fce1e5314a")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -85,11 +85,7 @@ src_install() {
 	doins "${S}"/controller/ap-controller.sh
 
 	insinto /etc/init
-	if [ -d "${S}"/etc/init ]; then
-		doins "${S}"/etc/init/*
-	else
-		doins "${S}"/init-ng/*
-	fi
+	doins "${S}"/etc/init/*
 
 	insinto /etc/buffet/commands
 	doins "${S}"/etc/buffet/commands/*
