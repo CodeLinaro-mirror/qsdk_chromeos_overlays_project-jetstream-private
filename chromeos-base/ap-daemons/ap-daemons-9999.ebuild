@@ -83,11 +83,7 @@ src_install() {
 	doins "${S}"/controller/ap-controller.sh
 
 	insinto /etc/init
-	if [ -d "${S}"/etc/init ]; then
-		doins "${S}"/etc/init/*
-	else
-		doins "${S}"/init-ng/*
-	fi
+	doins "${S}"/etc/init/*
 
 	insinto /etc/buffet/commands
 	doins "${S}"/etc/buffet/commands/*
