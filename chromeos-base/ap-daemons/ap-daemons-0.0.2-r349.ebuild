@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("20cd2fb4d7d4f2cab9d4bb3635b1d727d8769305" "f94573e1e91537fa4673f99148e113d608a18a89")
-CROS_WORKON_TREE=("4e52367ff2199057f5edba83f8ef4d0d39134804" "74c78c6a50812dc1c9f349eb23028cd9593b7068")
+CROS_WORKON_COMMIT=("0282284e55d0301859d72116613a218021a17979" "a8cdec8363c5dde389447e98e2732fbe53364cc4")
+CROS_WORKON_TREE=("1ea22bf28e0b4f890b2ff0e82f0cb05fa1e2d1b9" "333044b327954511e39fa49aa1df0b3410727f3f")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -77,6 +77,11 @@ src_install() {
 	dosbin "${OUT}"/upload_logs
 
 	dosbin "${OUT}"/boostd
+
+	# TODO(kemp): Remove test for directory existence.
+	if [ -x "${S}"/usr/sbin ]; then
+		dosbin "${S}"/usr/sbin/*
+	fi
 
 	exeinto /usr/www/cgi-bin
 	doexe "${S}"/www/cgi-bin/*.cgi
