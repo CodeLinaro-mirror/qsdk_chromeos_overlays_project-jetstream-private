@@ -101,7 +101,7 @@ not secure.
 -    }
 +
 +    snprintf(command, sizeof(command),
-+             "vpd -s \"wifi_base64_calibration%d\"=\"$(base64 %s)\"",
++             "vpd -s \"wifi_base64_calibration%d\"=\"$(base64 -w0 %s)\"",
 +             instance, tmpFileName);
 +    if (system (command) != 0)
 +        rc = FALSE;
