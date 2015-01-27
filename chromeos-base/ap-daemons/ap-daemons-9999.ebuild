@@ -93,6 +93,9 @@ src_install() {
 	insinto /etc/init
 	doins "${S}"/etc/init/*
 
+	insinto /etc/dbus-1/system.d
+	doins "${S}"/etc/dbus-1/*
+
 	insinto /etc/buffet/commands
 	doins "${S}"/etc/buffet/commands/*
 
