@@ -72,6 +72,7 @@ src_install() {
 	dosbin "${OUT}"/ap-configure
 	dosbin "${OUT}"/ap-controller
 	dosbin "${OUT}"/ap-monitor
+	dosbin "${OUT}"/generate-setup-psk
 	dosbin "${OUT}"/logos
 	dosbin "${OUT}"/shill-configure
 	dosbin "${OUT}"/upload_logs
