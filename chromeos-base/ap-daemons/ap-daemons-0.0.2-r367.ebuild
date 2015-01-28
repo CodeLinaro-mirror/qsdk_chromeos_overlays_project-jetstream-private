@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("3132477a037c4853a06f585a985ea3adb9e1a4e3" "e2506470bf2b358291c303860a04e51dd26d5273")
-CROS_WORKON_TREE=("3f278dd94b25b2cf09b91484a3fc2f462c4f280d" "66c0489fd9e359fb68e2f20b6ca72658499e0402")
+CROS_WORKON_COMMIT=("3132477a037c4853a06f585a985ea3adb9e1a4e3" "2a14959243722d40f18bb8871f00450fa24be1e3")
+CROS_WORKON_TREE=("3f278dd94b25b2cf09b91484a3fc2f462c4f280d" "b38ced3eaa9e60fa451abd2e87384c2ab33fc233")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -94,6 +94,9 @@ src_install() {
 
 	insinto /etc/init
 	doins "${S}"/etc/init/*
+
+	insinto /etc/dbus-1/system.d
+	doins "${S}"/etc/dbus-1/*
 
 	insinto /etc/buffet/commands
 	doins "${S}"/etc/buffet/commands/*
