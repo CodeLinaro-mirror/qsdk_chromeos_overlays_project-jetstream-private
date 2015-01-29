@@ -31,7 +31,7 @@ inherit cros-workon platform
 LICENSE="BSD-Google"
 SLOT="0"
 KEYWORDS="*"
-IUSE="test ap-buffet ap-api-ng"
+IUSE="test ap-buffet"
 
 RDEPEND="
 	ap-buffet? ( chromeos-base/buffet )
@@ -66,23 +66,17 @@ src_install() {
 	dosbin "${OUT}"/gcd
 	dosbin "${OUT}"/gctl
 
-	if use ap-api-ng; then
-		dosbin "${OUT}"/ap-api-server
-	fi
+	dosbin "${OUT}"/ap-api-server
 	dosbin "${OUT}"/ap-configure
 	dosbin "${OUT}"/ap-controller
 	dosbin "${OUT}"/ap-monitor
+	dosbin "${OUT}"/boostd
 	dosbin "${OUT}"/generate-setup-psk
 	dosbin "${OUT}"/logos
 	dosbin "${OUT}"/shill-configure
 	dosbin "${OUT}"/upload_logs
 
-	dosbin "${OUT}"/boostd
-
-	# TODO(kemp): Remove test for directory existence.
-	if [ -x "${S}"/usr/sbin ]; then
-		dosbin "${S}"/usr/sbin/*
-	fi
+	dosbin "${S}"/usr/sbin/*
 
 	exeinto /usr/www/cgi-bin
 	doexe "${S}"/www/cgi-bin/*.cgi
