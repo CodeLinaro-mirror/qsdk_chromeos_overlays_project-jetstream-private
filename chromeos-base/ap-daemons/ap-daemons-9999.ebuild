@@ -68,9 +68,14 @@ src_install() {
 	dosbin "${OUT}"/ap-api-server
 	dosbin "${OUT}"/ap-configure
 	dosbin "${OUT}"/ap-controller
+	if [[ -e "${OUT}"/ap-get-setup-setting ]]; then
+		dosbin "${OUT}"/ap-get-setup-setting
+	fi
 	dosbin "${OUT}"/ap-monitor
 	dosbin "${OUT}"/boostd
-	dosbin "${OUT}"/generate-setup-psk
+	if [[ -e "${OUT}"/generate-setup-psk ]]; then
+		dosbin "${OUT}"/generate-setup-psk
+	fi
 	dosbin "${OUT}"/logos
 	dosbin "${OUT}"/shill-configure
 	dosbin "${OUT}"/upload_logs
