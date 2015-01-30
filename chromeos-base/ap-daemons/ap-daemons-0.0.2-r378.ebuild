@@ -65,6 +65,7 @@ src_unpack() {
 src_install() {
 	dosbin "${OUT}"/gcd
 	dosbin "${OUT}"/gctl
+	dosbin "${OUT}"/watcher
 
 	dosbin "${OUT}"/ap-api-server
 	dosbin "${OUT}"/ap-configure
