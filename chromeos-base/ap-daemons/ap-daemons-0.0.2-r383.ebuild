@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("4f8d0f76ee55d767f0f61b4cf5a7ccf756310f28" "c6db5cc7886a435bcc320867ab5975da6cb7dce5")
-CROS_WORKON_TREE=("bddb8a5c6102f5f64b81e22ca1e05c3c57dbffa5" "8d214e9518439a38fdb593f41bb4a32af9e3de63")
+CROS_WORKON_COMMIT=("0f46c811022d5a127b7923e00c0c67821fb47e26" "c6db5cc7886a435bcc320867ab5975da6cb7dce5")
+CROS_WORKON_TREE=("fb7eed8ec70a0930d9f77806a79a48ce1951b233" "8d214e9518439a38fdb593f41bb4a32af9e3de63")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -70,9 +70,14 @@ src_install() {
 	dosbin "${OUT}"/ap-api-server
 	dosbin "${OUT}"/ap-configure
 	dosbin "${OUT}"/ap-controller
+	if [[ -e "${OUT}"/ap-get-setup-setting ]]; then
+		dosbin "${OUT}"/ap-get-setup-setting
+	fi
 	dosbin "${OUT}"/ap-monitor
 	dosbin "${OUT}"/boostd
-	dosbin "${OUT}"/generate-setup-psk
+	if [[ -e "${OUT}"/generate-setup-psk ]]; then
+		dosbin "${OUT}"/generate-setup-psk
+	fi
 	dosbin "${OUT}"/logos
 	dosbin "${OUT}"/shill-configure
 	dosbin "${OUT}"/upload_logs
