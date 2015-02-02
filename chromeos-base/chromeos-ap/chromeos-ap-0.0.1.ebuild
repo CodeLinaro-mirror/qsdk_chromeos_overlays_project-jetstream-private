@@ -16,6 +16,7 @@ RDEPEND="
 	app-arch/gzip
 	chromeos-base/ap-daemons
 	chromeos-base/feedback
+	dev-util/trace-cmd
 	rebooter? ( chromeos-base/rebooter )
 	net-dialup/ppp
 	net-dns/dnsmasq
