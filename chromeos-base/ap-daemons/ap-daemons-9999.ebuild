@@ -24,7 +24,7 @@ CROS_WORKON_CLANG=0
 
 DESCRIPTION="WiFi Access point daemons"
 
-inherit cros-workon platform
+inherit cros-workon platform user
 
 LICENSE="BSD-Google"
 SLOT="0"
@@ -33,6 +33,7 @@ IUSE="test ap-buffet"
 
 RDEPEND="
 	ap-buffet? ( chromeos-base/buffet )
+	chromeos-base/chromeos-minijail
 	chromeos-base/libchromeos
 	chromeos-base/libwebserv
 	chromeos-base/shill
@@ -115,4 +116,9 @@ src_install() {
 
 src_test() {
 	platform_test "run" "${OUT}/ap-daemons_unittest"
+}
+
+pkg_preinst() {
+        enewuser ap-controller
+        enewgroup ap-controller
 }
