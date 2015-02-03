@@ -35,8 +35,8 @@ RDEPEND="
 	ap-buffet? ( chromeos-base/buffet )
 	chromeos-base/chromeos-minijail
 	chromeos-base/libchromeos
-	chromeos-base/libwebserv
 	chromeos-base/shill
+	chromeos-base/webserver
 	dev-cpp/gflags
 	dev-cpp/glog
 	dev-libs/glib
