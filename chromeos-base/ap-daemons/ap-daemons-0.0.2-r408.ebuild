@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("4a9b8cf0c092733c37008db763687f153dcbe7a9" "6129c8541baf4c29369cf20e41ffb17aa2df40ea")
-CROS_WORKON_TREE=("af378beca4d33b539c49ab77ed82c208e2edf506" "6293c5136bc8da502032abf4e005f8b7dbec2d7b")
+CROS_WORKON_COMMIT=("4a9b8cf0c092733c37008db763687f153dcbe7a9" "eb0dfaa474d6541e2dbea35320d648592aadde35")
+CROS_WORKON_TREE=("af378beca4d33b539c49ab77ed82c208e2edf506" "9cc7f0a22ddf13245ee3dbd86c971957343f17d4")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -26,7 +26,7 @@ CROS_WORKON_CLANG=0
 
 DESCRIPTION="WiFi Access point daemons"
 
-inherit cros-workon platform
+inherit cros-workon platform user
 
 LICENSE="BSD-Google"
 SLOT="0"
@@ -35,6 +35,7 @@ IUSE="test ap-buffet"
 
 RDEPEND="
 	ap-buffet? ( chromeos-base/buffet )
+	chromeos-base/chromeos-minijail
 	chromeos-base/libchromeos
 	chromeos-base/libwebserv
 	chromeos-base/shill
@@ -117,4 +118,9 @@ src_install() {
 
 src_test() {
 	platform_test "run" "${OUT}/ap-daemons_unittest"
+}
+
+pkg_preinst() {
+        enewuser ap-controller
+        enewgroup ap-controller
 }
