@@ -1,0 +1,6 @@
+user:thermald
+uid:1101
+gid:1101
+gecos:CrOS thermal daemon
+home:/dev/null
+shell:/bin/false
