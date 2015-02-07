@@ -8,8 +8,10 @@ inherit toolchain-funcs eutils systemd
 
 DESCRIPTION="IEEE 802.11 wireless LAN Host AP daemon"
 HOMEPAGE="http://hostap.epitest.fi"
-COMMIT_ID="access-ap-${PV}"
-SRC_URI="https://chrome-internal.googlesource.com/chromeos/third_party/hostap/+archive/hostap-${COMMIT_ID}.tar.gz -> ${P}.tar.gz"
+COMMIT_ID="access-ap-1b11da9e"
+SRC_URI="http://commondatastorage.googleapis.com/chromeos-localmirror/distfiles/hostap-${COMMIT_ID}.tar.gz"
+RESTRICT="mirror"
+FEATURES="noclean keepwork"
 
 LICENSE="|| ( GPL-2 BSD )"
 SLOT="0"
@@ -26,9 +28,12 @@ DEPEND="ssl? ( dev-libs/openssl )
 		net-wireless/madwifi-old ) )"
 RDEPEND="${DEPEND}"
 
-S="${S}/${PN}"
+S="${WORKDIR}"
 
 src_prepare() {
+	S="${S}/${PN}"
+        epatch "${FILESDIR}/hmac_fix.patch"
+	epatch "${FILESDIR}/ACS-Fix-2.4-GHz-adjacent-channel-interference-summin.patch"
 	sed -i -e "s:/etc/hostapd:/etc/hostapd/hostapd:g" \
 		"${S}/hostapd.conf" || die
 }
