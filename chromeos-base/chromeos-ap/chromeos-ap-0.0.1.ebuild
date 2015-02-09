@@ -14,6 +14,7 @@ IUSE="rebooter"
 
 RDEPEND="
 	app-arch/gzip
+	app-shells/dash
 	chromeos-base/ap-daemons
 	chromeos-base/feedback
 	dev-util/trace-cmd
