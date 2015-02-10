@@ -33,6 +33,7 @@ src_prepare() {
 	S="${S}/${PN}"
         epatch "${FILESDIR}/hmac_fix.patch"
 	epatch "${FILESDIR}/ACS-Fix-2.4-GHz-adjacent-channel-interference-summin.patch"
+	epatch "${FILESDIR}/ACS-Fix-skipping-report-failed-channel.patch"
 	sed -i -e "s:/etc/hostapd:/etc/hostapd/hostapd:g" \
 		"${S}/hostapd.conf" || die
 }
