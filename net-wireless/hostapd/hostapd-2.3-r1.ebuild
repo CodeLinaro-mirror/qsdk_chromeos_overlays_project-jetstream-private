@@ -11,7 +11,6 @@ HOMEPAGE="http://hostap.epitest.fi"
 COMMIT_ID="access-ap-1b11da9e"
 SRC_URI="http://commondatastorage.googleapis.com/chromeos-localmirror/distfiles/hostap-${COMMIT_ID}.tar.gz"
 RESTRICT="mirror"
-FEATURES="noclean keepwork"
 
 LICENSE="|| ( GPL-2 BSD )"
 SLOT="0"
