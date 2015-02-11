@@ -18,7 +18,6 @@ RDEPEND="
 	chromeos-base/feedback
 	dev-util/trace-cmd
 	rebooter? ( chromeos-base/rebooter )
-	net-dialup/ppp
 	net-dns/dnsmasq
 	net-misc/bridge-utils
 	net-misc/miniupnpd
@@ -31,10 +30,6 @@ RDEPEND="
 S=${WORKDIR}
 
 src_install() {
-	dosym /var/lib/resolv.conf /etc/ppp/resolv.conf
-	dosym /var/lib/ppp-secrets /etc/ppp/pap-secrets
-	dosym /var/lib/ppp-secrets /etc/ppp/chap-secrets
-
 	dosbin "${FILESDIR}"/usr/sbin/*
 
 	insinto /etc/init
