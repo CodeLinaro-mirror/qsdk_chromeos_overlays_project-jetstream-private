@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("6b8a4bfe7aaf536f21e503ac899a3da350e92ec4" "fa411c1dbec65f29d2e8687cbfdf1ce44d2b7165")
-CROS_WORKON_TREE=("c1b9583e2080066e421808804c80b83012f43e2c" "af0e9b697f51f74b932b9b9ff600982a7267229a")
+CROS_WORKON_COMMIT=("6b8a4bfe7aaf536f21e503ac899a3da350e92ec4" "a8f2e44e59e6bfb1100105f60df46af4e16304c4")
+CROS_WORKON_TREE=("c1b9583e2080066e421808804c80b83012f43e2c" "a4d1e787d3aa6b432070eedc5b65b61fad6d58ed")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -67,6 +67,7 @@ src_install() {
 	dosbin "${OUT}"/gcd
 	dosbin "${OUT}"/gctl
 	dosbin "${OUT}"/watcher
+	dosbin "${OUT}"/whisper
 
 	dosbin "${OUT}"/ap-api-server
 	dosbin "${OUT}"/ap-configure
