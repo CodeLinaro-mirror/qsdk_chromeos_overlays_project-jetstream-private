@@ -3,4 +3,4 @@ uid:1100
 gid:1100
 gecos:ap-daemons
 home:/dev/null
-shell:/bin/dash
+shell:/bin/false
