@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("a0509aa7363832b4461826761622e7a554ac9876" "52269c05764cc3b0bb675f9a628e00766e379c36")
-CROS_WORKON_TREE=("f1d77d79539341d7362a8beeefbfb0b05c6e246b" "4b3a027fde5e36ad96349aec2c9c9a6f6091d144")
+CROS_WORKON_COMMIT=("380eb9aa5ead550ac0bb6c22c2725c77367c3d68" "813baf113277c6b50625a4502215efed8b0fa92a")
+CROS_WORKON_TREE=("e9ff45d99329e4f71eab21e3fe3dd644cce79861" "52ab30f975ed89dd1a926c721192853866fceeee")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -21,9 +21,6 @@ CROS_WORKON_DESTDIR=(
 
 PLATFORM_SUBDIR="ap-daemons"
 
-# TODO(kemp): Disable this when the talk build is fixed or removed.
-CROS_WORKON_CLANG=0
-
 DESCRIPTION="WiFi Access point daemons"
 
 inherit cros-workon platform user
@@ -31,10 +28,10 @@ inherit cros-workon platform user
 LICENSE="BSD-Google"
 SLOT="0"
 KEYWORDS="*"
-IUSE="test ap-buffet"
+IUSE="test"
 
 RDEPEND="
-	ap-buffet? ( chromeos-base/buffet )
+	chromeos-base/buffet
 	chromeos-base/chromeos-minijail
 	chromeos-base/libchromeos
 	chromeos-base/shill
@@ -42,7 +39,6 @@ RDEPEND="
 	dev-cpp/gflags
 	dev-cpp/glog
 	dev-libs/glib
-	dev-libs/jsoncpp
 	dev-libs/libnl
 	dev-libs/openssl
 	dev-libs/protobuf
@@ -64,33 +60,18 @@ src_unpack() {
 }
 
 src_install() {
-	dosbin "${OUT}"/gcd
-	dosbin "${OUT}"/gctl
-	dosbin "${OUT}"/watcher
-	dosbin "${OUT}"/whisper
-
 	dosbin "${OUT}"/ap-api-server
 	dosbin "${OUT}"/ap-configure
 	dosbin "${OUT}"/ap-controller
-	if [[ -e "${OUT}"/ap-get-setup-setting ]]; then
-		dosbin "${OUT}"/ap-get-setup-setting
-	fi
+	dosbin "${OUT}"/ap-get-setup-setting
 	dosbin "${OUT}"/ap-monitor
 	dosbin "${OUT}"/boostd
-	if [[ -e "${OUT}"/generate-setup-psk ]]; then
-		dosbin "${OUT}"/generate-setup-psk
-	fi
 	dosbin "${OUT}"/logos
 	dosbin "${OUT}"/shill-configure
 	dosbin "${OUT}"/upload_logs
+	dosbin "${OUT}"/whisper
 
 	dosbin "${S}"/usr/sbin/*
-
-	exeinto /usr/www/cgi-bin
-	doexe "${S}"/www/cgi-bin/*.cgi
-
-	insinto /etc
-	doins "${S}"/gcd/apkeys.default
 
 	insinto /etc/ap-controller
 	doins "${S}"/controller/ap-controller.sh
@@ -108,13 +89,9 @@ src_install() {
 	doins "${S}"/etc/buffet/states/*
 
 	insinto /usr/share/ap
-	doins "${OUT}"/defaults.pbf
 	doins "${OUT}"/device_configuration_defaults.pbf
 
 	mkdir ${D}/etc/ap
-	if use ap-buffet; then
-		touch ${D}/etc/ap/use-buffet
-	fi
 }
 
 src_test() {
@@ -122,6 +99,6 @@ src_test() {
 }
 
 pkg_preinst() {
-        enewuser ap-controller
-        enewgroup ap-controller
+	enewuser ap-controller
+	enewgroup ap-controller
 }
