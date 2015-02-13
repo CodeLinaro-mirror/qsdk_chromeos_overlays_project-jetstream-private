@@ -12,3 +12,7 @@ KEYWORDS="*"
 IUSE=""
 
 RDEPEND=""
+
+src_install() {
+	udev_dorules "${FILESDIR}"/udev/rules.d/*
+}
