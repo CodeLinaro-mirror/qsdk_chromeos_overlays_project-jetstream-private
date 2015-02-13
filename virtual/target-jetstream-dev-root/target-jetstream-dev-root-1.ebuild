@@ -10,7 +10,3 @@ LICENSE="BSD-Google"
 SLOT="0"
 KEYWORDS="*"
 IUSE=""
-
-RDEPEND="
-	chromeos-base/ap-daemons-ui
-"
