@@ -3,6 +3,8 @@
 
 EAPI="4"
 
+inherit udev
+
 DESCRIPTION="Jetstream-specific packages for the root of a test image"
 HOMEPAGE="http://dev.chromium.org/"
 
@@ -12,6 +14,8 @@ KEYWORDS="*"
 IUSE=""
 
 RDEPEND=""
+
+S="${WORKDIR}"
 
 src_install() {
 	udev_dorules "${FILESDIR}"/udev/rules.d/*
