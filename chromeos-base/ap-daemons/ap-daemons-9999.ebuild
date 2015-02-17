@@ -63,6 +63,7 @@ src_install() {
 	dosbin "${OUT}"/ap-controller
 	dosbin "${OUT}"/ap-get-setup-setting
 	dosbin "${OUT}"/ap-monitor
+	dosbin "${OUT}"/ap-ui-server
 	dosbin "${OUT}"/boostd
 	dosbin "${OUT}"/logos
 	dosbin "${OUT}"/shill-configure
@@ -88,6 +89,9 @@ src_install() {
 
 	insinto /usr/share/ap
 	doins "${OUT}"/device_configuration_defaults.pbf
+
+	insinto /usr
+	doins -r "${S}"/usr/www
 
 	mkdir ${D}/etc/ap
 }
