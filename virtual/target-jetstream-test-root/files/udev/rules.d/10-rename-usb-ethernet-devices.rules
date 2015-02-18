@@ -1,0 +1,2 @@
+# Rename USB ethernet devices.
+SUBSYSTEM=="net", SUBSYSTEMS=="usb", ACTION=="add", KERNEL=="eth*", NAME="usb%k"

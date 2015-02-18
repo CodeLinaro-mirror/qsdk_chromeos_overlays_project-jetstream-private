@@ -1,2 +1,0 @@
-# Rename USB ethernet devices and activate backchannel (used in test labs).
-SUBSYSTEM=="net", SUBSYSTEMS=="usb", ACTION=="add", RUN+="/sbin/backchannel-setup %k"
