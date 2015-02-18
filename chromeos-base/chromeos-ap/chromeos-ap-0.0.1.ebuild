@@ -16,6 +16,7 @@ RDEPEND="
 	app-arch/gzip
 	app-shells/dash
 	chromeos-base/ap-daemons
+	chromeos-base/cryptohome
 	chromeos-base/feedback
 	dev-util/trace-cmd
 	rebooter? ( chromeos-base/rebooter )
