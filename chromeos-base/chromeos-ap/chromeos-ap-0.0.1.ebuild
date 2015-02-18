@@ -3,7 +3,7 @@
 
 EAPI=4
 
-inherit udev osreleased
+inherit udev osreleased crashid
 
 DESCRIPTION="ChromeOS WiFi Access Point"
 
@@ -43,4 +43,6 @@ src_install() {
 	udev_dorules "${FILESDIR}"/udev/rules.d/*
 
 	dometricsproductid 3
+
+	docrashid Jetstream
 }
