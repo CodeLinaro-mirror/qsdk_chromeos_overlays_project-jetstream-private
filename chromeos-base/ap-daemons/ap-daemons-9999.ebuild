@@ -103,4 +103,5 @@ src_test() {
 pkg_preinst() {
 	enewuser ap-controller
 	enewgroup ap-controller
+	enewgroup leds
 }
