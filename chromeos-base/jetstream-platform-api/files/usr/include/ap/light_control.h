@@ -1,0 +1,58 @@
+// Copyright 2015 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+//
+// This defines the Jetstream light control API.  The implementation of this
+// interface is provided by each board overlay (if applicable) and is
+// dynamically loaded.  The library name must be "liblightcontrol.so.1".
+
+#ifndef AP_LIGHT_CONTROL_H_
+#define AP_LIGHT_CONTROL_H_
+
+#include <stdbool.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+// Initialize the light library.  The developer_mode parameter indicates whether
+// the device is booted into developer mode or not.
+void light_init(bool developer_mode);
+
+// Sets whether the system was booted into developer mode or not.  Since this
+// cannot change at runtime, this function is used only for testing.
+void light_set_developer_mode(bool active);
+
+// Returns the current value of the developer mode setting, as set by either the
+// call to light_init or the most recent call to light_set_developer_mode.
+bool light_get_developer_mode();
+
+// Sets the device lighting to indicate normal operation mode.
+void light_normal_operation();
+
+// Sets the device lighting to indicate an operation is currently in progress.
+void light_operation_in_progress();
+
+// Sets the device lighting to indicate an operation has successfully completed.
+void light_operation_successful();
+
+// Sets the device lighting to indicate an operation has failed to complete.
+void light_operation_failed();
+
+// Sets the device lighting to indicate an action from the user is required.
+void light_user_action_required();
+
+// Sets the device lighting to indicate that the WAN connection has failed.
+// The dev_mode parameter must be set to indicate whether or not the device is
+// currently in developer mode.
+void light_wan_failure();
+
+// Sets the device lighting to indicate that the device has suffered a critical
+// failure and is not operational.
+void light_critical_failure();
+
+#ifdef __cplusplus
+}  // extern "C"
+#endif
+
+#endif  // AP_LIGHT_CONTROL_H_
