@@ -4,7 +4,7 @@
 EAPI=5
 
 CROS_WORKON_COMMIT=("d1c854f76553b75ba9536a86fc8dd32cf6b5787e" "fd348b92fc6ff159dc023637aa3216439a223260")
-CROS_WORKON_TREE=("ed3d427b296ff709bb4074cbac7026b82b6c3f86" "633363d74bd1b84804d79aaad80533d8c811da7d")
+CROS_WORKON_TREE=("ed3d427b296ff709bb4074cbac7026b82b6c3f86" "f0de8ac11573d56fccd0bb15ab923d7da78d108f")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -65,6 +65,7 @@ src_install() {
 	dosbin "${OUT}"/ap-controller
 	dosbin "${OUT}"/ap-get-setup-setting
 	dosbin "${OUT}"/ap-monitor
+	dosbin "${OUT}"/ap-ui-server
 	dosbin "${OUT}"/boostd
 	dosbin "${OUT}"/logos
 	dosbin "${OUT}"/shill-configure
@@ -91,6 +92,9 @@ src_install() {
 	insinto /usr/share/ap
 	doins "${OUT}"/device_configuration_defaults.pbf
 
+	insinto /usr
+	doins -r "${S}"/usr/www
+
 	mkdir ${D}/etc/ap
 }
 
@@ -101,4 +105,5 @@ src_test() {
 pkg_preinst() {
 	enewuser ap-controller
 	enewgroup ap-controller
+	enewgroup leds
 }
