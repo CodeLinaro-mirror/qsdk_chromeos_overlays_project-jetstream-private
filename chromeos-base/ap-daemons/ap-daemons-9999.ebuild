@@ -44,6 +44,7 @@ RDEPEND="
 	net-misc/socat
 	sys-apps/dbus
 	sys-apps/iproute2
+	virtual/jetstream-platform-support
 	"
 
 DEPEND="

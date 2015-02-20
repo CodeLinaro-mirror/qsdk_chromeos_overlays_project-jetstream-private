@@ -1,0 +1,62 @@
+// Copyright 2015 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+//
+// This is a stub implementation that will log operations to syslog, if the
+// library is loaded into a binary that has an open syslog connection.
+
+#include "ap/light_control.h"
+
+#include <stdbool.h>
+#include <syslog.h>
+
+#define LOG_FUNCTION() \
+    syslog(LOG_INFO, "%s invoked", __func__);
+
+#define LOG_FUNCTION_PRINTF(format, args...) \
+    syslog(LOG_INFO, "%s invoked: " format, __func__, args);
+
+static bool g_developer_mode = false;
+
+void light_init(bool developer_mode) {
+  LOG_FUNCTION_PRINTF("developer_mode: %d", developer_mode);
+  g_developer_mode = developer_mode;
+}
+
+void light_set_developer_mode(bool active) {
+  LOG_FUNCTION_PRINTF("set developer_mode to %d", active);
+  g_developer_mode = active;
+}
+
+bool light_get_developer_mode() {
+  LOG_FUNCTION_PRINTF("returning developer_mode: %d", g_developer_mode);
+  return g_developer_mode;
+}
+
+void light_normal_operation() {
+  LOG_FUNCTION();
+}
+
+void light_operation_in_progress() {
+  LOG_FUNCTION();
+}
+
+void light_operation_successful() {
+  LOG_FUNCTION();
+}
+
+void light_operation_failed() {
+  LOG_FUNCTION();
+}
+
+void light_user_action_required() {
+  LOG_FUNCTION();
+}
+
+void light_wan_failure() {
+  LOG_FUNCTION();
+}
+
+void light_critical_failure() {
+  LOG_FUNCTION();
+}
