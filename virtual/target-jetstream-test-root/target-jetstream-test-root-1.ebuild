@@ -19,4 +19,8 @@ S="${WORKDIR}"
 
 src_install() {
 	udev_dorules "${FILESDIR}"/udev/rules.d/*
+
+	# Install factory specific inhibit-* upstart jobs
+	insinto /etc/init
+	doins "${FILESDIR}"/factory/etc/init/*
 }
