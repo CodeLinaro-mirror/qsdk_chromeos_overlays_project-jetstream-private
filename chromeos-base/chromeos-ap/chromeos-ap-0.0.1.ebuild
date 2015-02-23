@@ -35,7 +35,7 @@ src_install() {
 	dosbin "${FILESDIR}"/usr/sbin/*
 
 	insinto /etc/init
-	doins "${FILESDIR}"/init-ng/*
+	doins "${FILESDIR}"/init/*
 
 	exeinto "$(get_udevdir)"
 	doexe "${FILESDIR}"/udev/emit-upstart-event.sh
