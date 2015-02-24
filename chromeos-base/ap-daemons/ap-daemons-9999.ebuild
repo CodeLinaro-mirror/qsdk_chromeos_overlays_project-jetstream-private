@@ -45,6 +45,7 @@ RDEPEND="
 	sys-apps/dbus
 	sys-apps/iproute2
 	virtual/jetstream-platform-support
+	!<chromeos-base/chromeos-ap-0.0.2
 	"
 
 DEPEND="
