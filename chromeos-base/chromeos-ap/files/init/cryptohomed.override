@@ -1,1 +1,0 @@
-exec cryptohomed --noclose --auto_initialize_tpm --retain_attestation_data

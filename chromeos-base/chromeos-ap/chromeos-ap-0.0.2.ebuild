@@ -27,15 +27,13 @@ RDEPEND="
 	net-wireless/hostapd
 	net-wireless/wireless-regdb
 	sys-apps/ethtool
+	!<chromeos-base/ap-daemons-0.0.3
 "
 
 S=${WORKDIR}
 
 src_install() {
 	dosbin "${FILESDIR}"/usr/sbin/*
-
-	insinto /etc/init
-	doins "${FILESDIR}"/init/*
 
 	exeinto "$(get_udevdir)"
 	doexe "${FILESDIR}"/udev/emit-upstart-event.sh
