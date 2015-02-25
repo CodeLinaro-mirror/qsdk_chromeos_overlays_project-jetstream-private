@@ -71,6 +71,9 @@ src_install() {
 	dosbin "${OUT}"/upload_logs
 	dosbin "${OUT}"/whisper
 
+	# TODO(nathanbullock): Remove once dev/beta channels are using buffet.
+	dosbin "${S}"/tools/convert-gcd-configuration.sh
+
 	dosbin "${S}"/usr/sbin/*
 
 	insinto /etc/ap-controller
