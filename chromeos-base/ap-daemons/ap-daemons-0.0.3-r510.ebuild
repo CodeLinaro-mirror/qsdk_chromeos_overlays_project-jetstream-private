@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("34f3fe19bcb8cf6670b4b7ab6f78d4dbebc2fbad" "fae0970f70fc97d82ab5f38522d0b36c07ed7309")
-CROS_WORKON_TREE=("b980dba07d1d0ecefc0d20de98011de4e117e9cf" "168dca5a6c66a230e3d00e575dbf6670f76d38db")
+CROS_WORKON_COMMIT=("bf690ec3a91c9323008de6e2e3ff2fb326f62bd3" "5b371fc1a50fc9a827dfa35be84d861c61c72e34")
+CROS_WORKON_TREE=("36c2235f3d1f0f616fd1d96a455320fe182921b5" "cb3422f67169cb05c940e11e57d249dbc4d04029")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -76,8 +76,6 @@ src_install() {
 
 	# TODO(nathanbullock): Remove once dev/beta channels are using buffet.
 	dosbin "${S}"/tools/convert-gcd-configuration.sh
-
-	dosbin "${S}"/usr/sbin/*
 
 	insinto /etc/ap-controller
 	doins "${S}"/controller/ap-controller.sh
