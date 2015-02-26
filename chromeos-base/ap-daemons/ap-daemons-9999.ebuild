@@ -83,6 +83,8 @@ src_install() {
 	insinto /etc/init
 	doins "${S}"/etc/init/*
 
+	"${S}"/tools/generate-upstart-conditions ${D}/etc/init/*
+
 	insinto /etc/dbus-1/system.d
 	doins "${S}"/etc/dbus-1/*
 
