@@ -75,8 +75,6 @@ src_install() {
 	# TODO(nathanbullock): Remove once dev/beta channels are using buffet.
 	dosbin "${S}"/tools/convert-gcd-configuration.sh
 
-	dosbin "${S}"/usr/sbin/*
-
 	insinto /etc/ap-controller
 	doins "${S}"/controller/ap-controller.sh
 
