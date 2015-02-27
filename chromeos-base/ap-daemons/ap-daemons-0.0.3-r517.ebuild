@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("8b047f6ab20191b85ccd4ee755dbc9fcc0ba2259" "385da9db08c16627aac04251dcf106ac0cbbacd9")
-CROS_WORKON_TREE=("66f83886edde05f7debe9e713c7c284ce862011e" "45c3ae3457f20e7550840b63a6550120338a9efa")
+CROS_WORKON_COMMIT=("8b047f6ab20191b85ccd4ee755dbc9fcc0ba2259" "c759fbabdb035638fb1d7abd072b282e939c275a")
+CROS_WORKON_TREE=("66f83886edde05f7debe9e713c7c284ce862011e" "8f33a3e47fb32ac98f06628de08d40ef4f89af73")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -84,6 +84,8 @@ src_install() {
 
 	insinto /etc/init
 	doins "${S}"/etc/init/*
+
+	"${S}"/tools/generate-upstart-conditions ${D}/etc/init/*
 
 	insinto /etc/dbus-1/system.d
 	doins "${S}"/etc/dbus-1/*
