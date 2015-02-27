@@ -3,8 +3,8 @@
 
 EAPI=4
 
-CROS_WORKON_COMMIT=("e81905fb69161fdd27425018674ad084d58306e1" "c61e03cb1127a0581442d668812ffc572bac9628")
-CROS_WORKON_TREE=("eb90239623098d74e2d4d7ee4ca3ac9faf634f00" "8bcbbe68d92612a12e1e3c0ef4050e42f2ed9fd3")
+CROS_WORKON_COMMIT=("36c4b78b76e2f281655a2f61de206e7fb7751b53" "bd7cb5833faa402f2700064f2fbb3c5b146dc243")
+CROS_WORKON_TREE=("3fd1d5f99edc29f18e344ba1f60b256d8f8c21f2" "a26fbe5cb72bb131773eebe4a6784af14bee4d19")
 CROS_WORKON_INCREMENTAL_BUILD=1
 
 CROS_WORKON_LOCALNAME=(
@@ -57,6 +57,8 @@ src_install() {
 	doins "init/thermald.conf"
 
 	udev_dorules "udev/99-thermald.rules"
+
+	dosbin "${OUT}/thermald_unittests" # TODO
 }
 
 src_test() {
