@@ -8,7 +8,7 @@ inherit toolchain-funcs eutils systemd
 
 DESCRIPTION="IEEE 802.11 wireless LAN Host AP daemon"
 HOMEPAGE="http://hostap.epitest.fi"
-COMMIT_ID="access-ap-1b11da9e"
+COMMIT_ID="access-ap-6c7b017d"
 SRC_URI="http://commondatastorage.googleapis.com/chromeos-localmirror/distfiles/hostap-${COMMIT_ID}.tar.gz"
 RESTRICT="mirror"
 
@@ -32,8 +32,6 @@ S="${WORKDIR}"
 src_prepare() {
 	S="${S}/${PN}"
         epatch "${FILESDIR}/hmac_fix.patch"
-	epatch "${FILESDIR}/ACS-Fix-2.4-GHz-adjacent-channel-interference-summin.patch"
-	epatch "${FILESDIR}/ACS-Fix-skipping-report-failed-channel.patch"
 	sed -i -e "s:/etc/hostapd:/etc/hostapd/hostapd:g" \
 		"${S}/hostapd.conf" || die
 }
