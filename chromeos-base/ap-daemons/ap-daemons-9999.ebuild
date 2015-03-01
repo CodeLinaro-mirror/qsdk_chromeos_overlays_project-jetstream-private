@@ -77,28 +77,16 @@ src_install() {
 	# TODO(nathanbullock): Remove once dev/beta channels are using buffet.
 	dosbin "${S}"/tools/convert-gcd-configuration.sh
 
-	insinto /etc/ap-controller
-	doins "${S}"/controller/ap-controller.sh
-
-	insinto /etc/init
-	doins "${S}"/etc/init/*
+	insinto /etc/
+	doins -r "${S}"/etc/*
 
 	"${S}"/tools/generate-upstart-conditions ${D}/etc/init/*
-
-	insinto /etc/dbus-1/system.d
-	doins "${S}"/etc/dbus-1/*
-
-	insinto /etc/buffet/commands
-	doins "${S}"/etc/buffet/commands/*
-
-	insinto /etc/buffet/states
-	doins "${S}"/etc/buffet/states/*
 
 	insinto /usr/share/ap
 	doins "${OUT}"/device_configuration_defaults.pbf
 
 	insinto /usr
-	doins -r "${S}"/usr/www
+	doins -r "${S}"/usr/*
 
 	mkdir ${D}/etc/ap
 }
