@@ -10,7 +10,6 @@ DESCRIPTION="ChromeOS WiFi Access Point"
 LICENSE="BSD-Google"
 SLOT="0"
 KEYWORDS="*"
-IUSE="rebooter"
 
 RDEPEND="
 	app-arch/gzip
@@ -20,7 +19,6 @@ RDEPEND="
 	chromeos-base/feedback
 	chromeos-base/thermald
 	dev-util/trace-cmd
-	rebooter? ( chromeos-base/rebooter )
 	net-dns/dnsmasq
 	net-misc/bridge-utils
 	net-misc/miniupnpd
