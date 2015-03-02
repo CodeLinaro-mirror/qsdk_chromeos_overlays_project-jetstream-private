@@ -18,6 +18,7 @@ RDEPEND="
 	chromeos-base/ap-daemons
 	chromeos-base/cryptohome
 	chromeos-base/feedback
+	chromeos-base/thermald
 	dev-util/trace-cmd
 	rebooter? ( chromeos-base/rebooter )
 	net-dns/dnsmasq
