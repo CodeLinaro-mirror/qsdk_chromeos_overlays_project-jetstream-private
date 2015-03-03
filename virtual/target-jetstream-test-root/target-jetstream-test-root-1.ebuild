@@ -13,7 +13,10 @@ SLOT="0"
 KEYWORDS="*"
 IUSE=""
 
-RDEPEND=""
+RDEPEND="
+	chromeos-base/nlcli
+	chromeos-base/spi-server
+	"
 
 S="${WORKDIR}"
 
