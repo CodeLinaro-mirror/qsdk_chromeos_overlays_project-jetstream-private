@@ -70,6 +70,7 @@ src_install() {
 	dosbin "${OUT}"/ap-get-setup-setting
 	dosbin "${OUT}"/ap-monitor
 	dosbin "${OUT}"/ap-ui-server
+	dosbin "${OUT}"/ap-update-manager
 	dosbin "${OUT}"/boostd
 	dosbin "${OUT}"/shill-configure
 	dosbin "${OUT}"/whisper
