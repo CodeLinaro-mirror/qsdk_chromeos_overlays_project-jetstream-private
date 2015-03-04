@@ -69,9 +69,7 @@ src_install() {
 	dosbin "${OUT}"/ap-monitor
 	dosbin "${OUT}"/ap-ui-server
 	dosbin "${OUT}"/boostd
-	dosbin "${OUT}"/logos
 	dosbin "${OUT}"/shill-configure
-	dosbin "${OUT}"/upload_logs
 	dosbin "${OUT}"/whisper
 
 	# TODO(nathanbullock): Remove once dev/beta channels are using buffet.
