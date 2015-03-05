@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("a6023f83884302a31b72d91ae6ac4bd9a1951736" "5a4cd5e515823158a8046cf5e8511b4a2580ff1f")
-CROS_WORKON_TREE=("11ecb5fca48641adcc40748dd4db9cb59bd3d58b" "5a30cd6d5abc341f9ff1d0ac1e26d846c8887bc4")
+CROS_WORKON_COMMIT=("a6023f83884302a31b72d91ae6ac4bd9a1951736" "29b7a228f568ef4961ab8e7359788adb698b3511")
+CROS_WORKON_TREE=("11ecb5fca48641adcc40748dd4db9cb59bd3d58b" "a8af26cb3b4020b2bbabfe558da85fcbe800029b")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -70,6 +70,7 @@ src_install() {
 	dosbin "${OUT}"/ap-get-setup-setting
 	dosbin "${OUT}"/ap-monitor
 	dosbin "${OUT}"/ap-ui-server
+	dosbin "${OUT}"/ap-update-manager
 	dosbin "${OUT}"/boostd
 	dosbin "${OUT}"/logos
 	dosbin "${OUT}"/shill-configure
