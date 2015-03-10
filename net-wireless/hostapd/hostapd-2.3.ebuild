@@ -8,7 +8,7 @@ inherit toolchain-funcs eutils systemd
 
 DESCRIPTION="IEEE 802.11 wireless LAN Host AP daemon"
 HOMEPAGE="http://hostap.epitest.fi"
-COMMIT_ID="access-ap-6c7b017d"
+COMMIT_ID="access-ap-480994d"
 SRC_URI="http://commondatastorage.googleapis.com/chromeos-localmirror/distfiles/hostap-${COMMIT_ID}.tar.gz"
 RESTRICT="mirror"
 
