@@ -43,6 +43,7 @@ RDEPEND="
 	dev-libs/protobuf
 	media-sound/adhd
 	net-misc/curl
+	net-misc/radsecproxy
 	net-misc/socat
 	sys-apps/dbus
 	sys-apps/iproute2
