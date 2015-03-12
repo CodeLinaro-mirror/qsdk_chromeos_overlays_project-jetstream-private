@@ -72,6 +72,7 @@ src_install() {
 	dosbin "${OUT}"/ap-update-manager
 	dosbin "${OUT}"/boostd
 	dosbin "${OUT}"/shill-configure
+	dosbin "${OUT}"/speed-test
 	dosbin "${OUT}"/whisper
 
 	# TODO(nathanbullock): Remove once dev/beta channels are using buffet.
