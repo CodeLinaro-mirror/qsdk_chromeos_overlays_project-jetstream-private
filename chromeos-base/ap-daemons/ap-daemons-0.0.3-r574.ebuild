@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("d6261a274f88fe230e935faf947155956c5d63b1" "f41f9f89cbf75e019349d93dad05ca91f554a287")
-CROS_WORKON_TREE=("ba47269d8876f3e4f9f26bf856aaa4f67e38dd44" "e712297aba080693087a05c24eaea99eae4ee02e")
+CROS_WORKON_COMMIT=("d6261a274f88fe230e935faf947155956c5d63b1" "c15b85e85b80586ac519d8bf53e2cf16d4ad9b27")
+CROS_WORKON_TREE=("ba47269d8876f3e4f9f26bf856aaa4f67e38dd44" "c0e2b7b2ba4f49821bfbc74e0edb9b50fb3ce436")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -74,6 +74,7 @@ src_install() {
 	dosbin "${OUT}"/ap-update-manager
 	dosbin "${OUT}"/boostd
 	dosbin "${OUT}"/shill-configure
+	dosbin "${OUT}"/speed-test
 	dosbin "${OUT}"/whisper
 
 	# TODO(nathanbullock): Remove once dev/beta channels are using buffet.
