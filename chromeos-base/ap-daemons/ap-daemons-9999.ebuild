@@ -75,9 +75,6 @@ src_install() {
 	dosbin "${OUT}"/speed-test
 	dosbin "${OUT}"/whisper
 
-	# TODO(nathanbullock): Remove once dev/beta channels are using buffet.
-	dosbin "${S}"/tools/convert-gcd-configuration.sh
-
 	insinto /etc/
 	doins -r "${S}"/etc/*
 
