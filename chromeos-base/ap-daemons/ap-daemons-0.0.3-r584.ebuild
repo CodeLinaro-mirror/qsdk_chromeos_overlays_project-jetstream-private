@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("d477fae0d33e6bbd68e8399b6c5788a51f027163" "8892f2b9f7aea7f3e1aa5e7e1bd0d33dce73c2e5")
-CROS_WORKON_TREE=("89fdd3ea55e3a499be918f2368290fe378c248af" "b2d7174c2fefec59e8e3a0bfa18100e758d3c68b")
+CROS_WORKON_COMMIT=("d477fae0d33e6bbd68e8399b6c5788a51f027163" "252295f5cec7e01c37181c3826185b118e062f0b")
+CROS_WORKON_TREE=("89fdd3ea55e3a499be918f2368290fe378c248af" "28bf1f74464afbd90ff9298ab9f30eb0bff325b2")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -76,9 +76,6 @@ src_install() {
 	dosbin "${OUT}"/shill-configure
 	dosbin "${OUT}"/speed-test
 	dosbin "${OUT}"/whisper
-
-	# TODO(nathanbullock): Remove once dev/beta channels are using buffet.
-	dosbin "${S}"/tools/convert-gcd-configuration.sh
 
 	insinto /etc/
 	doins -r "${S}"/etc/*
