@@ -10,3 +10,10 @@ LICENSE="BSD-Google"
 SLOT="0"
 KEYWORDS="*"
 IUSE=""
+
+S=${WORKDIR}
+
+src_install() {
+	insinto /etc/init
+	doins "${FILESDIR}"/etc/init/*
+}
