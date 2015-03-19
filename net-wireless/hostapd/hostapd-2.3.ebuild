@@ -32,6 +32,7 @@ S="${WORKDIR}"
 src_prepare() {
 	S="${S}/${PN}"
 	epatch "${FILESDIR}/hmac_fix.patch"
+	epatch "${FILESDIR}/ch140-HT40pairs.patch"
 	# TODO(kemp): Remove this following 2 debug patches before final FSI freeze.
 	epatch "${FILESDIR}/ieee802_11.patch"
 	epatch "${FILESDIR}/sta_info.patch"
