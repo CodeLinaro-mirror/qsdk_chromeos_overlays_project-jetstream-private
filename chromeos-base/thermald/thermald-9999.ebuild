@@ -32,6 +32,7 @@ IUSE="test"
 RDEPEND="
 	chromeos-base/chromeos-minijail
 	chromeos-base/libchromeos
+	chromeos-base/metrics
 	"
 
 DEPEND="
