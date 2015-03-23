@@ -36,6 +36,7 @@ RDEPEND="
 
 DEPEND="
 	${RDEPEND}
+	chromeos-base/metrics
 	test? (
 		dev-cpp/gmock
 		dev-cpp/gtest
