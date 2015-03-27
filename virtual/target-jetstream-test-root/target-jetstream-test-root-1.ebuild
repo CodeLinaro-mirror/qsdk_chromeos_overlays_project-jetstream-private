@@ -14,6 +14,7 @@ KEYWORDS="*"
 IUSE=""
 
 RDEPEND="
+	app-admin/sysstat
 	chromeos-base/nlcli
 	chromeos-base/spi-server
 	"
@@ -26,4 +27,9 @@ src_install() {
 	# Install factory specific inhibit-* upstart jobs
 	insinto /etc/init
 	doins "${FILESDIR}"/factory/etc/init/*
+
+	# Install upstart jobs used in test build.
+	insinto /etc/init
+	doins "${FILESDIR}"/test/etc/init/*
+	dosym  /usr/local/lib/sa/sadc /usr/local/bin/sadc
 }
