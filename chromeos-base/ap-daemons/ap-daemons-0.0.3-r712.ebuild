@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("bd91f3304cf7f08ea8639827d3354e62986525ee" "8c497f9f828d6a1cdd571e86aa72d394310773a0")
-CROS_WORKON_TREE=("604976cf7589777ce86aa35e3f454e0100894ca2" "972a2507684081fe64b5166a9673a3403192f5e1")
+CROS_WORKON_COMMIT=("9837f2f051a0e8f431e470f35934d024ff4f6c0f" "0223d8178aa537048957c682e032eabebc173c97")
+CROS_WORKON_TREE=("02c1709bcd694749ea3da37b7bcb99e6d8bbc687" "d3434782f5ec13c7603bc4e1a5a03adb49273526")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -33,7 +33,6 @@ IUSE="test"
 RDEPEND="
 	chromeos-base/buffet
 	chromeos-base/chromeos-minijail
-	chromeos-base/libchrome_crypto
 	chromeos-base/libchromeos
 	chromeos-base/shill
 	chromeos-base/webserver
