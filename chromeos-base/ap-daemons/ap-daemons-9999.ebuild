@@ -31,7 +31,6 @@ IUSE="test"
 RDEPEND="
 	chromeos-base/buffet
 	chromeos-base/chromeos-minijail
-	chromeos-base/libchrome_crypto
 	chromeos-base/libchromeos
 	chromeos-base/shill
 	chromeos-base/webserver
