@@ -24,9 +24,10 @@ RDEPEND="
 DEPEND="${RDEPEND}"
 
 IUSE_TESTS="
-	+tests_jetstream_Credentials
+	+tests_jetstream_Connect
 	+tests_jetstream_LanAddressPool
-	+tests_jetstream_RebootConnect
+	+tests_jetstream_SetSsidPsk
+	+tests_jetstream_SetSsidPsk.no_specific_bbsids
 	+tests_jetstream_WanStaticIP
 "
 
