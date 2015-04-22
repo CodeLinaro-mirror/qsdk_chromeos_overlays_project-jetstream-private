@@ -17,6 +17,10 @@ IUSE=""
 
 S="${WORKDIR}/${MY_P}"
 
+src_prepare() {
+        epatch "${FILESDIR}/regdb-us-5ghz-unii1-30dbm.patch"
+}
+
 src_compile() {
 	emake -j1 REGDB_AUTHOR=chromium
 }
