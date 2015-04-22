@@ -33,6 +33,7 @@ RDEPEND="
 	chromeos-base/chromeos-minijail
 	chromeos-base/libchromeos
 	chromeos-base/shill
+	chromeos-base/power_manager
 	chromeos-base/webserver
 	dev-cpp/gflags
 	dev-cpp/glog
