@@ -19,6 +19,8 @@ RDEPEND=""
 DEPEND="${RDEPEND}"
 
 src_install() {
+	insinto "${AUTOTEST_BASE}"/client
+	doins -r "${S}"/autotest/client/cros
 	insinto "${AUTOTEST_BASE}"/server
 	doins -r "${S}"/autotest/server/cros
 	insinto "${AUTOTEST_BASE}"
