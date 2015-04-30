@@ -1,0 +1,3 @@
+group:hostapd
+gid:1106
+users:hostapd

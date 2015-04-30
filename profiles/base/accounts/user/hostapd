@@ -1,0 +1,6 @@
+user:hostapd
+uid:1106
+gid:1106
+gecos:hostapd
+home:/dev/null
+shell:/bin/false
