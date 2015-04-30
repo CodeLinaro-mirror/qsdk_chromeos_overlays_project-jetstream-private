@@ -97,8 +97,10 @@ pkg_preinst() {
 	enewuser ap-controller
 	enewuser ap-monitor
 	enewuser dnsmasq
+	enewuser miniupnpd
 	enewgroup ap-controller
 	enewgroup ap-monitor
 	enewgroup leds
 	enewgroup dnsmasq
+	enewgroup miniupnpd
 }

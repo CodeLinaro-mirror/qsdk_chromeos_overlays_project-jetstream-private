@@ -1,0 +1,6 @@
+user:miniupnpd
+uid:1105
+gid:1105
+gecos:miniupnpd
+home:/dev/null
+shell:/bin/false
