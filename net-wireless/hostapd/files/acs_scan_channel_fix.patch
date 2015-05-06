@@ -1,0 +1,12 @@
+--- a/src/ap/acs.c	2015-05-06 11:54:24.862088715 -0700
++++ b/src/ap/acs.c	2015-05-06 11:54:39.802290091 -0700
+@@ -900,6 +900,9 @@
+ 		if (chan->flag & HOSTAPD_CHAN_DISABLED)
+ 			continue;
+ 
++             	if (!is_in_chanlist(iface, chan))
++			continue;
++
+ 		*freq++ = chan->freq;
+ 	}
+ 	*freq = 0;

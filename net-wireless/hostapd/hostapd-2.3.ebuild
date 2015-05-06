@@ -37,6 +37,11 @@ src_prepare() {
 	epatch "${FILESDIR}/ieee802_11.patch"
 	epatch "${FILESDIR}/sta_info.patch"
 	epatch "${FILESDIR}/${P}-Remove-absolute-reference-to-libnl3-headers.patch"
+	# The following acs_scan_channel_fix patch is created from the commit
+	#     https://w1.fi/cgit/hostap/commit/?id=567098ec7474a1539f294ae988d46706492b6414
+	# TODO(sduvvuri): Remove the acs_scan_channel_fix patch once we move to
+	#                 a newer version of hostapd that contains the fix.
+	epatch "${FILESDIR}/acs_scan_channel_fix.patch"
 	sed -i -e "s:/etc/hostapd:/etc/hostapd/hostapd:g" \
 		"${S}/hostapd.conf" || die
 }
