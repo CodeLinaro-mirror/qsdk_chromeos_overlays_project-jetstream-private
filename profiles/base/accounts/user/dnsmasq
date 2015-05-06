@@ -1,6 +1,0 @@
-user:dnsmasq
-uid:1104
-gid:1104
-gecos:dnsmasq
-home:/dev/null
-shell:/bin/false
