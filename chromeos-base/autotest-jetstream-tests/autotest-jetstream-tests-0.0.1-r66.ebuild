@@ -30,6 +30,7 @@ DEPEND="${RDEPEND}"
 CLIENT_TESTS="
 	+tests_jetstream_LanAddress
 	+tests_jetstream_NetworkInterfaces
+	+tests_jetstream_WanCustomDns
 "
 
 SERVER_TESTS="
