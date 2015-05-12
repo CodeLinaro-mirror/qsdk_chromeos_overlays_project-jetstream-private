@@ -1,0 +1,6 @@
+user:ap-update-manager
+uid:1107
+gid:1107
+gecos:ap-update-manager
+home:/dev/null
+shell:/bin/false

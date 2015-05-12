@@ -97,13 +97,15 @@ src_test() {
 pkg_preinst() {
 	enewuser ap-controller
 	enewuser ap-monitor
+	enewuser ap-update-manager
 	enewuser dnsmasq
-	enewuser miniupnpd
 	enewuser hostapd
+	enewuser miniupnpd
 	enewgroup ap-controller
 	enewgroup ap-monitor
-	enewgroup leds
+	enewgroup ap-update-manager
 	enewgroup dnsmasq
-	enewgroup miniupnpd
 	enewgroup hostapd
+	enewgroup leds
+	enewgroup miniupnpd
 }
