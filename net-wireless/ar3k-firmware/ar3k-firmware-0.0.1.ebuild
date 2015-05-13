@@ -10,7 +10,7 @@ GIT_SHA1="df5e0a0f620b96dfd606ec7b26a5bdcb6789c0b5"
 MY_P=${PN}-${GIT_SHA1}
 SRC_URI="http://github.com/hhoffmanQCA/ar3k-firmware/archive/${GIT_SHA1}.tar.gz -> ${MY_P}.tar.gz"
 
-LICENSE="LICENCE.qca_firmware"
+LICENSE="LICENSE.qca_firmware"
 SLOT="0"
 KEYWORDS="*"
 IUSE=""
