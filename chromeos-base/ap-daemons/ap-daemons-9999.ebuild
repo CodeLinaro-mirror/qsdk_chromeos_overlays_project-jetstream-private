@@ -65,6 +65,7 @@ src_unpack() {
 
 src_install() {
 	dosbin "${OUT}"/ap-api-server
+	dosbin "${OUT}"/ap-attestation-client
 	dosbin "${OUT}"/ap-av
 	dosbin "${OUT}"/ap-configure
 	dosbin "${OUT}"/ap-controller
