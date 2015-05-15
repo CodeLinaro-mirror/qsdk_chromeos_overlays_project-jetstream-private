@@ -29,6 +29,7 @@ KEYWORDS="~*"
 IUSE="test"
 
 RDEPEND="
+	chromeos-base/attestation
 	chromeos-base/buffet
 	chromeos-base/chromeos-minijail
 	chromeos-base/libchromeos
