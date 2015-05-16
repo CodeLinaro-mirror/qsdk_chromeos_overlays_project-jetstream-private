@@ -36,6 +36,7 @@ src_prepare() {
 	# TODO(kemp): Remove this following 2 debug patches before final FSI freeze.
 	epatch "${FILESDIR}/ieee802_11.patch"
 	epatch "${FILESDIR}/sta_info.patch"
+	epatch "${FILESDIR}/${P}-Remove-absolute-reference-to-libnl3-headers.patch"
 	sed -i -e "s:/etc/hostapd:/etc/hostapd/hostapd:g" \
 		"${S}/hostapd.conf" || die
 }
