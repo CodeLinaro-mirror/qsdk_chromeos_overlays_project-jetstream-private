@@ -10,6 +10,7 @@
 #define AP_LIGHT_CONTROL_H_
 
 #include <stdbool.h>
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -50,6 +51,10 @@ void light_wan_failure();
 // Sets the device lighting to indicate that the device has suffered a critical
 // failure and is not operational.
 void light_critical_failure();
+
+// Sets the brightness of the device lighting where 0 is off and 255 is
+// maximum brightness.
+void light_set_master_brightness(uint8_t brightness);
 
 #ifdef __cplusplus
 }  // extern "C"
