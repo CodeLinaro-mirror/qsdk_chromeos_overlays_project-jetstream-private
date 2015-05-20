@@ -60,3 +60,7 @@ void light_wan_failure() {
 void light_critical_failure() {
   LOG_FUNCTION();
 }
+
+void light_set_master_brightness(uint8_t brightness) {
+  LOG_FUNCTION();
+}
