@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("6a79c6de26b0a0007a4ff29a1d14fde1028553f4" "f46ea81a2f197e42d0039ef802f7c01d5358fe7b")
-CROS_WORKON_TREE=("8945cb7f5e254d3043d558a3e19ef05b95d2576a" "8bc331c32430a6cda4fa3a1b3f1240fbeaf9c55f")
+CROS_WORKON_COMMIT=("5862975a834abef00616551f558ac5b621b93741" "8f07c17a75cb645e2c3368ec348c3b412c64cb39")
+CROS_WORKON_TREE=("f7f0a08d5c648ea8f6af914f8944b2d67bb0ae94" "31378f7f15c9e3f722ca46dbcd0013bcc3fd39fc")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -67,6 +67,7 @@ src_unpack() {
 
 src_install() {
 	dosbin "${OUT}"/ap-api-server
+	dosbin "${OUT}"/ap-attestation-client
 	dosbin "${OUT}"/ap-av
 	dosbin "${OUT}"/ap-configure
 	dosbin "${OUT}"/ap-controller
