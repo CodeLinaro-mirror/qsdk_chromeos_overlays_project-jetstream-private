@@ -17,6 +17,7 @@ RDEPEND="
 	app-admin/sysstat
 	chromeos-base/nlcli
 	chromeos-base/spi-server
+	net-dns/bind-tools
 	"
 
 S="${WORKDIR}"
