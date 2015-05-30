@@ -89,7 +89,7 @@ src_install() {
 	insinto /usr
 	doins -r "${S}"/usr/*
 
-	mkdir ${D}/etc/ap
+	mkdir -p ${D}/etc/ap
 }
 
 src_test() {
