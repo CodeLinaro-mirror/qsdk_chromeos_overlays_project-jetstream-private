@@ -21,7 +21,7 @@ PLATFORM_SUBDIR="ap-daemons"
 
 DESCRIPTION="WiFi Access point daemons"
 
-inherit cros-workon platform user
+inherit cros-workon generate-upstart-conditions platform user
 
 LICENSE="BSD-Google"
 SLOT="0"
@@ -80,7 +80,7 @@ src_install() {
 	insinto /etc/
 	doins -r "${S}"/etc/*
 
-	"${S}"/tools/generate-upstart-conditions ${D}/etc/init/*
+	generate_upstart_conditions "${D}/etc/init/*"
 
 	insinto /usr/share/ap
 	doins "${OUT}"/device_configuration_defaults.pbf
