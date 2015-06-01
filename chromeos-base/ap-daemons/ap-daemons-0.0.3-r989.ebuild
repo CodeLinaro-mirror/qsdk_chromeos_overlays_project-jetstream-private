@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("feb15f66aacc59d2e07e0f671a99fb5f9892ffa7" "c31dce24d071dc69dd9e3279c7eaee2dcff38ce9")
-CROS_WORKON_TREE=("b22d7d1595f39b535f74c307727f8a29733523ae" "a79cb83e78b0a1d34f5994cd3e44a79de15d5793")
+CROS_WORKON_COMMIT=("45a37599fa499a1db1e054d373d614d9aa407bf7" "286ed41bba39f2f92e17564a4f5e2b56f8483ed1")
+CROS_WORKON_TREE=("7262945c6ae23338437ecb55834d90e4933f173f" "a79cb83e78b0a1d34f5994cd3e44a79de15d5793")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -91,7 +91,7 @@ src_install() {
 	insinto /usr
 	doins -r "${S}"/usr/*
 
-	mkdir ${D}/etc/ap
+	mkdir -p ${D}/etc/ap
 }
 
 src_test() {
