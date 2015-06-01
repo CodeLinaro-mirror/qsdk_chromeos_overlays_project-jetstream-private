@@ -56,11 +56,9 @@ src_install() {
 	doins "init/thermald.conf"
 
 	udev_dorules "udev/99-thermald.rules"
-
-	dosbin "${OUT}/thermald_unittests" # TODO
 }
 
-src_test() {
+platform_pkg_test() {
 	platform_test "run" "${OUT}/thermald_unittests"
 }
 
