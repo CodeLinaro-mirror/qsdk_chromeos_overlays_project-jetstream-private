@@ -2,10 +2,10 @@
 # Distributed under the terms of the GNU General Public License v2
 
 # Note: the source tarball was created this way:
-# $ mkdir nart-0.0.3
-# $ cp nart_src_v3.tar.gz nart-0.0.3/nart_src.tar.gz
-# $ cp utf.bin nart-0.0.3/utf.bin
-# $ tar zcf nart-0.0.3.tar.gz -C nart-0.0.3 .
+# $ mkdir nart-0.0.4
+# $ cp nart_src_v4.tar.gz nart-0.0.4/nart_src.tar.gz
+# $ cp utf.bin nart-0.0.4/utf.bin
+# $ tar zcf nart-0.0.4.tar.gz -C nart-0.0.4 .
 
 EAPI="5"
 
