@@ -1,0 +1,6 @@
+user:ap-api-server
+uid:1108
+gid:1108
+gecos:ap-api-server
+home:/dev/null
+shell:/bin/false

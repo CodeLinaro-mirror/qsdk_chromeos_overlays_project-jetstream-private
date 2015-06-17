@@ -97,12 +97,14 @@ src_test() {
 }
 
 pkg_preinst() {
+	enewuser ap-api-server
 	enewuser ap-controller
 	enewuser ap-monitor
 	enewuser ap-update-manager
 	enewuser dnsmasq
 	enewuser hostapd
 	enewuser miniupnpd
+	enewgroup ap-api-server
 	enewgroup ap-controller
 	enewgroup ap-monitor
 	enewgroup ap-update-manager
