@@ -28,6 +28,13 @@ void light_set_developer_mode(bool active);
 // call to light_init or the most recent call to light_set_developer_mode.
 bool light_get_developer_mode();
 
+// Sets whether the system is waiting for a user action.  This flag alters the
+// lighting in various modes but doesn't switch or restart the current mode.
+void light_set_user_action_required(bool required);
+
+// Returns the current value of the user action required setting.
+bool light_get_user_action_required();
+
 // Sets the device lighting to indicate normal operation mode.
 void light_normal_operation();
 
@@ -39,9 +46,6 @@ void light_operation_successful();
 
 // Sets the device lighting to indicate an operation has failed to complete.
 void light_operation_failed();
-
-// Sets the device lighting to indicate an action from the user is required.
-void light_user_action_required();
 
 // Sets the device lighting to indicate that the WAN connection has failed.
 // The dev_mode parameter must be set to indicate whether or not the device is

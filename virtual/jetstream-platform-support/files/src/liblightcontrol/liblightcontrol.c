@@ -17,6 +17,7 @@
     syslog(LOG_INFO, "%s invoked: " format, __func__, args);
 
 static bool g_developer_mode = false;
+static bool g_user_action_required = false;
 
 void light_init(bool developer_mode) {
   LOG_FUNCTION_PRINTF("developer_mode: %d", developer_mode);
@@ -33,6 +34,17 @@ bool light_get_developer_mode() {
   return g_developer_mode;
 }
 
+void light_set_user_action_required(bool required) {
+  LOG_FUNCTION_PRINTF("set user_action_required to %d", required);
+  g_user_action_required = required;
+}
+
+bool light_get_user_action_required() {
+  LOG_FUNCTION_PRINTF("returning user_action_required: %d",
+                      g_user_action_required);
+  return g_user_action_required;
+}
+
 void light_normal_operation() {
   LOG_FUNCTION();
 }
@@ -46,10 +58,6 @@ void light_operation_successful() {
 }
 
 void light_operation_failed() {
-  LOG_FUNCTION();
-}
-
-void light_user_action_required() {
   LOG_FUNCTION();
 }
 
