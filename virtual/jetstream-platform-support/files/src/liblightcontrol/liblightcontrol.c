@@ -64,3 +64,8 @@ void light_critical_failure() {
 void light_set_master_brightness(uint8_t brightness) {
   LOG_FUNCTION();
 }
+
+bool light_get_ambient_brightness(uint8_t *level) {
+  LOG_FUNCTION_PRINTF("no sensor available (returning %d)", false);
+  return false;
+}
