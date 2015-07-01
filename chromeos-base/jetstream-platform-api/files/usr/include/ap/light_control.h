@@ -56,6 +56,10 @@ void light_critical_failure();
 // maximum brightness.
 void light_set_master_brightness(uint8_t brightness);
 
+// Returns true if the ambient brightness sensor is available, and the
+// current ambient brightness level will be returned via the output argument.
+bool light_get_ambient_brightness(uint8_t *level);
+
 #ifdef __cplusplus
 }  // extern "C"
 #endif
