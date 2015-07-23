@@ -27,26 +27,33 @@
 set -e
 
 function write_event_block {
-  event_name=$1
-  for setting in ${@:2:$#-2}; do
-    echo "  ${event_name} ${setting}_CHANGED=true or"
+  event_name="$1-ap-services"
+  if [ "$1" = "start" ] && [ "$#" -eq 1 ]; then
+    echo "  started system-services or"
+  fi
+  if [ "$1" = "stop" ] || [ "$#" -eq 1 ]; then
+    set -- $@ "FACTORY_RESET=true";
+  fi
+  for condition in ${@:2:$#-2}; do
+    echo "  ${event_name} ${condition} or"
   done
-  echo "  ${event_name} ${@:$#}_CHANGED=true"
+  echo "  ${event_name} ${@:$#}"
 }
 
 function generate_upstart_conditions {
   input_files=$(grep -l "\(start\|stop\).*AUTOMATIC" $@)
   for filename in ${input_files}; do
     echo Updating "$(basename ${filename})"
-    settings=$(grep -o -e 'SETTING_[0-9A-Z_]*' "${filename}" | sort | uniq)
+    settings=$(grep -o -e 'SETTING_[0-9A-Z_]*' "${filename}" | sort | uniq |
+        sed -e s/$/_CHANGED=true/)
     start_condition=$(
       echo "(";
-      write_event_block "start-ap-services" ${settings};
+      write_event_block "start" ${settings};
       echo ")";
     )
     stop_condition=$(
       echo "(";
-      write_event_block "stop-ap-services" ${settings};
+      write_event_block "stop" ${settings};
       echo ") or stopping system-services";
     )
 
