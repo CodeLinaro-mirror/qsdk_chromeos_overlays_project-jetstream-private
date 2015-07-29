@@ -18,7 +18,6 @@ IUSE=""
 S="${WORKDIR}/${MY_P}"
 
 src_prepare() {
-        epatch "${FILESDIR}/regdb-us-5ghz-unii1-30dbm.patch"
         epatch "${FILESDIR}/dfs_channel_disabled.patch"
 }
 
