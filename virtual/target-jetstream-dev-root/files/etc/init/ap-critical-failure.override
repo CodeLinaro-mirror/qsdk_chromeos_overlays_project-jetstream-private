@@ -14,6 +14,6 @@ script
   ifconfig ${LAN_BRIDGE} ${debug_ip_address} netmask 255.255.255.0 up
 
   BLACKLIST="${LAN0},${WAN0},${WLAN_2400_MHZ},${WLAN_5000_MHZ},${AUX_RADIO0}"
-  BLACKLIST="${BLACKLIST},${LAN_BRIDGE},br-dot1x,br-portal"
+  BLACKLIST="${BLACKLIST},${LAN_BRIDGE}"
   shill --device-black-list="${BLACKLIST}"
 end script
