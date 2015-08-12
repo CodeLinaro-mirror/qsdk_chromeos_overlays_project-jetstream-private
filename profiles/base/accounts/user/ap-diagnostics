@@ -1,0 +1,6 @@
+user:ap-diagnostics
+uid:1109
+gid:1109
+gecos:ap-diagnostics
+home:/dev/null
+shell:/bin/false

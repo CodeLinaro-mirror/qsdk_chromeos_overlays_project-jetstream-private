@@ -68,6 +68,7 @@ src_install() {
 	dosbin "${OUT}"/ap-av
 	dosbin "${OUT}"/ap-configure
 	dosbin "${OUT}"/ap-controller
+	dosbin "${OUT}"/ap-diagnostics
 	dosbin "${OUT}"/ap-get-setup-setting
 	dosbin "${OUT}"/ap-light-control
 	dosbin "${OUT}"/ap-monitor
@@ -98,6 +99,7 @@ src_test() {
 pkg_preinst() {
 	enewuser ap-api-server
 	enewuser ap-controller
+	enewuser ap-diagnostics
 	enewuser ap-monitor
 	enewuser ap-update-manager
 	enewuser dnsmasq
@@ -105,6 +107,7 @@ pkg_preinst() {
 	enewuser miniupnpd
 	enewgroup ap-api-server
 	enewgroup ap-controller
+	enewgroup ap-diagnostics
 	enewgroup ap-monitor
 	enewgroup ap-update-manager
 	enewgroup dnsmasq
