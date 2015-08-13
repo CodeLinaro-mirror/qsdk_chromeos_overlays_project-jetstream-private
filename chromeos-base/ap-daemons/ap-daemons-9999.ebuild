@@ -75,6 +75,7 @@ src_install() {
 	dosbin "${OUT}"/ap-monitor
 	dosbin "${OUT}"/ap-ui-server
 	dosbin "${OUT}"/ap-update-manager
+	dosbin "${OUT}"/ap-wan-manager
 	dosbin "${OUT}"/shill-configure
 	dosbin "${OUT}"/speed-test
 	dosbin "${OUT}"/whisper
@@ -103,6 +104,7 @@ pkg_preinst() {
 	enewuser ap-diagnostics
 	enewuser ap-monitor
 	enewuser ap-update-manager
+	enewuser ap-wan-manager
 	enewuser dnsmasq
 	enewuser hostapd
 	enewuser miniupnpd
@@ -111,6 +113,7 @@ pkg_preinst() {
 	enewgroup ap-diagnostics
 	enewgroup ap-monitor
 	enewgroup ap-update-manager
+	enewgroup ap-wan-manager
 	enewgroup dnsmasq
 	enewgroup hostapd
 	enewgroup leds
