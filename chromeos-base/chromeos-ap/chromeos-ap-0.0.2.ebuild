@@ -11,6 +11,7 @@ LICENSE="BSD-Google"
 SLOT="0"
 KEYWORDS="*"
 
+# TODO(kemp): Remove the vpd dependency (crbug.com/p/44865).
 RDEPEND="
 	app-arch/gzip
 	app-shells/dash
@@ -18,6 +19,7 @@ RDEPEND="
 	chromeos-base/cryptohome
 	chromeos-base/feedback
 	chromeos-base/thermald
+	chromeos-base/vpd
 	dev-util/trace-cmd
 	net-dns/dnsmasq
 	net-misc/bridge-utils
