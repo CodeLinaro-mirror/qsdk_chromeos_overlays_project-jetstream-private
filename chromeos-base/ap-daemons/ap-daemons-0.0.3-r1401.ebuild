@@ -4,7 +4,7 @@
 EAPI=5
 
 CROS_WORKON_COMMIT=("c4124c4187f79eb8296526652b1d0c3db3bd460e" "63228668d921e2046d97af7627456938ffe101aa")
-CROS_WORKON_TREE=("d37ccd4f7485d702ca761aa1efda18ff81b0b83d" "516a97666801dc3202df5d3b7bc6561310392c14")
+CROS_WORKON_TREE=("d37ccd4f7485d702ca761aa1efda18ff81b0b83d" "20d52e90d19ab807630591ea558426af21932c15")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -77,6 +77,7 @@ src_install() {
 	dosbin "${OUT}"/ap-monitor
 	dosbin "${OUT}"/ap-ui-server
 	dosbin "${OUT}"/ap-update-manager
+	dosbin "${OUT}"/ap-wan-manager
 	dosbin "${OUT}"/shill-configure
 	dosbin "${OUT}"/speed-test
 	dosbin "${OUT}"/whisper
@@ -105,6 +106,7 @@ pkg_preinst() {
 	enewuser ap-diagnostics
 	enewuser ap-monitor
 	enewuser ap-update-manager
+	enewuser ap-wan-manager
 	enewuser dnsmasq
 	enewuser hostapd
 	enewuser miniupnpd
@@ -113,6 +115,7 @@ pkg_preinst() {
 	enewgroup ap-diagnostics
 	enewgroup ap-monitor
 	enewgroup ap-update-manager
+	enewgroup ap-wan-manager
 	enewgroup dnsmasq
 	enewgroup hostapd
 	enewgroup leds
