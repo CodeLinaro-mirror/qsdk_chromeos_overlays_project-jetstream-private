@@ -64,6 +64,10 @@ void light_set_master_brightness(uint8_t brightness);
 // current ambient brightness level will be returned via the output argument.
 bool light_get_ambient_brightness(uint8_t *level);
 
+// Returns the path to the proximity sensor if available.  Returns NULL
+// otherwise.
+const char *light_get_proximity_device_path();
+
 #ifdef __cplusplus
 }  // extern "C"
 #endif

@@ -8,6 +8,7 @@
 #include "ap/light_control.h"
 
 #include <stdbool.h>
+#include <stdlib.h>
 #include <syslog.h>
 
 #define LOG_FUNCTION() \
@@ -76,4 +77,8 @@ void light_set_master_brightness(uint8_t brightness) {
 bool light_get_ambient_brightness(uint8_t *level) {
   LOG_FUNCTION_PRINTF("no sensor available (returning %d)", false);
   return false;
+}
+
+const char *light_get_proximity_device() {
+  return NULL;
 }
