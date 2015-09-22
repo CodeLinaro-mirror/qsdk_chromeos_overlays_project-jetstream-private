@@ -22,6 +22,7 @@ RDEPEND="
 	chromeos-base/vpd
 	dev-util/trace-cmd
 	net-dns/dnsmasq
+	net-firewall/ebtables
 	net-misc/bridge-utils
 	net-misc/miniupnpd
 	net-wireless/crda
