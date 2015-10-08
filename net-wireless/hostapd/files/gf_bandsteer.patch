@@ -12,7 +12,7 @@ index eace68c..dcc7ad0 100644
  
  all: verify_config $(ALL)
 diff --git a/hostapd/main.c b/hostapd/main.c
-index dd389a8..ceb7a74 100644
+index dd389a8..4cb66d2 100644
 --- a/hostapd/main.c
 +++ b/hostapd/main.c
 @@ -36,6 +36,10 @@ struct hapd_global {
@@ -26,7 +26,30 @@ index dd389a8..ceb7a74 100644
  
  #ifndef CONFIG_NO_HOSTAPD_LOGGER
  static void hostapd_logger_cb(void *ctx, const u8 *addr, unsigned int module,
-@@ -456,6 +460,9 @@ static void usage(void)
+@@ -265,6 +269,10 @@ hostapd_interface_init(struct hapd_interfaces *interfaces,
+ 		return NULL;
+ 	}
+ 
++	if (bandsteer_interface_init(iface->conf->bss[0]->iface)) {
++		return NULL;
++	}
++
+ 	return iface;
+ }
+ 
+@@ -329,6 +337,11 @@ static int hostapd_global_init(struct hapd_interfaces *interfaces,
+ 		return -1;
+ 	}
+ 
++	if (bandsteer_init()) {
++		wpa_printf(MSG_ERROR, "Failed to initialize band steering");
++		return -1;
++	}
++
+ 	random_init(entropy_file);
+ 
+ #ifndef CONFIG_NATIVE_WINDOWS
+@@ -456,6 +469,9 @@ static void usage(void)
  		"        (records all messages regardless of debug verbosity)\n"
  #endif /* CONFIG_DEBUG_LINUX_TRACING */
  		"   -t   include timestamps in some debug messages\n"
@@ -36,7 +59,7 @@ index dd389a8..ceb7a74 100644
  		"   -v   show hostapd version\n");
  
  	exit(1);
-@@ -563,7 +570,8 @@ int main(int argc, char *argv[])
+@@ -563,7 +579,8 @@ int main(int argc, char *argv[])
  	interfaces.global_ctrl_sock = -1;
  
  	for (;;) {
@@ -46,7 +69,7 @@ index dd389a8..ceb7a74 100644
  		if (c < 0)
  			break;
  		switch (c) {
-@@ -624,6 +632,20 @@ int main(int argc, char *argv[])
+@@ -624,6 +641,20 @@ int main(int argc, char *argv[])
  		case 'u':
  			return gen_uuid(optarg);
  #endif /* CONFIG_WPS */
@@ -68,7 +91,7 @@ index dd389a8..ceb7a74 100644
  			usage();
  			break;
 diff --git a/src/ap/beacon.c b/src/ap/beacon.c
-index aa5821b..5f463a4 100644
+index aa5821b..b027954 100644
 --- a/src/ap/beacon.c
 +++ b/src/ap/beacon.c
 @@ -28,6 +28,7 @@
@@ -83,13 +106,13 @@ index aa5821b..5f463a4 100644
  	int noack;
  	enum ssid_match_result res;
  
-+        write_probe_timestamp(hapd, mgmt->sa, ssi_signal);
++	write_probe_timestamp(hapd, mgmt->sa, ssi_signal);
 +
  	ie = mgmt->u.probe_req.variable;
  	if (len < IEEE80211_HDRLEN + sizeof(mgmt->u.probe_req))
  		return;
 diff --git a/src/ap/ieee802_11.c b/src/ap/ieee802_11.c
-index 89911b1..5a9989d 100644
+index 89911b1..50b0865 100644
 --- a/src/ap/ieee802_11.c
 +++ b/src/ap/ieee802_11.c
 @@ -40,6 +40,7 @@
@@ -100,7 +123,7 @@ index 89911b1..5a9989d 100644
  
  
  u8 * hostapd_eid_supp_rates(struct hostapd_data *hapd, u8 *eid)
-@@ -1694,13 +1695,14 @@ static void send_assoc_resp(struct hostapd_data *hapd, struct sta_info *sta,
+@@ -1694,7 +1695,7 @@ static void send_assoc_resp(struct hostapd_data *hapd, struct sta_info *sta,
  
  static void handle_assoc(struct hostapd_data *hapd,
  			 const struct ieee80211_mgmt *mgmt, size_t len,
@@ -109,19 +132,12 @@ index 89911b1..5a9989d 100644
  {
  	u16 capab_info, listen_interval, seq_ctrl, fc;
  	u16 resp = WLAN_STATUS_SUCCESS;
- 	const u8 *pos;
- 	int left, i;
- 	struct sta_info *sta;
-+	struct os_reltime now, probe_time, bandsteer_until;
- 
- 	if (len < IEEE80211_HDRLEN + (reassoc ? sizeof(mgmt->u.reassoc_req) :
- 				      sizeof(mgmt->u.assoc_req))) {
-@@ -1758,6 +1760,12 @@ static void handle_assoc(struct hostapd_data *hapd,
+@@ -1758,6 +1759,12 @@ static void handle_assoc(struct hostapd_data *hapd,
  	}
  
  	sta = ap_get_sta(hapd, mgmt->sa);
 +
-+        if (should_steer_on_assoc(hapd, mgmt->sa, ssi_signal)) {
++	if (should_steer_on_assoc(hapd, mgmt->sa, ssi_signal)) {
 +		resp = WLAN_STATUS_ASSOC_REJECTED_TEMPORARILY;
 +		goto fail;
 +	}
@@ -129,7 +145,7 @@ index 89911b1..5a9989d 100644
  #ifdef CONFIG_IEEE80211R
  	if (sta && sta->auth_alg == WLAN_AUTH_FT &&
  	    (sta->flags & WLAN_STA_AUTH) == 0) {
-@@ -2256,12 +2264,12 @@ int ieee802_11_mgmt(struct hostapd_data *hapd, const u8 *buf, size_t len,
+@@ -2256,12 +2263,12 @@ int ieee802_11_mgmt(struct hostapd_data *hapd, const u8 *buf, size_t len,
  		break;
  	case WLAN_FC_STYPE_ASSOC_REQ:
  		wpa_printf(MSG_DEBUG, "mgmt::assoc_req");
@@ -146,10 +162,10 @@ index 89911b1..5a9989d 100644
  	case WLAN_FC_STYPE_DISASSOC:
 diff --git a/src/ap/steering.c b/src/ap/steering.c
 new file mode 100644
-index 0000000..58fee0e
+index 0000000..431058d
 --- /dev/null
 +++ b/src/ap/steering.c
-@@ -0,0 +1,335 @@
+@@ -0,0 +1,418 @@
 +/*
 + * hostapd / Interface steering
 + * Copyright (c) 2015 Google, Inc.
@@ -169,6 +185,69 @@ index 0000000..58fee0e
 +#include "common/wpa_ctrl.h"
 +#include "hostapd.h"
 +#include "steering.h"
++
++#define BANDSTEER_DIR_MODE S_IRWXU
++
++/* Creates the directory if it doesn't already exist.
++ * Returns 0 if the directory already exists or it was created.
++ * It does not attempt to create the parent directory.
++ */
++static int ensure_dir_exists(const char *path, mode_t mode) {
++	int rc;
++	rc = mkdir(path, mode);
++	if ((rc == -1) && (errno == EEXIST)) {
++		rc = 0;
++	}
++	return rc;
++}
++
++int bandsteer_init(const struct hostapd_data *hapd) {
++	char mkpath[256];
++	char *p;
++	int rc = 0;
++
++	if (!steering_path) {
++		return 0;
++	}
++	if (steering_path[0] != '/') {
++		wpa_printf(MSG_ERROR,
++		           "Band steering path (%s) is not absolute.",
++		           steering_path);
++		return -1;
++	}
++
++	strncpy(mkpath, steering_path, 255);
++	mkpath[255] = '\0';
++	for (p=&mkpath[1]; p && !rc; ) {
++		if (*p == '\0') {
++			/* No more subdirectories to check/create */
++			return 0;
++		}
++		if (*p == '/') {
++			/* Consecutive slashes in pathname */
++			return -1;
++		}
++		p = strchr(p, '/');
++		if (!p) {
++			/* This is the last subdirectory component */
++			return ensure_dir_exists(mkpath, BANDSTEER_DIR_MODE);
++		}
++		*p = '\0';
++		rc = ensure_dir_exists(mkpath, BANDSTEER_DIR_MODE);
++		*p = '/';
++		p++;
++	}
++	return rc;
++}
++
++int bandsteer_interface_init(char *interface_name) {
++	char mkpath[256];
++	if (!steering_path) {
++		return 0;
++	}
++	snprintf(mkpath, 256, "%s/%s", steering_path, interface_name);
++	return ensure_dir_exists(mkpath, BANDSTEER_DIR_MODE);
++}
 +
 +static int get_timestamp_filename(const u8 *mac,
 +                                  const struct hostapd_data *hapd,
@@ -197,12 +276,24 @@ index 0000000..58fee0e
 +}
 +
 +/* Only garbage collect LOG_PROBE files. */
-+static int should_garbage_collect(const struct dirent *name) {
++static int should_garbage_collect(const struct dirent *name, int type) {
 +	char *extension = os_strrchr(name->d_name, '.');
 +	char buf[4];
-+	os_snprintf(buf, sizeof(buf), ".%d", LOG_PROBE);
++	os_snprintf(buf, sizeof(buf), ".%d", type);
 +
 +	return os_strncmp(extension, buf, sizeof(buf)) == 0;
++}
++
++static int is_probe_timestamp(const struct dirent *name) {
++	return should_garbage_collect(name, LOG_PROBE);
++}
++
++static int is_assoc_timestamp(const struct dirent *name) {
++	return should_garbage_collect(name, LOG_ASSOC);
++}
++
++static int is_failed_timestamp(const struct dirent *name) {
++	return should_garbage_collect(name, LOG_BANDSTEERING_FAILED);
 +}
 +
 +static int file_ctime_lt(const struct dirent **a, const struct dirent **b) {
@@ -220,21 +311,24 @@ index 0000000..58fee0e
 + * Delete all but the most recent MAX_TIMESTAMP_FILES files of type LOG_PROBE in
 + * request_logging_path.  Returns the number of files deleted.
 + */
-+static int garbage_collect_timestamp_files(const struct hostapd_data *hapd) {
++static int garbage_collect_timestamp_files(
++		const struct hostapd_data *hapd,
++		logged_request_type type) {
 +	int num_timestamp_files = 0, num_timestamp_files_deleted = 0, i = 0;
 +	struct dirent **namelist;
 +	char original_cwd[1024];
 +	char timestamp_dir[1024];
 +	char *filename;
 +	int error = 0;
++	int (*timestamp_filter)(const struct dirent *) = NULL;
 +
 +	if (getcwd(original_cwd, sizeof(original_cwd)) == NULL) {
 +		wpa_printf(MSG_ERROR, "getcwd(): %s", strerror(errno));
 +		return -1;
 +	}
 +
-+        os_snprintf(timestamp_dir, sizeof(timestamp_dir), "%s/%s",
-+                 steering_path, hapd->conf->iface);
++	os_snprintf(timestamp_dir, sizeof(timestamp_dir), "%s/%s",
++	            steering_path, hapd->conf->iface);
 +
 +	if (chdir(timestamp_dir) == -1) {
 +		wpa_printf(MSG_ERROR, "chdir(%s): %s",
@@ -242,8 +336,20 @@ index 0000000..58fee0e
 +		return -1;
 +	}
 +
++	switch(type) {
++	case LOG_PROBE:
++		timestamp_filter = is_probe_timestamp;
++		break;
++	case LOG_ASSOC:
++		timestamp_filter = is_assoc_timestamp;
++		break;
++	case LOG_BANDSTEERING_FAILED:
++		timestamp_filter = is_failed_timestamp;
++		break;
++	}
++
 +	num_timestamp_files = scandir(timestamp_dir, &namelist,
-+	                              should_garbage_collect, file_ctime_lt);
++	                              timestamp_filter, file_ctime_lt);
 +	for (i = 0; i < num_timestamp_files; ++i) {
 +		if (MAX_STEERING_TIMESTAMP_FILES <
 +		    /* The -2 is because scandir includes "." and "..". */
@@ -259,13 +365,13 @@ index 0000000..58fee0e
 +			}
 +		}
 +		os_free(namelist[i]);
-+	}
++ 	}
 +	os_free(namelist);
 +
 +	if (chdir(original_cwd) == -1) {
 +		wpa_printf(MSG_ERROR, "chdir(%s): %s", original_cwd, strerror(errno));
 +		return -1;
-+	}
++ 	}
 +
 +	return error ? -1 : num_timestamp_files_deleted;
 +}
@@ -276,10 +382,10 @@ index 0000000..58fee0e
 + * timestamp.  Returns 1 if the read succeeded, 0 otherwise.
 + */
 +static int read_timestamp(const struct hostapd_data *hapd,
-+                   const u8 *mac,
-+                   logged_request_type type,
-+                   steering_path_type path_type,
-+                   struct os_reltime *timestamp) {
++                          const u8 *mac,
++                          logged_request_type type,
++                          steering_path_type path_type,
++                          struct os_reltime *timestamp) {
 +	FILE *f;
 +	char filename[1024];
 +	int success = 1;
@@ -316,9 +422,6 @@ index 0000000..58fee0e
 +	return success;
 +}
 +
-+/* TODO: create timestamp directories */
-+/* TODO(walker): garbage collect all timestamp files */
-+
 +/**
 + * Writes timestamp for the source address in mgmt to request_logging_path.
 + * Also garbage collects timestamps.
@@ -332,7 +435,7 @@ index 0000000..58fee0e
 +	char filename[1024], tmp_filename[1024];
 +	int success = 0;
 +
-+	if (garbage_collect_timestamp_files(hapd) == -1) {
++	if (garbage_collect_timestamp_files(hapd, type) == -1) {
 +		wpa_printf(MSG_ERROR,
 +		           "Garbage collecting steering timestamp files failed: %s",
 +		           strerror(errno));
@@ -344,8 +447,8 @@ index 0000000..58fee0e
 +		return 0;
 +	}
 +
-+	/* Create a temporary filename to prevent multiple interfaces on the same band
-+	 * from touching each others' writes.
++	/* Create a temporary filename to prevent multiple interfaces on the
++	 * same band from touching each others' writes.
 +	 */
 +	if (os_snprintf(tmp_filename, sizeof(tmp_filename), "%s%s", filename,
 +	                os_strrchr(hapd->iface->config_fname, '.')) < 0) {
@@ -396,12 +499,6 @@ index 0000000..58fee0e
 +	struct os_reltime now, prev_timestamp;
 +
 +	os_get_reltime(&now);
-+	if (garbage_collect_timestamp_files(hapd) == -1) {
-+		wpa_printf(MSG_ERROR,
-+		           "Garbage collecting steering timestamp files failed: %s",
-+		           strerror(errno));
-+		return 0;
-+	}
 +	if (!read_timestamp(hapd, mac, type, LOGGING_PATH, &prev_timestamp) ||
 +	    os_reltime_expired(&now, &prev_timestamp,
 +	                       BANDSTEERING_FRESH_SECONDS)) {
@@ -410,7 +507,7 @@ index 0000000..58fee0e
 +			return 0;
 +		}
 +	}
-+        return 1;
++	return 1;
 +}
 +
 +int write_probe_timestamp(const struct hostapd_data *hapd,
@@ -422,7 +519,7 @@ index 0000000..58fee0e
 +	}
 +
 +	os_get_reltime(&now);
-+        maybe_write_timestamp(hapd, mac, LOG_PROBE, &now);
++	maybe_write_timestamp(hapd, mac, LOG_PROBE, &now);
 +	return 0;
 +}
 +
@@ -434,63 +531,65 @@ index 0000000..58fee0e
 +                          const u8 *sta_mac,
 +                          int ssi_signal) {
 +	struct os_reltime now, probe_time, bandsteer_time;
-+        if (steering_target_interface == NULL) {
++	if (steering_target_interface == NULL) {
 +		return FALSE;
-+        }
++	}
 +	if (!strcmp(steering_target_interface, hapd->conf->iface)) {
 +		wpa_printf(MSG_INFO, "Assoc request from " MACSTR
-+                           " on steering target interface (%s)",
-+                           MAC2STR(sta_mac), hapd->conf->iface);
++		           " on steering target interface (%s)",
++		           MAC2STR(sta_mac), hapd->conf->iface);
 +		return FALSE;
-+        }
++	}
 +
-+        /* Steering is enabled and this is not the target interface. */
++	/* Steering is enabled and this is not the target interface. */
 +	os_get_reltime(&now);
 +
 +	if (!read_timestamp(hapd, sta_mac, LOG_PROBE, STEERING_PATH, &probe_time)) {
 +		wpa_printf(MSG_INFO, "Not a bandsteering candidate: "
-+                           MACSTR " on %s",
++		           MACSTR " on %s",
 +		           MAC2STR(sta_mac), hapd->conf->iface);
 +		return FALSE;
-+        }
++	}
 +
-+        /* Determine if sta has a strong enough signal, either on this band
-+         * or recently on the target band. */
-+        /* TODO(walker): How long can probe indicate strong-enough signal? */
-+        /* TODO(walker): Consider resetting steering state when connected */
-+        if (os_reltime_expired(&now, &probe_time,
-+                               BANDSTEERING_EXPIRATION_SECONDS) &&
-+            (ssi_signal < steering_rsi_threshold)) {
++	/* Determine if sta has a strong enough signal, either on this band
++	 * or recently on the target band. */
++	/* TODO(walker): How long can probe indicate strong-enough signal? */
++	/* TODO(walker): Consider resetting steering state when connected */
++	if (os_reltime_expired(&now, &probe_time,
++	                       BANDSTEERING_EXPIRATION_SECONDS) &&
++	    (ssi_signal < steering_rsi_threshold)) {
 +		wpa_printf(MSG_INFO, "Bandsteering candidate signal too weak to steer: "
-+                           MACSTR " on %s",
++		           MACSTR " on %s",
 +		           MAC2STR(sta_mac), hapd->conf->iface);
-+          return FALSE;
-+        }
++		return FALSE;
++	}
 +
-+	/* Do not steer station if it has been steered recently. */
-+	if (!read_timestamp(hapd, sta_mac, LOG_ASSOC, LOGGING_PATH,
-+	                         &bandsteer_time) ||
-+            !os_reltime_expired(&now, &bandsteer_time,
-+                                BANDSTEERING_EXPIRATION_SECONDS)) {
++	/* Steer station if it has not been steered recently. It has been
++	 * steered recently if the assoc timestamp exists and has not
++	 * expired. */
++	if (!(read_timestamp(hapd, sta_mac, LOG_ASSOC,
++	                    LOGGING_PATH, &bandsteer_time) &&
++	      !os_reltime_expired(&now, &bandsteer_time,
++	                          BANDSTEERING_EXPIRATION_SECONDS))) {
 +		write_timestamp(hapd, sta_mac, LOG_ASSOC, &now);
 +		wpa_msg(hapd->msg_ctx, MSG_INFO,
-+                               AP_STA_STEERING MACSTR,
-+                               MAC2STR(sta_mac));
-+                       return TRUE;
-+	} else {
-+		write_timestamp(hapd, sta_mac, LOG_BANDSTEERING_FAILED, &now);
-+		wpa_printf(MSG_INFO, "Bandsteering failed for "
-+                                  MACSTR ", associating on %s",
-+		           MAC2STR(sta_mac), hapd->conf->iface);
++		               AP_STA_STEERING MACSTR,
++		               MAC2STR(sta_mac));
++		return TRUE;
 +	}
++
++	write_timestamp(hapd, sta_mac, LOG_BANDSTEERING_FAILED, &now);
++	wpa_printf(MSG_INFO, "Bandsteering failed for "
++	           MACSTR ", associating on %s",
++	           MAC2STR(sta_mac), hapd->conf->iface);
 +	return FALSE;
 +}
 diff --git a/src/ap/steering.h b/src/ap/steering.h
 new file mode 100644
-index 0000000..7777545
+index 0000000..a7c688a
 --- /dev/null
 +++ b/src/ap/steering.h
-@@ -0,0 +1,59 @@
+@@ -0,0 +1,72 @@
 +/*
 + * hostapd / Interface steering
 + * Copyright (c) 2015 Google, Inc.
@@ -527,6 +626,19 @@ index 0000000..7777545
 +  LOGGING_PATH,
 +  STEERING_PATH,
 +  NUM_STEERING_PATH_TYPES } steering_path_type;
++
++/**
++ * Initializes infrastructure needed by band steering code. This should be
++ * called at startup.
++ */
++int bandsteer_init(const struct hostapd_data *hapd);
++
++/**
++ * Initializes bandsteering infrastructure related to one particular interface.
++ * This should be called after bandsteer_init() but prior to bringing up an
++ * AP on the interface.
++ */
++int bandsteer_interface_init(char *interface_name);
 +
 +/**
 + * Writes a probe timestamp for the mac address to request_logging_path if
