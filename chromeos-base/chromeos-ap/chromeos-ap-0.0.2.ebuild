@@ -28,6 +28,7 @@ RDEPEND="
 	net-wireless/crda
 	net-wireless/hostapd
 	net-wireless/wireless-regdb
+	net-wireless/wpa_supplicant
 	sys-apps/ethtool
 	!<chromeos-base/ap-daemons-0.0.3
 "
