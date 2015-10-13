@@ -79,6 +79,6 @@ bool light_get_ambient_brightness(uint8_t *level) {
   return false;
 }
 
-const char *light_get_proximity_device() {
+const char *light_get_proximity_device_path() {
   return NULL;
 }
