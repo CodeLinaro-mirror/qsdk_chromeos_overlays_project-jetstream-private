@@ -35,19 +35,13 @@ CLIENT_TESTS="
 "
 
 SERVER_TESTS="
+	+tests_jetstream_AuxRadioReboot
 	+tests_jetstream_Connect
 	+tests_jetstream_LanAddressPool
+	+tests_jetstream_Oobe
 	+tests_jetstream_SetSsidPsk
-	+tests_jetstream_SetSsidPsk.no_specific_bbsids
 	+tests_jetstream_WanStaticIP
-	+tests_jetstream_WanStaticIP.no_client_no_fixed_addresses
-	+tests_jetstream_Waveguide.1
-	+tests_jetstream_Waveguide.2
-	+tests_jetstream_Waveguide.3
-	+tests_jetstream_Waveguide.4
-	+tests_jetstream_AuxRadioReboot
-	+tests_jetstream_Oobe.prod
-	+tests_jetstream_Oobe.staging
+	+tests_jetstream_Waveguide
 "
 
 IUSE_TESTS="${CLIENT_TESTS} ${SERVER_TESTS}"
