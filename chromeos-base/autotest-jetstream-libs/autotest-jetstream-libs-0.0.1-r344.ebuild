@@ -4,11 +4,10 @@
 
 EAPI=4
 
-CROS_WORKON_COMMIT="644ef1ffc664a12543d0b293fd1c3f8b1e3d91d9"
-CROS_WORKON_TREE="9b76fe15d9ebb673ebdf50e6b45ec5a117d3d47e"
+CROS_WORKON_COMMIT="471c37957fd565acb81d8c722f3994f409fa3c60"
+CROS_WORKON_TREE="dd8f1d735274d96c05998e31996f9cd7ee5e3c7f"
 CROS_WORKON_PROJECT="chromeos/ap-daemons"
 CROS_WORKON_LOCALNAME="platform/ap-daemons"
-CROS_WORKON_SUBDIRS_TO_COPY="autotest"
 
 inherit cros-workon
 
@@ -20,6 +19,11 @@ KEYWORDS="*"
 RDEPEND=""
 DEPEND="${RDEPEND}"
 
+src_compile() {
+	protoc --proto_path="${S}" "${S}"/diagnostics/diagnostic_report.proto \
+		--python_out="${T}"
+}
+
 src_install() {
 	insinto "${AUTOTEST_BASE}"/client
 	doins -r "${S}"/autotest/client/cros
@@ -28,4 +32,7 @@ src_install() {
 	doins -r "${S}"/autotest/server/cros
 	insinto "${AUTOTEST_BASE}"
 	doins -r "${S}"/autotest/test_suites
+
+	insinto "${AUTOTEST_BASE}"/client/common_lib/cros/jetstream
+	doins -r "${T}"/diagnostics/*.py
 }

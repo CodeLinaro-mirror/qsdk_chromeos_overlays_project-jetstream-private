@@ -4,8 +4,8 @@
 
 EAPI=4
 
-CROS_WORKON_COMMIT="644ef1ffc664a12543d0b293fd1c3f8b1e3d91d9"
-CROS_WORKON_TREE="9b76fe15d9ebb673ebdf50e6b45ec5a117d3d47e"
+CROS_WORKON_COMMIT="471c37957fd565acb81d8c722f3994f409fa3c60"
+CROS_WORKON_TREE="dd8f1d735274d96c05998e31996f9cd7ee5e3c7f"
 CROS_WORKON_PROJECT="chromeos/ap-daemons"
 CROS_WORKON_LOCALNAME="platform/ap-daemons"
 CROS_WORKON_SUBDIRS_TO_COPY="autotest"
@@ -29,6 +29,7 @@ DEPEND="${RDEPEND}"
 
 CLIENT_TESTS="
 	+tests_jetstream_ApiServerDeveloperConfiguration
+	+tests_jetstream_DiagnosticReport
 	+tests_jetstream_GcdCommands
 	+tests_jetstream_LanAddress
 	+tests_jetstream_NetworkInterfaces
@@ -37,19 +38,13 @@ CLIENT_TESTS="
 "
 
 SERVER_TESTS="
+	+tests_jetstream_AuxRadioReboot
 	+tests_jetstream_Connect
 	+tests_jetstream_LanAddressPool
+	+tests_jetstream_Oobe
 	+tests_jetstream_SetSsidPsk
-	+tests_jetstream_SetSsidPsk.no_specific_bbsids
 	+tests_jetstream_WanStaticIP
-	+tests_jetstream_WanStaticIP.no_client_no_fixed_addresses
-	+tests_jetstream_Waveguide.1
-	+tests_jetstream_Waveguide.2
-	+tests_jetstream_Waveguide.3
-	+tests_jetstream_Waveguide.4
-	+tests_jetstream_AuxRadioReboot
-	+tests_jetstream_Oobe.prod
-	+tests_jetstream_Oobe.staging
+	+tests_jetstream_Waveguide
 "
 
 IUSE_TESTS="${CLIENT_TESTS} ${SERVER_TESTS}"
