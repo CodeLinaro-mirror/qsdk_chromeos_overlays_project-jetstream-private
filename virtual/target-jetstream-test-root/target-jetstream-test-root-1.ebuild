@@ -3,8 +3,6 @@
 
 EAPI="4"
 
-inherit udev
-
 DESCRIPTION="Jetstream-specific packages for the root of a test image"
 HOMEPAGE="http://dev.chromium.org/"
 
@@ -23,8 +21,6 @@ RDEPEND="
 S="${WORKDIR}"
 
 src_install() {
-	udev_dorules "${FILESDIR}"/udev/rules.d/*
-
 	# Install factory specific inhibit-* upstart jobs
 	insinto /etc/init
 	doins "${FILESDIR}"/factory/etc/init/*
