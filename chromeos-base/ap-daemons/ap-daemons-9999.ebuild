@@ -26,7 +26,7 @@ inherit cros-workon generate-upstart-conditions platform user
 LICENSE="BSD-Google"
 SLOT="0"
 KEYWORDS="~*"
-IUSE="test"
+IUSE="test profiling"
 
 RDEPEND="
 	chromeos-base/attestation
@@ -95,7 +95,41 @@ src_install() {
 }
 
 src_test() {
+	# The emulator (used for our ARM boards) only bind mounts certain paths,
+	# so the output much be placed here.
+	export GCOV_PREFIX="/mnt/host/source/ap-daemons-coverage-tmp"
+
+	# Strip off the first 9 directories of the output path.
+	# /build/${BOARD}/var/cache/portage/chromeos-base/
+	#     ap-daemons/out/Default
+	export GCOV_PREFIX_STRIP="9"
+
 	platform_test "run" "${OUT}/ap-daemons_unittest"
+
+	if use profiling; then
+		echo "Generating unit test coverage..."
+
+		rsync -r "${GCOV_PREFIX}"/platform/ap-daemons/ \
+			"${OUT}"/platform/ap-daemons/
+
+		lcov --no-external --capture --initial \
+			--directory "${OUT}"/platform/ap-daemons --directory \
+			"${S}" --output-file /tmp/lcov-initial &>/dev/null
+		lcov --no-external --capture --directory \
+			"${OUT}"/platform/ap-daemons --directory "${S}" \
+			--output-file /tmp/lcov-test &>/dev/null
+		lcov --add-tracefile /tmp/lcov-initial --add-tracefile \
+			/tmp/lcov-test --output-file /tmp/lcov-total \
+			&>/dev/null
+
+		output_path="/tmp/ap-daemons-coverage"
+		rm -rf "${output_path}"
+		mkdir "${output_path}"
+		genhtml --prefix "${S}" --ignore-errors source /tmp/lcov-total \
+			--output-directory="${output_path}" &>/dev/null
+
+		echo "Coverage data located at: ${output_path}"
+	fi
 }
 
 pkg_preinst() {
