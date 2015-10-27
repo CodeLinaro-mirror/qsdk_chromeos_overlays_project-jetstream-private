@@ -38,6 +38,7 @@ CLIENT_TESTS="
 SERVER_TESTS="
 	+tests_jetstream_AuxRadioReboot
 	+tests_jetstream_BridgeMode
+	+tests_jetstream_ClientCount
 	+tests_jetstream_Connect
 	+tests_jetstream_LanAddressPool
 	+tests_jetstream_Oobe
