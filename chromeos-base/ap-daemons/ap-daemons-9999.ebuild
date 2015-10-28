@@ -32,7 +32,7 @@ RDEPEND="
 	chromeos-base/attestation
 	chromeos-base/buffet
 	chromeos-base/chromeos-minijail
-	chromeos-base/libchromeos
+	chromeos-base/libbrillo
 	chromeos-base/shill
 	chromeos-base/power_manager
 	chromeos-base/update_engine
