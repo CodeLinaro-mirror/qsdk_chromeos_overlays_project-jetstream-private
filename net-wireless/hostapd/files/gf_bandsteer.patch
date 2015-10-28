@@ -160,12 +160,48 @@ index 89911b1..50b0865 100644
  		ret = 1;
  		break;
  	case WLAN_FC_STYPE_DISASSOC:
+diff --git a/src/ap/sta_info.c b/src/ap/sta_info.c
+index 7e75e1a..e76bb4e 100644
+--- a/src/ap/sta_info.c
++++ b/src/ap/sta_info.c
+@@ -1027,19 +1027,31 @@ void ap_sta_set_authorized(struct hostapd_data *hapd, struct sta_info *sta,
+ 		}
+ #endif /* CONFIG_P2P */
+ 
++		hostapd_logger(hapd->msg_ctx, sta->addr,
++		               HOSTAPD_MODULE_IEEE80211,
++		               HOSTAPD_LEVEL_INFO, "Connected");
+ 		wpa_msg(hapd->msg_ctx, MSG_INFO, AP_STA_CONNECTED "%s%s",
+ 			buf, ip_addr);
+ 
+ 		if (hapd->msg_ctx_parent &&
+ 		    hapd->msg_ctx_parent != hapd->msg_ctx)
++			hostapd_logger(hapd->msg_ctx_parent, sta->addr,
++			               HOSTAPD_MODULE_IEEE80211,
++			               HOSTAPD_LEVEL_INFO, "Connected");
+ 			wpa_msg_no_global(hapd->msg_ctx_parent, MSG_INFO,
+ 					  AP_STA_CONNECTED "%s%s",
+ 					  buf, ip_addr);
+ 	} else {
++		hostapd_logger(hapd->msg_ctx, sta->addr,
++		               HOSTAPD_MODULE_IEEE80211,
++		               HOSTAPD_LEVEL_INFO, "Disconnected");
+ 		wpa_msg(hapd->msg_ctx, MSG_INFO, AP_STA_DISCONNECTED "%s", buf);
+ 
+ 		if (hapd->msg_ctx_parent &&
+ 		    hapd->msg_ctx_parent != hapd->msg_ctx)
++			hostapd_logger(hapd->msg_ctx_parent, sta->addr,
++			               HOSTAPD_MODULE_IEEE80211,
++			               HOSTAPD_LEVEL_INFO, "Disconnected");
+ 			wpa_msg_no_global(hapd->msg_ctx_parent, MSG_INFO,
+ 					  AP_STA_DISCONNECTED "%s", buf);
+ 	}
 diff --git a/src/ap/steering.c b/src/ap/steering.c
 new file mode 100644
-index 0000000..431058d
+index 0000000..f17af97
 --- /dev/null
 +++ b/src/ap/steering.c
-@@ -0,0 +1,418 @@
+@@ -0,0 +1,466 @@
 +/*
 + * hostapd / Interface steering
 + * Copyright (c) 2015 Google, Inc.
@@ -201,14 +237,29 @@ index 0000000..431058d
 +	return rc;
 +}
 +
++/**
++ * Returns the interface name used for steering this BSS.  This corresponds to
++ * the name of the first BSS on the interface.
++ */
++static char *steering_interface_name(const struct hostapd_data *hapd) {
++  return hapd->iface->bss[0]->conf->iface;
++}
++
 +int bandsteer_init(const struct hostapd_data *hapd) {
 +	char mkpath[256];
 +	char *p;
 +	int rc = 0;
 +
 +	if (!steering_path) {
++		hostapd_logger(hapd->msg_ctx, NULL, HOSTAPD_MODULE_IEEE80211,
++		                 HOSTAPD_LEVEL_INFO, "Steering disabled");
 +		return 0;
 +	}
++
++	hostapd_logger(hapd, NULL, HOSTAPD_MODULE_IEEE80211, HOSTAPD_LEVEL_INFO,
++	               "Steering enabled: target=%s, dir=%s",
++	               steering_target_interface, steering_path);
++
 +	if (steering_path[0] != '/') {
 +		wpa_printf(MSG_ERROR,
 +		           "Band steering path (%s) is not absolute.",
@@ -259,7 +310,7 @@ index 0000000..431058d
 +	}
 +
 +	char *subdir = (path_type == STEERING_PATH) ?
-+	    steering_target_interface : hapd->conf->iface;
++	    steering_target_interface : steering_interface_name(hapd);
 +
 +	if (subdir == NULL) {
 +		return 0;
@@ -275,7 +326,6 @@ index 0000000..431058d
 +	return 1;
 +}
 +
-+/* Only garbage collect LOG_PROBE files. */
 +static int should_garbage_collect(const struct dirent *name, int type) {
 +	char *extension = os_strrchr(name->d_name, '.');
 +	char buf[4];
@@ -328,7 +378,7 @@ index 0000000..431058d
 +	}
 +
 +	os_snprintf(timestamp_dir, sizeof(timestamp_dir), "%s/%s",
-+	            steering_path, hapd->conf->iface);
++	            steering_path, steering_interface_name(hapd));
 +
 +	if (chdir(timestamp_dir) == -1) {
 +		wpa_printf(MSG_ERROR, "chdir(%s): %s",
@@ -482,8 +532,9 @@ index 0000000..431058d
 +		return 0;
 +	}
 +
-+	wpa_printf(MSG_INFO, "Set timestamp for " MACSTR " (iface=%s, type=%d)",
-+	           MAC2STR(mac), hapd->conf->iface, type);
++	wpa_printf(MSG_INFO, "Set timestamp for " MACSTR " (iface=%s/%s, type=%d)",
++	           MAC2STR(mac), steering_interface_name(hapd),
++	           hapd->conf->iface, type);
 +	return success;
 +}
 +
@@ -530,14 +581,21 @@ index 0000000..431058d
 +int should_steer_on_assoc(const struct hostapd_data *hapd,
 +                          const u8 *sta_mac,
 +                          int ssi_signal) {
-+	struct os_reltime now, probe_time, bandsteer_time;
++	struct os_reltime now, probe_time, bandsteer_time, delta_time;
++	int have_timestamp;
++	char *steering_name;
 +	if (steering_target_interface == NULL) {
 +		return FALSE;
 +	}
-+	if (!strcmp(steering_target_interface, hapd->conf->iface)) {
++	steering_name = steering_interface_name(hapd);
++	if (!strcmp(steering_target_interface, steering_name)) {
++		hostapd_logger(hapd->msg_ctx, sta_mac,
++		               HOSTAPD_MODULE_IEEE80211, HOSTAPD_LEVEL_INFO,
++		               "Assoc on steering target (%s)",
++		               steering_name);
 +		wpa_printf(MSG_INFO, "Assoc request from " MACSTR
-+		           " on steering target interface (%s)",
-+		           MAC2STR(sta_mac), hapd->conf->iface);
++		           " on steering target interface (%s/%s)",
++		           MAC2STR(sta_mac), steering_name, hapd->conf->iface);
 +		return FALSE;
 +	}
 +
@@ -545,9 +603,12 @@ index 0000000..431058d
 +	os_get_reltime(&now);
 +
 +	if (!read_timestamp(hapd, sta_mac, LOG_PROBE, STEERING_PATH, &probe_time)) {
++		hostapd_logger(hapd->msg_ctx, sta_mac,
++		               HOSTAPD_MODULE_IEEE80211, HOSTAPD_LEVEL_INFO,
++		               "Assoc no steer - non-candidate");
 +		wpa_printf(MSG_INFO, "Not a bandsteering candidate: "
-+		           MACSTR " on %s",
-+		           MAC2STR(sta_mac), hapd->conf->iface);
++		           MACSTR " on %s/%s",
++		           MAC2STR(sta_mac), steering_name, hapd->conf->iface);
 +		return FALSE;
 +	}
 +
@@ -558,20 +619,38 @@ index 0000000..431058d
 +	if (os_reltime_expired(&now, &probe_time,
 +	                       BANDSTEERING_EXPIRATION_SECONDS) &&
 +	    (ssi_signal < steering_rsi_threshold)) {
++		os_reltime_sub(&now, &probe_time, &delta_time);
++		hostapd_logger(hapd->msg_ctx, sta_mac,
++		               HOSTAPD_MODULE_IEEE80211, HOSTAPD_LEVEL_INFO,
++		               "Assoc no steer - weak signal; "
++		               "rssi=%d delta_t=%d.%02d",
++		               ssi_signal, delta_time.sec,
++		               delta_time.usec / 10000);
 +		wpa_printf(MSG_INFO, "Bandsteering candidate signal too weak to steer: "
-+		           MACSTR " on %s",
-+		           MAC2STR(sta_mac), hapd->conf->iface);
++		           MACSTR " on %s/%s",
++		           MAC2STR(sta_mac), steering_name, hapd->conf->iface);
 +		return FALSE;
 +	}
 +
-+	/* Steer station if it has not been steered recently. It has been
-+	 * steered recently if the assoc timestamp exists and has not
-+	 * expired. */
-+	if (!(read_timestamp(hapd, sta_mac, LOG_ASSOC,
-+	                    LOGGING_PATH, &bandsteer_time) &&
-+	      !os_reltime_expired(&now, &bandsteer_time,
-+	                          BANDSTEERING_EXPIRATION_SECONDS))) {
++	/* Steer station if it has never been steered or if it hasn't been
++	 * steered recently. */
++	have_timestamp = read_timestamp(hapd, sta_mac, LOG_ASSOC,
++	                                LOGGING_PATH, &bandsteer_time);
++	if (!have_timestamp ||
++	    os_reltime_expired(&now, &bandsteer_time,
++	                       BANDSTEERING_EXPIRATION_SECONDS)) {
 +		write_timestamp(hapd, sta_mac, LOG_ASSOC, &now);
++		if (!have_timestamp) {
++			delta_time.sec = 0;
++			delta_time.usec = 0;
++		} else {
++			os_reltime_sub(&now, &bandsteer_time, &delta_time);
++		}
++		hostapd_logger(hapd->msg_ctx, sta_mac,
++		               HOSTAPD_MODULE_IEEE80211, HOSTAPD_LEVEL_INFO,
++		               "Assoc steer; rssi=%d delta_t=%d.%02d",
++		               ssi_signal, delta_time.sec,
++		               delta_time.usec / 10000);
 +		wpa_msg(hapd->msg_ctx, MSG_INFO,
 +		               AP_STA_STEERING MACSTR,
 +		               MAC2STR(sta_mac));
@@ -579,9 +658,14 @@ index 0000000..431058d
 +	}
 +
 +	write_timestamp(hapd, sta_mac, LOG_BANDSTEERING_FAILED, &now);
++	os_reltime_sub(&now, &bandsteer_time, &delta_time);
++	hostapd_logger(hapd->msg_ctx, sta_mac,
++	               HOSTAPD_MODULE_IEEE80211, HOSTAPD_LEVEL_INFO,
++	               "Assoc steer fail; delta_t=%d.%02d",
++	               delta_time.sec, delta_time.usec / 10000);
 +	wpa_printf(MSG_INFO, "Bandsteering failed for "
-+	           MACSTR ", associating on %s",
-+	           MAC2STR(sta_mac), hapd->conf->iface);
++	           MACSTR ", associating on %s/%s",
++	           MAC2STR(sta_mac), steering_name, hapd->conf->iface);
 +	return FALSE;
 +}
 diff --git a/src/ap/steering.h b/src/ap/steering.h
