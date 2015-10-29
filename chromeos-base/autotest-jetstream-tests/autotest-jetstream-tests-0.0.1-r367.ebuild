@@ -4,8 +4,8 @@
 
 EAPI=4
 
-CROS_WORKON_COMMIT="9d1fbd99776f0800d69589e899885a4cfa33ebbf"
-CROS_WORKON_TREE="3f5549612def44b0c7206dccc84280057a8b7440"
+CROS_WORKON_COMMIT="73917c15161d7a012beb09161b5159a5087dd048"
+CROS_WORKON_TREE="08102f1d4fea846c4d75adcc7cbced648508ff75"
 CROS_WORKON_PROJECT="chromeos/ap-daemons"
 CROS_WORKON_LOCALNAME="platform/ap-daemons"
 CROS_WORKON_SUBDIRS_TO_COPY="autotest"
@@ -31,7 +31,6 @@ CLIENT_TESTS="
 	+tests_jetstream_ApiServerDeveloperConfiguration
 	+tests_jetstream_DiagnosticReport
 	+tests_jetstream_GcdCommands
-	+tests_jetstream_LanAddress
 	+tests_jetstream_NetworkInterfaces
 	+tests_jetstream_PortForwarding
 	+tests_jetstream_WanCustomDns
@@ -42,7 +41,6 @@ SERVER_TESTS="
 	+tests_jetstream_BridgeMode
 	+tests_jetstream_ClientCount
 	+tests_jetstream_Connect
-	+tests_jetstream_LanAddressPool
 	+tests_jetstream_Oobe
 	+tests_jetstream_SetSsidPsk
 	+tests_jetstream_WanStaticIP
