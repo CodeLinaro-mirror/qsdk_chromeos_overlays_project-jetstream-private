@@ -48,6 +48,7 @@ RDEPEND="
 	net-misc/socat
 	sys-apps/dbus
 	sys-apps/iproute2
+	virtual/jetstream-platform-settings
 	virtual/jetstream-platform-support
 	!<chromeos-base/chromeos-ap-0.0.2
 	"
