@@ -26,20 +26,25 @@ RDEPEND="
 DEPEND="${RDEPEND}"
 
 CLIENT_TESTS="
+	+tests_jetstream_ApiServerAttestation
 	+tests_jetstream_ApiServerDeveloperConfiguration
 	+tests_jetstream_DiagnosticReport
 	+tests_jetstream_GcdCommands
 	+tests_jetstream_NetworkInterfaces
 	+tests_jetstream_PortForwarding
+	+tests_jetstream_PrioritizedDevice
 	+tests_jetstream_WanCustomDns
 "
 
 SERVER_TESTS="
 	+tests_jetstream_AuxRadioReboot
 	+tests_jetstream_BridgeMode
+	+tests_jetstream_ChannelChangeStress
 	+tests_jetstream_ClientCount
 	+tests_jetstream_Connect
 	+tests_jetstream_Oobe
+	+tests_jetstream_Reboot
+	+tests_jetstream_RenameDevice
 	+tests_jetstream_SetSsidPsk
 	+tests_jetstream_WanStaticIP
 	+tests_jetstream_Waveguide
