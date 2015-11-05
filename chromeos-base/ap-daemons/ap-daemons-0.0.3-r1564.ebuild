@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("3efaf3da96e671ce6c95be001108b532acb483e1" "5f8c84f7ccbbde83d88d6d79d0223141c91787b0")
-CROS_WORKON_TREE=("f01a17ba99336c5fac5951a9a2407dab9a7dc4aa" "9ee662aca51295f46ec01cae672513f0cbf5bf04")
+CROS_WORKON_COMMIT=("3efaf3da96e671ce6c95be001108b532acb483e1" "ff516efb68e0649e1a042f90ebf0a44f2b301297")
+CROS_WORKON_TREE=("f01a17ba99336c5fac5951a9a2407dab9a7dc4aa" "e82b57195582a7d7587f63704b709db15b2dfb08")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -50,6 +50,7 @@ RDEPEND="
 	net-misc/socat
 	sys-apps/dbus
 	sys-apps/iproute2
+	virtual/jetstream-platform-settings
 	virtual/jetstream-platform-support
 	!<chromeos-base/chromeos-ap-0.0.2
 	"
