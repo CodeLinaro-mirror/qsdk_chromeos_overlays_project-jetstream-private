@@ -30,6 +30,8 @@ CLIENT_TESTS="
 	+tests_jetstream_ApiServerDeveloperConfiguration
 	+tests_jetstream_DiagnosticReport
 	+tests_jetstream_GcdCommands
+	+tests_jetstream_GuestFirewall
+	+tests_jetstream_GuestInterfaces
 	+tests_jetstream_LocalApi
 	+tests_jetstream_NetworkInterfaces
 	+tests_jetstream_PortForwarding
