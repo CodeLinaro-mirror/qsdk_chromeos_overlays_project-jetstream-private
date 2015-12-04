@@ -39,6 +39,14 @@ RDEPEND="${DEPEND}"
 
 S="${S}/${PN}"
 
+src_prepare() {
+	pushd .. >/dev/null
+	epatch "${FILESDIR}/0001-mesh-Generate-proper-AID-for-peer.patch"
+	epatch "${FILESDIR}/0002-Set-WMM-flag-to-Mesh-STA-by-default.patch"
+	epatch "${FILESDIR}/0003-Add-VHT-support-for-Mesh.patch"
+	popd >/dev/null
+}
+
 src_configure() {
 	local CFGFILE=${S}/.config
 
@@ -157,6 +165,8 @@ src_configure() {
 
 	# Mesh support
 	echo "CONFIG_MESH=y" >> ${CFGFILE}
+	echo "CONFIG_IEEE80211N=y" >> ${CFGFILE}
+	echo "CONFIG_IEEE80211AC=y" >> ${CFGFILE}
 }
 
 src_compile() {
