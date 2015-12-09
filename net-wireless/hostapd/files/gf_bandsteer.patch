@@ -199,10 +199,10 @@ index 7e75e1a..5523a56 100644
  	}
 diff --git a/src/ap/steering.c b/src/ap/steering.c
 new file mode 100644
-index 0000000..ad8209a
+index 0000000..6f6e312
 --- /dev/null
 +++ b/src/ap/steering.c
-@@ -0,0 +1,644 @@
+@@ -0,0 +1,645 @@
 +/*
 + * hostapd / Interface steering
 + * Copyright (c) 2015 Google, Inc.
@@ -345,7 +345,8 @@ index 0000000..ad8209a
 +		                   hapd->conf->ssid.ssid,
 +		                   hapd->conf->ssid.ssid_len);
 +	} else if (interface_type == TARGET_INTERFACE) {
-+        	pos += os_strlcpy(&buf[pos], steering_target_interface,
++		pos += os_strlcpy(&buf[pos], "i_", buf_size - pos);
++		pos += os_strlcpy(&buf[pos], steering_target_interface,
 +		                  buf_size - pos);
 +	} else {
 +		pos += os_strlcpy(&buf[pos], "i_", buf_size - pos);
