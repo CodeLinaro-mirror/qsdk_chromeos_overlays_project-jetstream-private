@@ -11,6 +11,8 @@ SLOT="0"
 KEYWORDS="*"
 IUSE=""
 
+RDEPEND="net-misc/dhcp"
+
 S=${WORKDIR}
 
 src_install() {
