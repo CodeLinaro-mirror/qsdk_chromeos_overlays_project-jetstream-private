@@ -46,8 +46,12 @@ SERVER_TESTS="
 	+tests_jetstream_ClientCount
 	+tests_jetstream_CloudBridgeMode
 	+tests_jetstream_Connect
+	+tests_jetstream_LedBrightness
 	+tests_jetstream_Oobe
+	+tests_jetstream_OobeViaClient
+	+tests_jetstream_PrioritizedDevice
 	+tests_jetstream_Reboot
+	+tests_jetstream_RebootViaCloud
 	+tests_jetstream_RenameDevice
 	+tests_jetstream_SetSsidPsk
 	+tests_jetstream_WanStaticIP
