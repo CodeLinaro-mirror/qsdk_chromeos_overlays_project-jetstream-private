@@ -1,0 +1,2 @@
+ACTION=="add", SUBSYSTEM=="net", SUBSYSTEMS=="usb", KERNEL=="eth*", RUN+="/lib/udev/configure_usb_test_interface.sh add %k"
+ACTION=="remove", SUBSYSTEM=="net", SUBSYSTEMS=="usb", KERNEL=="eth*", RUN+="/lib/udev/configure_usb_test_interface.sh remove %k"

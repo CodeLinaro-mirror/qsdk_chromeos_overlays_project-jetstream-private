@@ -3,6 +3,8 @@
 
 EAPI="4"
 
+inherit udev
+
 DESCRIPTION="Jetstream-specific packages for the root of a test image"
 HOMEPAGE="http://dev.chromium.org/"
 
@@ -29,4 +31,8 @@ src_install() {
 	insinto /etc/init
 	doins "${FILESDIR}"/test/etc/init/*
 	dosym  /usr/local/lib/sa/sadc /usr/local/bin/sadc
+
+	udev_dorules "${FILESDIR}"/test/lib/udev/rules.d/*
+	exeinto /lib/udev
+	doexe "${FILESDIR}"/test/lib/udev/*
 }
