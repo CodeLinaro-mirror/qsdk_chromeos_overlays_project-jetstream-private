@@ -119,11 +119,13 @@ src_test() {
 			--directory "${OUT}"/platform/ap-daemons --directory \
 			"${S}" --output-file /tmp/lcov-initial &>/dev/null
 		lcov --no-external --capture --directory \
-			"${OUT}"/platform/ap-daemons --directory "${S}" \
+			"${OUT}"/platform/ap-daemons \
 			--output-file /tmp/lcov-test &>/dev/null
 		lcov --add-tracefile /tmp/lcov-initial --add-tracefile \
 			/tmp/lcov-test --output-file /tmp/lcov-total \
 			&>/dev/null
+		lcov --remove /tmp/lcov-total "/usr*" "/build/*/usr*" \
+			"/build/*/var*" -o /tmp/lcov-total &>/dev/null
 
 		output_path="/tmp/ap-daemons-coverage"
 		rm -rf "${output_path}"
