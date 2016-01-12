@@ -74,6 +74,7 @@ src_install() {
 	dosbin "${OUT}"/ap-get-setup-setting
 	dosbin "${OUT}"/ap-light-control
 	dosbin "${OUT}"/ap-monitor
+	dosbin "${OUT}"/ap-reflector
 	dosbin "${OUT}"/ap-ui-server
 	dosbin "${OUT}"/ap-update-manager
 	dosbin "${OUT}"/ap-wan-manager
@@ -143,6 +144,7 @@ pkg_preinst() {
 	enewuser ap-controller
 	enewuser ap-diagnostics
 	enewuser ap-monitor
+	enewuser ap-reflector
 	enewuser ap-update-manager
 	enewuser ap-wan-manager
 	enewuser dnsmasq
@@ -152,6 +154,7 @@ pkg_preinst() {
 	enewgroup ap-controller
 	enewgroup ap-diagnostics
 	enewgroup ap-monitor
+	enewgroup ap-reflector
 	enewgroup ap-update-manager
 	enewgroup ap-wan-manager
 	enewgroup dnsmasq
