@@ -112,7 +112,7 @@ index aa5821b..b027954 100644
  	if (len < IEEE80211_HDRLEN + sizeof(mgmt->u.probe_req))
  		return;
 diff --git a/src/ap/ieee802_11.c b/src/ap/ieee802_11.c
-index 89911b1..50b0865 100644
+index 89911b1..f881f00 100644
 --- a/src/ap/ieee802_11.c
 +++ b/src/ap/ieee802_11.c
 @@ -40,6 +40,7 @@
@@ -137,7 +137,7 @@ index 89911b1..50b0865 100644
  
  	sta = ap_get_sta(hapd, mgmt->sa);
 +
-+	if (should_steer_on_assoc(hapd, mgmt->sa, ssi_signal)) {
++	if (should_steer_on_assoc(hapd, mgmt->sa, ssi_signal, reassoc)) {
 +		resp = WLAN_STATUS_ASSOC_REJECTED_TEMPORARILY;
 +		goto fail;
 +	}
@@ -199,10 +199,10 @@ index 7e75e1a..5523a56 100644
  	}
 diff --git a/src/ap/steering.c b/src/ap/steering.c
 new file mode 100644
-index 0000000..6f6e312
+index 0000000..96ec990
 --- /dev/null
 +++ b/src/ap/steering.c
-@@ -0,0 +1,645 @@
+@@ -0,0 +1,661 @@
 +/*
 + * hostapd / Interface steering
 + * Copyright (c) 2015 Google, Inc.
@@ -736,8 +736,7 @@ index 0000000..6f6e312
 + * |mac| should be steered, 0 otherwise.
 + */
 +int should_steer_on_assoc(const struct hostapd_data *hapd,
-+                          const u8 *sta_mac,
-+                          int ssi_signal) {
++                          const u8 *sta_mac, int ssi_signal, int reassoc) {
 +	struct os_reltime now, probe_time, bandsteer_time, probe_delta_time, steer_delta_time;
 +	int have_timestamp;
 +	char *steering_name;
@@ -757,6 +756,17 @@ index 0000000..6f6e312
 +		return FALSE;
 +	}
 +	/* Steering is enabled and this is not the target interface. */
++
++	if (reassoc) {
++		hostapd_logger(hapd->msg_ctx, sta_mac,
++		               HOSTAPD_MODULE_IEEE80211, HOSTAPD_LEVEL_INFO,
++		               "Assoc no steer - reassoc; rssi=%d",
++		               ssi_signal);
++		wpa_msg(hapd->msg_ctx, MSG_INFO,
++		               AP_STA_NO_STEERING MACSTR " reassoc %d",
++		               MAC2STR(sta_mac), ssi_signal);
++		return FALSE;
++	}
 +
 +        /* Check that this station has previously connected on this SSID */
 +	if (!read_timestamp(hapd, sta_mac, STEER_EVENT_CONNECT,
@@ -788,14 +798,20 @@ index 0000000..6f6e312
 +		return FALSE;
 +	}
 +
-+	/* Determine if sta has a strong enough signal, either on this band
-+	 * or recently on the target band. */
-+	/* TODO(walker): How long can probe indicate strong-enough signal? */
-+	/* TODO(walker): Consider resetting steering state when connected */
++	/* We do not want to steer a station if its signal strength indicates
++	 * it is not a candidate NOW.
++	 * If the assoc signal strength is weak
++	 * (rssi < steering_rsi_threshold [dflt=-60]), then we will not steer.
++	 * If the assoc signal strength is not strong
++	 * (rssi < BANDSTEERING_THRESHOLD_RSSI [-45]) and we have not
++	 * recently (within BANDSTEERING_RECENT_SECONDS [15]) received a
++	 * probe request on the target interface, then we also will not
++	 * steer. */
 +	os_reltime_sub(&now, &probe_time, &probe_delta_time);
-+	if (os_reltime_expired(&now, &probe_time,
-+	                       BANDSTEERING_EXPIRATION_SECONDS) &&
-+	    (ssi_signal < steering_rsi_threshold)) {
++	if ((ssi_signal < steering_rsi_threshold) ||
++            ((os_reltime_expired(&now, &probe_time,
++	                       BANDSTEERING_RECENT_SECONDS) &&
++              (ssi_signal < BANDSTEERING_THRESHOLD_RSSI)))) {
 +		hostapd_logger(hapd->msg_ctx, sta_mac,
 +		               HOSTAPD_MODULE_IEEE80211, HOSTAPD_LEVEL_INFO,
 +		               "Assoc no steer - weak signal; "
@@ -850,10 +866,10 @@ index 0000000..6f6e312
 +}
 diff --git a/src/ap/steering.h b/src/ap/steering.h
 new file mode 100644
-index 0000000..5b10075
+index 0000000..e693219
 --- /dev/null
 +++ b/src/ap/steering.h
-@@ -0,0 +1,84 @@
+@@ -0,0 +1,97 @@
 +/*
 + * hostapd / Interface steering
 + * Copyright (c) 2015 Google, Inc.
@@ -869,9 +885,23 @@ index 0000000..5b10075
 +/* BANDSTEERING_FRESH_SECONDS is how long we consider a probe timestamp to be
 + * fresh (and we do not need to overwrite it). */
 +#define BANDSTEERING_FRESH_SECONDS 10
-+#define BANDSTEERING_EXPIRATION_SECONDS 120
++/* BANDSTEERING_EXPIRATION_SECONDS is how long, after steering a station, we
++ * allow it to connect to the non-target interface. */
++#define BANDSTEERING_EXPIRATION_SECONDS 210
++/* BANDSTEERING_THRESHOLD_RSSI is the minimum RSSI of the [2.4GHz] assoc request
++ * at which we will definitely steer candidate stations. */
++#define BANDSTEERING_THRESHOLD_RSSI -45
++/* BANDSTEERING_RECENT_SECONDS is the amount of time a probe on the target
++ * interface is considered recent. If the assoc request meets the MIN_RSSI
++ * and there has been a target probe request in the last RECENT_SECONDS, then
++ * we will steer the station. */
++#define BANDSTEERING_RECENT_SECONDS 15
 +
 +extern char *steering_path;
++/* steering_rsi_threshold is the minimum RSSI for two things:
++ * 1. a probe request if it is to be recorded on an interface
++ * 2. the [2.4GHz] assoc request if we are to consider steering the station
++ *     We will never steer if the assoc request is weaker than this. */
 +extern int steering_rsi_threshold;
 +extern char *steering_target_interface;
 +
@@ -931,22 +961,22 @@ index 0000000..5b10075
 + * In the process, it records when the station was steered.
 + * Return 1 if it shold be steered, 0 otherwise.
 + */
-+int steer_on_assoc(const struct hostapd_data *hapd,
-+                   const u8 *sta_mac,
-+                   int ssi_signal);
++int should_steer_on_assoc(const struct hostapd_data *hapd,
++                          const u8 *sta_mac, int ssi_signal, int reassoc);
 +
 +extern int steering_mechanism;
 +
 +#endif /* STEERING_H */
 diff --git a/src/common/wpa_ctrl.h b/src/common/wpa_ctrl.h
-index 21f57e6..7993507 100644
+index 21f57e6..3c78e3f 100644
 --- a/src/common/wpa_ctrl.h
 +++ b/src/common/wpa_ctrl.h
-@@ -227,6 +227,7 @@ extern "C" {
+@@ -227,6 +227,8 @@ extern "C" {
  #define WPS_EVENT_AP_PIN_DISABLED "WPS-AP-PIN-DISABLED "
  #define AP_STA_CONNECTED "AP-STA-CONNECTED "
  #define AP_STA_DISCONNECTED "AP-STA-DISCONNECTED "
 +#define AP_STA_STEERING "AP-STA-STEERING "
++#define AP_STA_NO_STEERING "AP-STA-NO-STEERING "
  
  #define AP_REJECTED_MAX_STA "AP-REJECTED-MAX-STA "
  #define AP_REJECTED_BLOCKED_STA "AP-REJECTED-BLOCKED-STA "
