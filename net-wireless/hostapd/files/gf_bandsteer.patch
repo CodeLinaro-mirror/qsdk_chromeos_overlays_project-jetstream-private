@@ -161,10 +161,10 @@ index 89911b1..f881f00 100644
  		break;
  	case WLAN_FC_STYPE_DISASSOC:
 diff --git a/src/ap/sta_info.c b/src/ap/sta_info.c
-index 7e75e1a..5523a56 100644
+index 7e75e1a..c891200 100644
 --- a/src/ap/sta_info.c
 +++ b/src/ap/sta_info.c
-@@ -1027,19 +1027,32 @@ void ap_sta_set_authorized(struct hostapd_data *hapd, struct sta_info *sta,
+@@ -1027,19 +1027,33 @@ void ap_sta_set_authorized(struct hostapd_data *hapd, struct sta_info *sta,
  		}
  #endif /* CONFIG_P2P */
  
@@ -188,6 +188,7 @@ index 7e75e1a..5523a56 100644
 +		               HOSTAPD_MODULE_IEEE80211,
 +		               HOSTAPD_LEVEL_INFO, "Disconnected");
  		wpa_msg(hapd->msg_ctx, MSG_INFO, AP_STA_DISCONNECTED "%s", buf);
++		write_disconnect_timestamp(hapd, sta->addr);
  
  		if (hapd->msg_ctx_parent &&
  		    hapd->msg_ctx_parent != hapd->msg_ctx)
@@ -199,10 +200,10 @@ index 7e75e1a..5523a56 100644
  	}
 diff --git a/src/ap/steering.c b/src/ap/steering.c
 new file mode 100644
-index 0000000..96ec990
+index 0000000..cb5ca0b
 --- /dev/null
 +++ b/src/ap/steering.c
-@@ -0,0 +1,661 @@
+@@ -0,0 +1,706 @@
 +/*
 + * hostapd / Interface steering
 + * Copyright (c) 2015 Google, Inc.
@@ -489,6 +490,10 @@ index 0000000..96ec990
 +	return should_garbage_collect(name, STEER_EVENT_CONNECT);
 +}
 +
++static int is_defer_timestamp(const struct dirent *name) {
++	return should_garbage_collect(name, STEER_EVENT_DEFER);
++}
++
 +static int file_ctime_lt(const struct dirent **a, const struct dirent **b) {
 +	struct stat astat, bstat;
 +
@@ -543,11 +548,18 @@ index 0000000..96ec990
 +	case STEER_EVENT_CONNECT:
 +		timestamp_filter = is_connect_timestamp;
 +		break;
++	case STEER_EVENT_DEFER:
++		timestamp_filter = is_defer_timestamp;
++		break;
 +	}
 +
 +	num_timestamp_files = scandir(timestamp_dir, &namelist,
 +	                              timestamp_filter, file_ctime_lt);
++	/* TODO(walker): Remove eligible timestamps (like DEFER)
++	 * when they have expired. */
 +	for (i = 0; i < num_timestamp_files; ++i) {
++		/* TODO(walker): Check the below "-2" comment. With the filter
++		 * function, I do not believe "." and ".." are included. */
 +		if (MAX_STEERING_TIMESTAMP_FILES <
 +		    /* The -2 is because scandir includes "." and "..". */
 +		    (num_timestamp_files - 2) - num_timestamp_files_deleted) {
@@ -731,13 +743,27 @@ index 0000000..96ec990
 +	return 0;
 +}
 +
++int write_disconnect_timestamp(const struct hostapd_data *hapd,
++                               const u8 *sta_mac) {
++	struct os_reltime now;
++	os_get_reltime(&now);
++	/* TODO(walker): Reduce the number of extraneous timestamps by only
++	 * writing the timestamp for the target interface (but that assumes
++	 * the algorithm can never steer in multiple directions). Better
++	 * would just be to clean up expired timestamps when garbage
++	 * collecting. */
++	write_timestamp(hapd, sta_mac, STEER_EVENT_DEFER, &now);
++	return 0;
++}
++
 +/*
 + * To be called upon receiving an ASSOC request. Returns 1 if the sta with
 + * |mac| should be steered, 0 otherwise.
 + */
 +int should_steer_on_assoc(const struct hostapd_data *hapd,
 +                          const u8 *sta_mac, int ssi_signal, int reassoc) {
-+	struct os_reltime now, probe_time, bandsteer_time, probe_delta_time, steer_delta_time;
++	struct os_reltime now, probe_time, bandsteer_time, probe_delta_time,
++            steer_delta_time, defer_time;
 +	int have_timestamp;
 +	char *steering_name;
 +        char buf[128];
@@ -785,6 +811,26 @@ index 0000000..96ec990
 +        }
 +
 +	os_get_reltime(&now);
++
++	/* Do not steer if steering is currently deferred to the target */
++	/* TODO(walker): Probably more correct to store the actual expiration
++	 * in the timestamp, but that requires more complicated logic when
++	 * writing the timestamp, requiring that we write
++	 * max(current expiration, desired expiration) instead of just
++	 * overwriting the timestamp like we do now. For current code meets
++	 * our immediate needs. */
++	if (read_timestamp(hapd, sta_mac, STEER_EVENT_DEFER, TARGET_INTERFACE,
++	                   &defer_time) &&
++	    !os_reltime_expired(&now, &defer_time, BANDSTEERING_DEFER_SECONDS)) {
++		hostapd_logger(hapd->msg_ctx, sta_mac,
++		               HOSTAPD_MODULE_IEEE80211, HOSTAPD_LEVEL_INFO,
++		               "Assoc no steer - deferred; rssi=%d",
++		               ssi_signal);
++		wpa_msg(hapd->msg_ctx, MSG_INFO,
++		               AP_STA_NO_STEERING MACSTR " deferred %d",
++		               MAC2STR(sta_mac), ssi_signal);
++		return FALSE;
++	}
 +
 +	if (!read_timestamp(hapd, sta_mac, STEER_EVENT_PROBE, TARGET_INTERFACE,
 +	                    &probe_time)) {
@@ -866,10 +912,10 @@ index 0000000..96ec990
 +}
 diff --git a/src/ap/steering.h b/src/ap/steering.h
 new file mode 100644
-index 0000000..e693219
+index 0000000..d5c7664
 --- /dev/null
 +++ b/src/ap/steering.h
-@@ -0,0 +1,97 @@
+@@ -0,0 +1,108 @@
 +/*
 + * hostapd / Interface steering
 + * Copyright (c) 2015 Google, Inc.
@@ -896,6 +942,9 @@ index 0000000..e693219
 + * and there has been a target probe request in the last RECENT_SECONDS, then
 + * we will steer the station. */
 +#define BANDSTEERING_RECENT_SECONDS 15
++/* BANDSTEERING_DEFER_SECONDS is how long we will not steer a station to
++ * a given interface. */
++#define BANDSTEERING_DEFER_SECONDS 20
 +
 +extern char *steering_path;
 +/* steering_rsi_threshold is the minimum RSSI for two things:
@@ -916,6 +965,7 @@ index 0000000..e693219
 +  STEER_EVENT_FAILED,
 +  STEER_EVENT_SUCCESSFUL,
 +  STEER_EVENT_CONNECT,
++  STEER_EVENT_DEFER,
 +  NUM_STEER_EVENTS } steer_event_type;
 +typedef enum {
 +  CURRENT_INTERFACE,
@@ -955,6 +1005,13 @@ index 0000000..e693219
 + * steer it from now on.
 + */
 +int write_connect_timestamp(const struct hostapd_data *hapd, const u8 *sta_mac);
++
++/**
++ * Writes a steering event timestamp for the mac address to prevent steering
++ * for a period of time after the device is disconnected.
++ */
++int write_disconnect_timestamp(const struct hostapd_data *hapd,
++                               const u8 *sta_mac);
 +
 +/**
 + * Determine if the given sta_mac should be steered to a different interface.
