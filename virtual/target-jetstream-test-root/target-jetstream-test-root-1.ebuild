@@ -32,7 +32,10 @@ src_install() {
 	doins "${FILESDIR}"/test/etc/init/*
 	dosym  /usr/local/lib/sa/sadc /usr/local/bin/sadc
 
+        # Install udev and dhclient tools to manage USB test interfaces.
 	udev_dorules "${FILESDIR}"/test/lib/udev/rules.d/*
 	exeinto /lib/udev
 	doexe "${FILESDIR}"/test/lib/udev/*
+	insinto /etc
+	doins "${FILESDIR}"/test/etc/dhclient_usb_test_interface.conf
 }

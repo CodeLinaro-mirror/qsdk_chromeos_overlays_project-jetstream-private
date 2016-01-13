@@ -12,6 +12,7 @@ metric=30
 # Do not use /var/run; rules may run before it is mounted.
 pidfile="/tmp/dhclient-usb-test-interface-${interface}.pid"
 leasefile="/tmp/dhclient-usb-test-interface.leases"
+configfile="/etc/dhclient_usb_test_interface.conf"
 
 case "${action}" in
   add)
@@ -28,7 +29,7 @@ case "${action}" in
     echo 2 > /proc/sys/net/ipv4/conf/${interface}/rp_filter
 
     /sbin/dhclient -nw -e IF_METRIC=${metric} -e PEER_DNS=no \
-        -lf "${leasefile}" -pf "${pidfile}" "${interface}"
+        -lf "${leasefile}" -pf "${pidfile}" -cf "${configfile}" "${interface}"
     ;;
 
   remove)
