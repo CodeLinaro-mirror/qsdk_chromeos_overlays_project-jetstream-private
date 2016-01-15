@@ -200,10 +200,10 @@ index 7e75e1a..c891200 100644
  	}
 diff --git a/src/ap/steering.c b/src/ap/steering.c
 new file mode 100644
-index 0000000..cb5ca0b
+index 0000000..b3e9df4
 --- /dev/null
 +++ b/src/ap/steering.c
-@@ -0,0 +1,706 @@
+@@ -0,0 +1,705 @@
 +/*
 + * hostapd / Interface steering
 + * Copyright (c) 2015 Google, Inc.
@@ -776,9 +776,9 @@ index 0000000..cb5ca0b
 +		               HOSTAPD_MODULE_IEEE80211, HOSTAPD_LEVEL_INFO,
 +		               "Assoc on steering target (%s); rssi=%d",
 +		               steering_name, ssi_signal);
-+		wpa_printf(MSG_INFO, "Assoc request from " MACSTR
-+		           " on steering target interface (%s/%s)",
-+		           MAC2STR(sta_mac), steering_name, hapd->conf->iface);
++		wpa_msg(hapd->msg_ctx, MSG_INFO,
++		               AP_STA_NO_STEERING MACSTR " target-interface %d",
++		               MAC2STR(sta_mac), ssi_signal);
 +		return FALSE;
 +	}
 +	/* Steering is enabled and this is not the target interface. */
@@ -794,7 +794,7 @@ index 0000000..cb5ca0b
 +		return FALSE;
 +	}
 +
-+        /* Check that this station has previously connected on this SSID */
++	/* Check that this station has previously connected on this SSID */
 +	if (!read_timestamp(hapd, sta_mac, STEER_EVENT_CONNECT,
 +	                    CURRENT_INTERFACE, NULL)) {
 +		hostapd_logger(hapd->msg_ctx, sta_mac,
@@ -803,10 +803,9 @@ index 0000000..cb5ca0b
 +		               "ssid=%s",
 +		               steering_name, ssi_signal,
 +		               steering_ssid_name(hapd, buf, sizeof(buf)));
-+		wpa_printf(MSG_INFO, "Assoc no steer - " MACSTR
-+		           " new station (ssid=%s)",
-+		           MAC2STR(sta_mac), steering_ssid_name(hapd, buf,
-+		                                                sizeof(buf)));
++		wpa_msg(hapd->msg_ctx, MSG_INFO,
++		               AP_STA_NO_STEERING MACSTR " new-station %d",
++		               MAC2STR(sta_mac), ssi_signal);
 +		return FALSE;
 +        }
 +
@@ -838,9 +837,9 @@ index 0000000..cb5ca0b
 +		               HOSTAPD_MODULE_IEEE80211, HOSTAPD_LEVEL_INFO,
 +		               "Assoc no steer - non-candidate; rssi=%d",
 +                               ssi_signal);
-+		wpa_printf(MSG_INFO, "Not a bandsteering candidate: "
-+		           MACSTR " on %s/%s",
-+		           MAC2STR(sta_mac), steering_name, hapd->conf->iface);
++		wpa_msg(hapd->msg_ctx, MSG_INFO,
++		               AP_STA_NO_STEERING MACSTR " non-candidate %d",
++		               MAC2STR(sta_mac), ssi_signal);
 +		return FALSE;
 +	}
 +
@@ -864,9 +863,9 @@ index 0000000..cb5ca0b
 +		               "rssi=%d probe_delta_t=%d.%02d",
 +		               ssi_signal, probe_delta_time.sec,
 +		               probe_delta_time.usec / 10000);
-+		wpa_printf(MSG_INFO, "Bandsteering candidate signal too weak to steer: "
-+		           MACSTR " on %s/%s",
-+		           MAC2STR(sta_mac), steering_name, hapd->conf->iface);
++		wpa_msg(hapd->msg_ctx, MSG_INFO,
++		               AP_STA_NO_STEERING MACSTR " weak-signal %d",
++		               MAC2STR(sta_mac), ssi_signal);
 +		return FALSE;
 +	}
 +
@@ -893,8 +892,8 @@ index 0000000..cb5ca0b
 +		               probe_delta_time.sec,
 +		               probe_delta_time.usec / 10000);
 +		wpa_msg(hapd->msg_ctx, MSG_INFO,
-+		               AP_STA_STEERING MACSTR,
-+		               MAC2STR(sta_mac));
++		               AP_STA_STEERING MACSTR " %d",
++		               MAC2STR(sta_mac), ssi_signal);
 +		return TRUE;
 +	}
 +
