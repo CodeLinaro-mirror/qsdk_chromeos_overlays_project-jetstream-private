@@ -202,7 +202,7 @@ new file mode 100644
 index 0000000..6f6e312
 --- /dev/null
 +++ b/src/ap/steering.c
-@@ -0,0 +1,645 @@
+@@ -0,0 +1,647 @@
 +/*
 + * hostapd / Interface steering
 + * Copyright (c) 2015 Google, Inc.
@@ -822,10 +822,11 @@ index 0000000..6f6e312
 +		} else {
 +			os_reltime_sub(&now, &bandsteer_time, &steer_delta_time);
 +		}
++                /* For test purposes, we are hardcoding that we do not steer */
 +		hostapd_logger(hapd->msg_ctx, sta_mac,
 +		               HOSTAPD_MODULE_IEEE80211, HOSTAPD_LEVEL_INFO,
 +		               "Assoc steer; rssi=%d steer_delta_t=%d.%02d "
-+		               "probe_delta_t=%d.%02d",
++		               "probe_delta_t=%d.%02d (steering disabled)",
 +		               ssi_signal, steer_delta_time.sec,
 +		               steer_delta_time.usec / 10000,
 +		               probe_delta_time.sec,
@@ -833,7 +834,8 @@ index 0000000..6f6e312
 +		wpa_msg(hapd->msg_ctx, MSG_INFO,
 +		               AP_STA_STEERING MACSTR,
 +		               MAC2STR(sta_mac));
-+		return TRUE;
++		/* return TRUE; */
++                return FALSE;
 +	}
 +
 +	write_timestamp(hapd, sta_mac, STEER_EVENT_FAILED, &now);
