@@ -114,7 +114,7 @@ src_test() {
 		rsync -r "${GCOV_PREFIX}"/platform/ap-daemons/ \
 			"${OUT}"/platform/ap-daemons/
 
-                rm -f /tmp/lcov-*
+		rm -f /tmp/lcov-*
 
 		lcov --no-external --capture --initial \
 			--directory "${OUT}"/platform/ap-daemons --directory \
@@ -125,9 +125,10 @@ src_test() {
 		lcov --add-tracefile /tmp/lcov-initial --add-tracefile \
 			/tmp/lcov-test --output-file /tmp/lcov-total \
 			&>/dev/null
-		lcov --remove /tmp/lcov-total "/usr*" "/build/*/usr*" \
-			"/build/*/var*" "*_test.cc" -o /tmp/lcov-total \
-                        &>/dev/null
+		lcov --extract /tmp/lcov-total "*/platform/ap-daemons/*" \
+			-o /tmp/lcov-total &>/dev/null
+		lcov --remove /tmp/lcov-total "*_test.cc" -o /tmp/lcov-total \
+			&>/dev/null
 
 		output_path="/tmp/ap-daemons-coverage"
 		rm -rf "${output_path}"
