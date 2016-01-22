@@ -4,7 +4,7 @@
 
 EAPI="4"
 
-inherit toolchain-funcs eutils systemd
+inherit toolchain-funcs eutils systemd libchrome
 
 DESCRIPTION="IEEE 802.11 wireless LAN Host AP daemon"
 HOMEPAGE="http://hostap.epitest.fi"
@@ -18,6 +18,7 @@ KEYWORDS="*"
 IUSE="ipv6 logwatch madwifi +ssl +wps +crda weak_urandom_low_security spectrum_mgmt"
 
 DEPEND="ssl? ( dev-libs/openssl )
+        chromeos-base/metrics
 	kernel_linux? (
 		dev-libs/libnl:3
 		crda? ( net-wireless/crda )
@@ -128,6 +129,9 @@ src_configure() {
 		# IPv6 support
 		echo "CONFIG_IPV6=y" >> ${CONFIG}
 	fi
+
+	# Add library for UMA metrics.
+	echo "LDFLAGS += $($(tc-getPKG_CONFIG) --libs libmetrics-${BASE_VER})" >> ${CONFIG}
 
 	# If we are using libnl 2.0 and above, enable support for it
 	# Removed for now, since the 3.2 version is broken, and we don't
