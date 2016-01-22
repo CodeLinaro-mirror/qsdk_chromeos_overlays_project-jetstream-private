@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("a5f5ffd739e19a4606d6e56b7e11a548cc13c14b" "e195c97a49c75590714b73d4daa4202465d9bf5a")
-CROS_WORKON_TREE=("a29794b4b2dcdaab02a63483d32a520bffb5a090" "21b2451189d9bfde9f4b0329d550c3e57bed1e32")
+CROS_WORKON_COMMIT=("a5f5ffd739e19a4606d6e56b7e11a548cc13c14b" "163f9f3d82e006a7121b3ee350ed6dc063ea3b80")
+CROS_WORKON_TREE=("a29794b4b2dcdaab02a63483d32a520bffb5a090" "995b381143d68d89f8b56c5bcaa8f3cb9859b35d")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -116,7 +116,7 @@ src_test() {
 		rsync -r "${GCOV_PREFIX}"/platform/ap-daemons/ \
 			"${OUT}"/platform/ap-daemons/
 
-                rm -f /tmp/lcov-*
+		rm -f /tmp/lcov-*
 
 		lcov --no-external --capture --initial \
 			--directory "${OUT}"/platform/ap-daemons --directory \
@@ -127,9 +127,10 @@ src_test() {
 		lcov --add-tracefile /tmp/lcov-initial --add-tracefile \
 			/tmp/lcov-test --output-file /tmp/lcov-total \
 			&>/dev/null
-		lcov --remove /tmp/lcov-total "/usr*" "/build/*/usr*" \
-			"/build/*/var*" "*_test.cc" -o /tmp/lcov-total \
-                        &>/dev/null
+		lcov --extract /tmp/lcov-total "*/platform/ap-daemons/*" \
+			-o /tmp/lcov-total &>/dev/null
+		lcov --remove /tmp/lcov-total "*_test.cc" -o /tmp/lcov-total \
+			&>/dev/null
 
 		output_path="/tmp/ap-daemons-coverage"
 		rm -rf "${output_path}"
