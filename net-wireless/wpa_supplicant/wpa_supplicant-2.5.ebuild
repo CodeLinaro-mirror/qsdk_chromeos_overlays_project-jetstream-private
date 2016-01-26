@@ -220,9 +220,6 @@ src_install() {
 		keepdir /var/run/wpa_supplicant
 	fi
 
-	# install wpa_supplicant's init script
-	insinto /etc/init
-	doins ${FILESDIR}/init/wpasupplicant.conf
 }
 
 pkg_preinst() {
