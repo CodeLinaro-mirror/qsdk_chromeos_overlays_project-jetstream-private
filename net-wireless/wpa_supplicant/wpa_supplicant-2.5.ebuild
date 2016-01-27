@@ -44,6 +44,14 @@ src_prepare() {
 	epatch "${FILESDIR}/0001-mesh-Generate-proper-AID-for-peer.patch"
 	epatch "${FILESDIR}/0002-Set-WMM-flag-to-Mesh-STA-by-default.patch"
 	epatch "${FILESDIR}/0003-Add-VHT-support-for-Mesh.patch"
+	epatch "${FILESDIR}/0001-mesh-Clear-wpa_s-cipher-selection-on-starting-mesh.patch"
+	epatch "${FILESDIR}/0001-mesh-Fix-PMKID-to-match-the-standard.patch"
+	epatch "${FILESDIR}/0001-mesh-Check-PMKID-in-AMPE-Action-frames.patch"
+	epatch "${FILESDIR}/0001-mesh-Document-Mesh-Peering-Management-element-struct.patch"
+	epatch "${FILESDIR}/0001-mesh-Connection-and-group-started-removed-events-int.patch"
+	epatch "${FILESDIR}/0001-mesh-Add-some-more-details-to-MPM-debug-messages.patch"
+	epatch "${FILESDIR}/0001-mesh-Do-not-clear-link-state-on-driver-event-if-exch.patch"
+	epatch "${FILESDIR}/0001-mesh-Do-not-force-another-peering-exchange-on-driver.patch"
 	popd >/dev/null
 }
 
