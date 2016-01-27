@@ -127,8 +127,9 @@ src_test() {
 			&>/dev/null
 		lcov --extract /tmp/lcov-total "*/platform/ap-daemons/*" \
 			-o /tmp/lcov-total &>/dev/null
-		lcov --remove /tmp/lcov-total "*_test.cc" -o /tmp/lcov-total \
-			&>/dev/null
+		lcov --remove /tmp/lcov-total "*_test.cc" "*_mock.*" \
+			"*/mock_*" "*_fake.*" "*/fake_*" \
+			-o /tmp/lcov-total &>/dev/null
 
 		output_path="/tmp/ap-daemons-coverage"
 		rm -rf "${output_path}"
