@@ -50,7 +50,7 @@ SERVER_TESTS="
 	+tests_jetstream_LedBrightness
 	+tests_jetstream_Oobe
 	+tests_jetstream_OobeViaClient
-	+tests_jetstream_PrioritizedDevice
+	+tests_jetstream_PrioritizeDeviceViaCloud
 	+tests_jetstream_Reboot
 	+tests_jetstream_RebootViaCloud
 	+tests_jetstream_RenameDevice
@@ -58,6 +58,7 @@ SERVER_TESTS="
 	+tests_jetstream_WanStaticIP
 	+tests_jetstream_WanStaticIPViaCloud
 	+tests_jetstream_Waveguide
+	+tests_jetstream_WeaveConfigChange
 "
 
 IUSE_TESTS="${CLIENT_TESTS} ${SERVER_TESTS}"
