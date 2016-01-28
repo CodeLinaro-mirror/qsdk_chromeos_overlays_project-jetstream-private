@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("6f39ba84d41277f42a76296a041f450f1d7f16dc" "603348218dde4ad3e9cdd73c60a1b77b428705ee")
-CROS_WORKON_TREE=("b0e5ac8e0c40a066eb87cdce21ab76cb56c6b38b" "30c4207b91e28dabbe0f4efb0f47d730f9ecff73")
+CROS_WORKON_COMMIT=("6f39ba84d41277f42a76296a041f450f1d7f16dc" "f81eec35aa16d15c5d4964e04f674d4961e6d912")
+CROS_WORKON_TREE=("b0e5ac8e0c40a066eb87cdce21ab76cb56c6b38b" "4bddf7430ddec9a2d1139a1363482a4ff230ff1c")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -129,8 +129,9 @@ src_test() {
 			&>/dev/null
 		lcov --extract /tmp/lcov-total "*/platform/ap-daemons/*" \
 			-o /tmp/lcov-total &>/dev/null
-		lcov --remove /tmp/lcov-total "*_test.cc" -o /tmp/lcov-total \
-			&>/dev/null
+		lcov --remove /tmp/lcov-total "*_test.cc" "*_mock.*" \
+			"*/mock_*" "*_fake.*" "*/fake_*" \
+			-o /tmp/lcov-total &>/dev/null
 
 		output_path="/tmp/ap-daemons-coverage"
 		rm -rf "${output_path}"
