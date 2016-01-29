@@ -4,8 +4,8 @@
 
 EAPI=4
 
-CROS_WORKON_COMMIT="8b1a4ffd8cd8b6776ae77f0b563af8bf83c9e9c7"
-CROS_WORKON_TREE="06b0387d4c5ef3d56f940b61f8742872394e3221"
+CROS_WORKON_COMMIT="3b331d719b38b057947e2f65a29e6a5b1f462223"
+CROS_WORKON_TREE="c8f15667af1578f2fdee1af2428b6366f2a68d10"
 CROS_WORKON_PROJECT="chromeos/ap-daemons"
 CROS_WORKON_LOCALNAME="platform/ap-daemons"
 CROS_WORKON_SUBDIRS_TO_COPY="autotest"
@@ -52,7 +52,7 @@ SERVER_TESTS="
 	+tests_jetstream_LedBrightness
 	+tests_jetstream_Oobe
 	+tests_jetstream_OobeViaClient
-	+tests_jetstream_PrioritizedDevice
+	+tests_jetstream_PrioritizeDeviceViaCloud
 	+tests_jetstream_Reboot
 	+tests_jetstream_RebootViaCloud
 	+tests_jetstream_RenameDevice
@@ -60,6 +60,7 @@ SERVER_TESTS="
 	+tests_jetstream_WanStaticIP
 	+tests_jetstream_WanStaticIPViaCloud
 	+tests_jetstream_Waveguide
+	+tests_jetstream_WeaveConfigChange
 "
 
 IUSE_TESTS="${CLIENT_TESTS} ${SERVER_TESTS}"
