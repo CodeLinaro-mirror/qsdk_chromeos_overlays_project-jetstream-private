@@ -152,6 +152,7 @@ pkg_preinst() {
 	enewuser ap-wan-manager
 	enewuser dnsmasq
 	enewuser hostapd
+	enewuser minissdpd
 	enewuser miniupnpd
 	enewgroup ap-api-server
 	enewgroup ap-controller
@@ -163,5 +164,6 @@ pkg_preinst() {
 	enewgroup dnsmasq
 	enewgroup hostapd
 	enewgroup leds
+	enewgroup minissdpd
 	enewgroup miniupnpd
 }

@@ -1,0 +1,6 @@
+user:minissdpd
+uid:1112
+gid:1112
+gecos:minissdpd
+home:/dev/null
+shell:/bin/false

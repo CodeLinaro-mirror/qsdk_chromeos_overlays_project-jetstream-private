@@ -24,6 +24,7 @@ RDEPEND="
 	net-dns/dnsmasq
 	net-firewall/ebtables
 	net-misc/bridge-utils
+	net-misc/minissdpd
 	net-misc/miniupnpd
 	net-wireless/crda
 	net-wireless/hostapd
