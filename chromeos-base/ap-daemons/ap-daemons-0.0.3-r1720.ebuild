@@ -48,6 +48,7 @@ RDEPEND="
 	media-sound/adhd
 	net-misc/curl
 	net-misc/socat
+	net-wireless/iw
 	sys-apps/dbus
 	sys-apps/iproute2
 	virtual/jetstream-platform-settings
