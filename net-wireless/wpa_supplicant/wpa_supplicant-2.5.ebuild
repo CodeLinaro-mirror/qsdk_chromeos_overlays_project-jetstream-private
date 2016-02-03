@@ -52,6 +52,7 @@ src_prepare() {
 	epatch "${FILESDIR}/0001-mesh-Add-some-more-details-to-MPM-debug-messages.patch"
 	epatch "${FILESDIR}/0001-mesh-Do-not-clear-link-state-on-driver-event-if-exch.patch"
 	epatch "${FILESDIR}/0001-mesh-Do-not-force-another-peering-exchange-on-driver.patch"
+	epatch "${FILESDIR}/0001-mesh-Fix-peer-link-counting-when-a-mesh-peer-reconne.patch"
 	popd >/dev/null
 }
 

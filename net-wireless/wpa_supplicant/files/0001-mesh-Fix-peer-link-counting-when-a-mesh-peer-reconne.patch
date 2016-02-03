@@ -1,0 +1,84 @@
+From 02d26d232d173ce534d1fa839081409d238f9c88 Mon Sep 17 00:00:00 2001
+From: Srinivasa Duvvuri <sduvvuri@google.com>
+Date: Sat, 30 Jan 2016 18:45:30 -0800
+Subject: [PATCH] mesh: Fix peer link counting when a mesh peer reconnects.
+
+When a mesh point reconnects by starting from auth frame sequence
+the plink count is not decremented from its last connection. This
+resulted in leaking peer link count and causing the supplicant to
+reject the connection after 99 reconnects.
+This was reproduced by pre-configuring 2 mesh points with mesh
+credentials. Boot both mesh points and make sure they connect
+to each other.Then in a loop reboot one of the mesh points
+after it successfully connects while leaving the other mesh
+point up and running. After 99 iterations the supplicant
+on mesh point that is not rebooting will reject the connection
+request from the other mesh point.
+
+Signed-off-by: Srinivasa Duvvuri <sduvvuri@chromium.org>
+---
+ src/ap/hostapd.h          | 2 +-
+ src/ap/sta_info.c         | 2 +-
+ wpa_supplicant/mesh_mpm.c | 5 ++++-
+ wpa_supplicant/mesh_mpm.h | 2 +-
+ 4 files changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/src/ap/hostapd.h b/src/ap/hostapd.h
+index 7b59f80..50fc05a 100644
+--- a/src/ap/hostapd.h
++++ b/src/ap/hostapd.h
+@@ -258,7 +258,7 @@ struct hostapd_data {
+ #ifdef CONFIG_MESH
+ 	int num_plinks;
+ 	int max_plinks;
+-	void (*mesh_sta_free_cb)(struct sta_info *sta);
++	void (*mesh_sta_free_cb)(struct hostapd_data *hapd, struct sta_info *sta);
+ 	struct wpabuf *mesh_pending_auth;
+ 	struct os_reltime mesh_pending_auth_time;
+ #endif /* CONFIG_MESH */
+diff --git a/src/ap/sta_info.c b/src/ap/sta_info.c
+index 8bba73c..2826388 100644
+--- a/src/ap/sta_info.c
++++ b/src/ap/sta_info.c
+@@ -238,7 +238,7 @@ void ap_free_sta(struct hostapd_data *hapd, struct sta_info *sta)
+ 
+ #ifdef CONFIG_MESH
+ 	if (hapd->mesh_sta_free_cb)
+-		hapd->mesh_sta_free_cb(sta);
++		hapd->mesh_sta_free_cb(hapd,sta);
+ #endif /* CONFIG_MESH */
+ 
+ 	if (set_beacon)
+diff --git a/wpa_supplicant/mesh_mpm.c b/wpa_supplicant/mesh_mpm.c
+index d509d7d..17721f5 100644
+--- a/wpa_supplicant/mesh_mpm.c
++++ b/wpa_supplicant/mesh_mpm.c
+@@ -1095,8 +1095,11 @@ void mesh_mpm_action_rx(struct wpa_supplicant *wpa_s,
+ 
+ 
+ /* called by ap_free_sta */
+-void mesh_mpm_free_sta(struct sta_info *sta)
++void mesh_mpm_free_sta(struct hostapd_data *hapd, struct sta_info *sta)
+ {
++	if (sta->plink_state == PLINK_ESTAB) {
++		hapd->num_plinks--;
++	}
+ 	eloop_cancel_timeout(plink_timer, ELOOP_ALL_CTX, sta);
+ 	eloop_cancel_timeout(mesh_auth_timer, ELOOP_ALL_CTX, sta);
+ }
+diff --git a/wpa_supplicant/mesh_mpm.h b/wpa_supplicant/mesh_mpm.h
+index 7ebaef0..9af7563 100644
+--- a/wpa_supplicant/mesh_mpm.h
++++ b/wpa_supplicant/mesh_mpm.h
+@@ -14,7 +14,7 @@ void wpa_mesh_new_mesh_peer(struct wpa_supplicant *wpa_s, const u8 *addr,
+ 			    struct ieee802_11_elems *elems);
+ void mesh_mpm_deinit(struct wpa_supplicant *wpa_s, struct hostapd_iface *ifmsh);
+ void mesh_mpm_auth_peer(struct wpa_supplicant *wpa_s, const u8 *addr);
+-void mesh_mpm_free_sta(struct sta_info *sta);
++void mesh_mpm_free_sta(struct hostapd_data *hapd, struct sta_info *sta);
+ void wpa_mesh_set_plink_state(struct wpa_supplicant *wpa_s,
+ 			      struct sta_info *sta,
+ 			      enum mesh_plink_state state);
+-- 
+2.7.0.rc3.207.g0ac5344
+
