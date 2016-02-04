@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("3c6ff74c10612e350d5fa83af88a112f3e050ffc" "0a37c8143f5f0939e436d1f16536c53e1bd1ca50")
-CROS_WORKON_TREE=("45d1684c689635eca7ca8a6ebb5b54cd00328f54" "18344362d2792f2e0c7bd2fb4e8f7b858bd61081")
+CROS_WORKON_COMMIT=("3c6ff74c10612e350d5fa83af88a112f3e050ffc" "14fafcf41e25065d759375a83117a589bde7aa81")
+CROS_WORKON_TREE=("45d1684c689635eca7ca8a6ebb5b54cd00328f54" "8f5ac6d8c3e80fb991b74a1fd5b06e99914d2735")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -46,6 +46,7 @@ RDEPEND="
 	dev-libs/openssl
 	dev-libs/protobuf
 	media-sound/adhd
+	net-analyzer/tcpdump
 	net-misc/curl
 	net-misc/socat
 	net-wireless/iw
