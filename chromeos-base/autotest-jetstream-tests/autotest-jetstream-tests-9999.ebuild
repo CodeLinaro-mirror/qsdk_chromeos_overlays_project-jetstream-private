@@ -51,6 +51,7 @@ SERVER_TESTS="
 	+tests_jetstream_Oobe
 	+tests_jetstream_OobeViaClient
 	+tests_jetstream_PrioritizeDeviceViaCloud
+	+tests_jetstream_RealtimeTraffic
 	+tests_jetstream_Reboot
 	+tests_jetstream_RebootViaCloud
 	+tests_jetstream_RenameDevice
