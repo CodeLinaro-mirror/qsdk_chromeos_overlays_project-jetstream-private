@@ -46,6 +46,7 @@ src_prepare() {
 	# TODO(sduvvuri): Remove the acs_scan_channel_fix patch once we move to
 	#                 a newer version of hostapd that contains the fix.
 	epatch "${FILESDIR}/acs_scan_channel_fix.patch"
+	epatch "${FILESDIR}/disable_ht40_scan.patch"
 	sed -i -e "s:/etc/hostapd:/etc/hostapd/hostapd:g" \
 		"${S}/hostapd.conf" || die
 }
