@@ -40,6 +40,7 @@ src_prepare() {
         epatch "${FILESDIR}/gf_bandsteer.patch"
 	epatch "${FILESDIR}/hapd_iface_sync.patch"
 	epatch "${FILESDIR}/0001-AP-Fix-Deauth-Disassoc-TX-status-timeout-handling.patch"
+	epatch "${FILESDIR}/taxonomy.patch"
 
 	# The following acs_scan_channel_fix patch is created from the commit
 	#     https://w1.fi/cgit/hostap/commit/?id=567098ec7474a1539f294ae988d46706492b6414
@@ -154,6 +155,8 @@ src_configure() {
 	echo "CONFIG_IEEE80211AC=y" >> ${CONFIG}
 
 	# TODO: Add support for BSD drivers
+
+	echo "CONFIG_CLIENT_TAXONOMY=y" >> ${CONFIG}
 
 	default_src_configure
 }
