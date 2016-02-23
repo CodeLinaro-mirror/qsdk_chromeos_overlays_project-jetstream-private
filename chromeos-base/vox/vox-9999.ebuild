@@ -38,3 +38,11 @@ src_unpack() {
 	platform_src_unpack
 	S="${s}/platform/vox"
 }
+
+src_install() {
+	mkdir -p "${D}"/var/lib/vox
+	dobin ${OUT}/recognizer-tool
+
+	insinto /usr/
+	doins -r "${S}"/usr/*
+}
