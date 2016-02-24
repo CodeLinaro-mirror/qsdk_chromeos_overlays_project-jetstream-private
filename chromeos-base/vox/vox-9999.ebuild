@@ -25,6 +25,7 @@ inherit cros-workon platform user
 LICENSE="BSD-Google"
 SLOT="0"
 KEYWORDS="~*"
+IUSE="test"
 
 RDEPEND="
 	chromeos-base/libchrome
@@ -32,6 +33,12 @@ RDEPEND="
 	dev-libs/protobuf
 	media-libs/flac
 	"
+
+DEPEND="
+	${RDEPEND}
+	dev-cpp/gtest
+	"
+
 
 src_unpack() {
 	local s="${S}"
@@ -45,4 +52,8 @@ src_install() {
 
 	insinto /usr/
 	doins -r "${S}"/usr/*
+}
+
+src_test() {
+	platform_test "run" "${OUT}/vox_unittest"
 }
