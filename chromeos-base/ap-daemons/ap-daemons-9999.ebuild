@@ -21,7 +21,11 @@ PLATFORM_SUBDIR="ap-daemons"
 
 DESCRIPTION="WiFi Access point daemons"
 
-inherit cros-workon generate-upstart-conditions platform user
+CROS_GO_BINARIES=(
+	"chromeos/ap/tools/ap-show"
+)
+
+inherit cros-workon generate-upstart-conditions platform cros-go user
 
 LICENSE="BSD-Google"
 SLOT="0"
@@ -58,7 +62,27 @@ RDEPEND="
 DEPEND="
 	${RDEPEND}
 	dev-cpp/gtest
+	dev-go/protobuf
 	"
+
+src_compile() {
+	platform_src_compile
+
+	# go_proto_files must contain all proto definitions needed by Go binaries,
+	# relative to the 'src' directory.
+	go_proto_files="../common/storage.proto"
+	go_proto_package=chromeos/ap/proto
+
+	pushd ${CROS_WORKON_DESTDIR[1]}/src
+	mkdir "./${go_proto_package}"
+	for file in ${go_proto_files}; do
+		protoc --go_out=import_path="${go_proto_package}:./${go_proto_package}" \
+				-I $(dirname "${file}") "${file}"
+	done
+	popd
+
+	cros-go_src_compile
+}
 
 src_unpack() {
 	local s="${S}"
@@ -96,6 +120,8 @@ src_install() {
 	doins -r "${S}"/usr/*
 
 	mkdir -p ${D}/etc/ap
+
+	cros-go_src_install
 }
 
 src_test() {
