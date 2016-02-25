@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("0bbe29484a631cc0ccd2060ecfb4fc5ebad21035" "e121e936106b08c00a10ec2040418f848079a58e")
-CROS_WORKON_TREE=("c8497e0f1dfe19914a4bedc56f92c784ec24e8e3" "0dc8539338a7e97bc6f910450ee8c3c0781b0291")
+CROS_WORKON_COMMIT=("0bbe29484a631cc0ccd2060ecfb4fc5ebad21035" "e34db7b9895e4f966acd8124d80ea9d229b1b263")
+CROS_WORKON_TREE=("c8497e0f1dfe19914a4bedc56f92c784ec24e8e3" "1a3f0b08df9ca1a10b203df13592e3211d5f2beb")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -39,4 +39,12 @@ src_unpack() {
 	local s="${S}"
 	platform_src_unpack
 	S="${s}/platform/vox"
+}
+
+src_install() {
+	mkdir -p "${D}"/var/lib/vox
+	dobin ${OUT}/recognizer-tool
+
+	insinto /usr/
+	doins -r "${S}"/usr/*
 }
