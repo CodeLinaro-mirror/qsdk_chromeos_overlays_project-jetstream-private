@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("2e7d80e615683e08f76d4febe8ec607fe95ddfaf" "e34db7b9895e4f966acd8124d80ea9d229b1b263")
-CROS_WORKON_TREE=("24128e7cdc280a30cc409610582e9aed5904ca94" "1a3f0b08df9ca1a10b203df13592e3211d5f2beb")
+CROS_WORKON_COMMIT=("2e7d80e615683e08f76d4febe8ec607fe95ddfaf" "4a4fe74f2bf01d8dd2090e1fce7b21768a40aa66")
+CROS_WORKON_TREE=("24128e7cdc280a30cc409610582e9aed5904ca94" "fa6dfbcef8a16124a8167fbc28e38962a5eceafe")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -27,6 +27,7 @@ inherit cros-workon platform user
 LICENSE="BSD-Google"
 SLOT="0"
 KEYWORDS="*"
+IUSE="test"
 
 RDEPEND="
 	chromeos-base/libchrome
@@ -34,6 +35,12 @@ RDEPEND="
 	dev-libs/protobuf
 	media-libs/flac
 	"
+
+DEPEND="
+	${RDEPEND}
+	dev-cpp/gtest
+	"
+
 
 src_unpack() {
 	local s="${S}"
@@ -47,4 +54,8 @@ src_install() {
 
 	insinto /usr/
 	doins -r "${S}"/usr/*
+}
+
+src_test() {
+	platform_test "run" "${OUT}/vox_unittest"
 }
