@@ -107,6 +107,7 @@ src_install() {
 	dosbin "${OUT}"/shill-configure
 	dosbin "${OUT}"/speed-test
 	dosbin "${OUT}"/whisper
+	dosbin "${OUT}"/wifiblaster
 
 	insinto /etc/
 	doins -r "${S}"/etc/*
