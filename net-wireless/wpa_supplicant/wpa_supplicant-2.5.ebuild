@@ -56,6 +56,7 @@ src_prepare() {
 	epatch "${FILESDIR}/0001-mesh-Promote-auth-SAE-and-MPM-event-logging-levels-t.patch"
 	epatch "${FILESDIR}/private-mesh-do-not-switch-iface-mode.patch"
 	epatch "${FILESDIR}/private-mesh-add-mesh-config-params.patch"
+	epatch "${FILESDIR}/private-mesh-add-events.patch"
 	popd >/dev/null
 }
 
