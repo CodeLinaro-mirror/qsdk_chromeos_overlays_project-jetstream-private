@@ -22,6 +22,7 @@ PLATFORM_SUBDIR="ap-daemons"
 DESCRIPTION="WiFi Access point daemons"
 
 CROS_GO_BINARIES=(
+	"chromeos/ap/ap-pipe-reader"
 	"chromeos/ap/tools/ap-show"
 )
 
