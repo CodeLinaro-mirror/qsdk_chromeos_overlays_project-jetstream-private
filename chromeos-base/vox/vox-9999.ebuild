@@ -52,6 +52,9 @@ src_install() {
 
 	insinto /usr/
 	doins -r "${S}"/usr/*
+
+	dobin ${OUT}/vox-action
+	dobin ${OUT}/vox-recognizer
 }
 
 src_test() {
