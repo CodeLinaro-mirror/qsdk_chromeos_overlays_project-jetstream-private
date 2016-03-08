@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("1dea03fe8cf67564eafbf6a1d21cc020928dcef4" "5f8c346115b574974564fffd793ab20ac357580c")
-CROS_WORKON_TREE=("bc151dc7aa2fb304cb0850f6d0c4dd26c780e871" "b182d3176faf9aff3e393aae650f9dac30e11a6d")
+CROS_WORKON_COMMIT=("1dea03fe8cf67564eafbf6a1d21cc020928dcef4" "6df21441c619394242b9d4f3ff495e6fa4d5c8f9")
+CROS_WORKON_TREE=("bc151dc7aa2fb304cb0850f6d0c4dd26c780e871" "af12eeae82d039a3a4bb1ff4981290af1b7b337f")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -106,9 +106,11 @@ src_install() {
 	dosbin "${OUT}"/ap-ui-server
 	dosbin "${OUT}"/ap-update-manager
 	dosbin "${OUT}"/ap-wan-manager
+	dosbin "${OUT}"/ap-wifiblaster-daemon
 	dosbin "${OUT}"/shill-configure
 	dosbin "${OUT}"/speed-test
 	dosbin "${OUT}"/whisper
+	dosbin "${OUT}"/wifiblaster
 
 	insinto /etc/
 	doins -r "${S}"/etc/*
