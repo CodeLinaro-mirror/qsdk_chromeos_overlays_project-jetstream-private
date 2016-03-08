@@ -26,7 +26,7 @@ CROS_GO_BINARIES=(
 	"chromeos/ap/tools/ap-show"
 )
 
-inherit cros-workon generate-upstart-conditions platform cros-go user
+inherit cros-workon generate-upstart-conditions platform cros-go user libchrome
 
 LICENSE="BSD-Google"
 SLOT="0"
@@ -82,6 +82,10 @@ src_compile() {
 	done
 	popd
 
+	# TODO(kemp): This is not ideal, but allows go binaries to use the UMA C
+	# library.  A better solution is probably to export a native go library from
+	# the metrics code.
+	export CGO_LDFLAGS="-lmetrics-${BASE_VER}"
 	cros-go_src_compile
 }
 
