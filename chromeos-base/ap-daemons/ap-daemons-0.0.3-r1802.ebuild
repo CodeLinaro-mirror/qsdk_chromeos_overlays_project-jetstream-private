@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("080c94ebaafcd38b0bc35d95f59bfb0949b903fe" "e7a7664ca165b41b0ebd50cbe5f7ace637c74812")
-CROS_WORKON_TREE=("519abfb433cb1486261b512f57ca53d5e9da4108" "b114bfc59249ca930221e332c7c6675a9459afd8")
+CROS_WORKON_COMMIT=("9662178d59672b2419b4b3870eda2a1dae7e3909" "e7a7664ca165b41b0ebd50cbe5f7ace637c74812")
+CROS_WORKON_TREE=("fb09503672f39755c2eddfc4948add171754b95c" "b114bfc59249ca930221e332c7c6675a9459afd8")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -28,7 +28,7 @@ CROS_GO_BINARIES=(
 	"chromeos/ap/tools/ap-show"
 )
 
-inherit cros-workon generate-upstart-conditions platform cros-go user
+inherit cros-workon generate-upstart-conditions platform cros-go user libchrome
 
 LICENSE="BSD-Google"
 SLOT="0"
@@ -84,6 +84,10 @@ src_compile() {
 	done
 	popd
 
+	# TODO(kemp): This is not ideal, but allows go binaries to use the UMA C
+	# library.  A better solution is probably to export a native go library from
+	# the metrics code.
+	export CGO_LDFLAGS="-lmetrics-${BASE_VER}"
 	cros-go_src_compile
 }
 
