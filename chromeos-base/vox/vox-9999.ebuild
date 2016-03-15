@@ -20,7 +20,7 @@ CROS_WORKON_DESTDIR=(
 PLATFORM_SUBDIR="vox"
 DESCRIPTION="Jetstream Voice Daemons"
 
-inherit cros-workon platform user
+inherit cros-workon generate-upstart-conditions platform user
 
 LICENSE="BSD-Google"
 SLOT="0"
@@ -53,10 +53,21 @@ src_install() {
 	insinto /usr/
 	doins -r "${S}"/usr/*
 
+	insinto /etc/
+	doins -r "${S}"/etc/*
+
+	generate_upstart_conditions "${D}/etc/init/*"
+
 	dobin ${OUT}/vox-action
 	dobin ${OUT}/vox-recognizer
+	dobin ${OUT}/hotword-tool
 }
 
 src_test() {
 	platform_test "run" "${OUT}/vox_unittest"
+}
+
+pkg_preinst() {
+	enewuser vox-recognizer
+	enewgroup vox-recognizer
 }
