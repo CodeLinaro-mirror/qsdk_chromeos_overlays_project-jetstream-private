@@ -1,0 +1,6 @@
+user:ap-ipv6-server
+uid:1113
+gid:1113
+gecos:ap-ipv6
+home:/dev/null
+shell:/bin/false
