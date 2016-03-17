@@ -6,14 +6,17 @@ EAPI=5
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
+	"platform/ap-daemons"
 	"platform/vox"
 )
 CROS_WORKON_PROJECT=(
 	"chromiumos/platform2"
+	"chromeos/ap-daemons"
 	"chromeos/platform/vox"
 )
 CROS_WORKON_DESTDIR=(
 	"${S}/platform2"
+	"${S}/platform/ap-daemons"
 	"${S}/platform/vox"
 )
 
@@ -28,6 +31,7 @@ KEYWORDS="~*"
 IUSE="test"
 
 RDEPEND="
+	chromeos-base/ap-daemons
 	chromeos-base/libbrillo
 	chromeos-base/speech-micro
 	chromeos-base/shill
