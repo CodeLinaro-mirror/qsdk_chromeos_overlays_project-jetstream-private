@@ -28,8 +28,9 @@ KEYWORDS="~*"
 IUSE="test"
 
 RDEPEND="
-	chromeos-base/libchrome
+	chromeos-base/libbrillo
 	chromeos-base/speech-micro
+	chromeos-base/shill
 	dev-libs/protobuf
 	media-libs/flac
 	"
