@@ -1,0 +1,6 @@
+user:ap-group-manager
+uid:2000
+gid:2000
+gecos:ap-group-manager
+home:/dev/null
+shell:/bin/false
