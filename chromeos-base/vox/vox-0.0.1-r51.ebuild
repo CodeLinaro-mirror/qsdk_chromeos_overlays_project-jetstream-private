@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("404c6cd98a4e651bae64b27dfd740f7ffade9ec5" "08042215b8fa22f69647c7bff8fa1388d7337445")
-CROS_WORKON_TREE=("c1bf8352e2449479e69cb846d73a56e88733dd70" "39f3c4874e3285eb55e6c7eedc3a49367140ee6c")
+CROS_WORKON_COMMIT=("12e79d86a53a5b351a45335fb24fff0f802ebb9c" "08042215b8fa22f69647c7bff8fa1388d7337445")
+CROS_WORKON_TREE=("4a433011d507ddc642e9aac5511b678f28546657" "39f3c4874e3285eb55e6c7eedc3a49367140ee6c")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -30,8 +30,9 @@ KEYWORDS="*"
 IUSE="test"
 
 RDEPEND="
-	chromeos-base/libchrome
+	chromeos-base/libbrillo
 	chromeos-base/speech-micro
+	chromeos-base/shill
 	dev-libs/protobuf
 	media-libs/flac
 	"
