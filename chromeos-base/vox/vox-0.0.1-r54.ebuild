@@ -3,19 +3,22 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("2412004762a547a47e41fb20067de8782df688b9" "b12ff1abf953c62282fe92a0829dfb5c25d870ed")
-CROS_WORKON_TREE=("2f8420e8e23f36952ba6bd123c43e6ce63a7e830" "f996d2b38cc766742ede3864cb1923fc9ca82c15")
+CROS_WORKON_COMMIT=("0f91b2c0239bdefc4093e2df91f73bdcd55104f0" "e9595b05c113101e27baea7d958e978229aee3a1" "b893b6a7de39fc0f306ff14c617390a70c4f5d1b")
+CROS_WORKON_TREE=("2663e98e2315afba32c1f4ac950e933ab7424dae" "65a08d2f1607c77ea854ac2487a9c4ea1fbe6364" "0cccecea0ea96e30e5e7bba27755723532652864")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
+	"platform/ap-daemons"
 	"platform/vox"
 )
 CROS_WORKON_PROJECT=(
 	"chromiumos/platform2"
+	"chromeos/ap-daemons"
 	"chromeos/platform/vox"
 )
 CROS_WORKON_DESTDIR=(
 	"${S}/platform2"
+	"${S}/platform/ap-daemons"
 	"${S}/platform/vox"
 )
 
@@ -30,6 +33,7 @@ KEYWORDS="*"
 IUSE="test"
 
 RDEPEND="
+	chromeos-base/ap-daemons
 	chromeos-base/libbrillo
 	chromeos-base/speech-micro
 	chromeos-base/shill
