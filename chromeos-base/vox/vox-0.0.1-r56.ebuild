@@ -34,10 +34,12 @@ IUSE="test"
 
 RDEPEND="
 	chromeos-base/ap-daemons
+	chromeos-base/buffet
 	chromeos-base/libbrillo
 	chromeos-base/speech-micro
 	chromeos-base/shill
 	dev-libs/protobuf
+	media-libs/alsa-lib
 	media-libs/flac
 	"
 
