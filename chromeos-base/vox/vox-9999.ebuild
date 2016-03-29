@@ -60,6 +60,9 @@ src_install() {
 	insinto /usr/
 	doins -r "${S}"/usr/*
 
+	insinto /usr/share/vox/
+	doins "${OUT}"/recognizer_configuration_defaults.pbf
+
 	insinto /etc/
 	doins -r "${S}"/etc/*
 
