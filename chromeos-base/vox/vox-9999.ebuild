@@ -68,7 +68,7 @@ src_install() {
 
 	generate_upstart_conditions "${D}/etc/init/*"
 
-	dobin ${OUT}/vox-action
+	dobin ${OUT}/local-action
 	dobin ${OUT}/vox-recognizer
 	dobin ${OUT}/hotword-tool
 }
@@ -79,5 +79,7 @@ src_test() {
 
 pkg_preinst() {
 	enewuser vox-recognizer
+	enewuser local-action
 	enewgroup vox-recognizer
+	enewgroup local-action
 }
