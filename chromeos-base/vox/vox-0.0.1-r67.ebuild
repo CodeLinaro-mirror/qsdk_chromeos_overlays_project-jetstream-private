@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("fd8762110544cbfed9d905d6050411c7a667d8f5" "aadecd5993305a3fb2565d254e7f88d0f922175b" "7b42049ffb0812c3de7f573088db0a23e81deaf1")
-CROS_WORKON_TREE=("3d9b1af430174bf591d5bacc68c4ede1343b0e3d" "88bfd83ab2ecdef744da7eb742e574f9cc330564" "d6a7b802567b306e364b8e4fb5d1b9a91f3ef9b2")
+CROS_WORKON_COMMIT=("8f1f98376b131510634f96b9f5540d33987133b4" "aadecd5993305a3fb2565d254e7f88d0f922175b" "0e06741260924efdc2037df972580e665e60edf5")
+CROS_WORKON_TREE=("86a45bc3ea1264245c121d0c182589fe5f4fb3cf" "88bfd83ab2ecdef744da7eb742e574f9cc330564" "7048af8304a73948d4d8e0e46c31786a0f9be601")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -70,7 +70,7 @@ src_install() {
 
 	generate_upstart_conditions "${D}/etc/init/*"
 
-	dobin ${OUT}/vox-action
+	dobin ${OUT}/local-action
 	dobin ${OUT}/vox-recognizer
 	dobin ${OUT}/hotword-tool
 }
@@ -81,5 +81,7 @@ src_test() {
 
 pkg_preinst() {
 	enewuser vox-recognizer
+	enewuser local-action
 	enewgroup vox-recognizer
+	enewgroup local-action
 }
