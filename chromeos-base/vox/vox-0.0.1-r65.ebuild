@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("ec3139fe1f5201521a199efd91f682001277433b" "e9595b05c113101e27baea7d958e978229aee3a1" "f7988a788299dc9c5a74d45f7bedcfddc25c859c")
-CROS_WORKON_TREE=("b3e63a704c409034fa4a95b2c78e4b35331e728e" "65a08d2f1607c77ea854ac2487a9c4ea1fbe6364" "f015c4012d9b26b6ca1c85d2b0e1a9665f11d32a")
+CROS_WORKON_COMMIT=("ec3139fe1f5201521a199efd91f682001277433b" "a98f3d5ce7a34fdadecbc98f2c0db765e4fe3ca6" "5874c7cb3672439c91c036be6a05dbe4aa122466")
+CROS_WORKON_TREE=("b3e63a704c409034fa4a95b2c78e4b35331e728e" "d16e4d4919d946014e1c2c8dcc967e9e6bb59fa6" "33e08ee0f367737e50eaa214a4785a3484d6a729")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -61,6 +61,9 @@ src_install() {
 
 	insinto /usr/
 	doins -r "${S}"/usr/*
+
+	insinto /usr/share/vox/
+	doins "${OUT}"/recognizer_configuration_defaults.pbf
 
 	insinto /etc/
 	doins -r "${S}"/etc/*
