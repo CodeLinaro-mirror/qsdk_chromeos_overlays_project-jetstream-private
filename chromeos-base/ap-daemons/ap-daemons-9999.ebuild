@@ -23,6 +23,7 @@ DESCRIPTION="WiFi Access point daemons"
 
 CROS_GO_BINARIES=(
 	"chromeos/ap/ap-pipe-reader"
+	"chromeos/ap/ap-wifi-manager"
 	"chromeos/ap/tools/ap-show"
 )
 
@@ -65,6 +66,7 @@ DEPEND="
 	${RDEPEND}
 	dev-cpp/gtest
 	dev-go/protobuf
+	dev-go/dbus
 	"
 
 src_compile() {
@@ -187,6 +189,7 @@ pkg_preinst() {
 	enewuser ap-reflector
 	enewuser ap-update-manager
 	enewuser ap-wan-manager
+	enewuser ap-wifi-manager
 	enewuser dnsmasq
 	enewuser hostapd
 	enewuser minissdpd
@@ -199,6 +202,7 @@ pkg_preinst() {
 	enewgroup ap-reflector
 	enewgroup ap-update-manager
 	enewgroup ap-wan-manager
+	enewgroup ap-wifi-manager
 	enewgroup dnsmasq
 	enewgroup hostapd
 	enewgroup leds

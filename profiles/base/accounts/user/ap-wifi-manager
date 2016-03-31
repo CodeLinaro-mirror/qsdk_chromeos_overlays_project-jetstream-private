@@ -1,0 +1,6 @@
+user:ap-wifi-manager
+uid:2001
+gid:2001
+gecos:ap-daemons
+home:/dev/null
+shell:/bin/false
