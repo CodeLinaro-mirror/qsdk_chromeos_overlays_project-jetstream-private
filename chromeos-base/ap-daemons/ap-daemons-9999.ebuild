@@ -40,6 +40,7 @@ RDEPEND="
 	chromeos-base/libbrillo
 	chromeos-base/shill
 	chromeos-base/power_manager
+	chromeos-base/power_manager-client
 	chromeos-base/update_engine
 	chromeos-base/webserver
 	dev-cpp/gflags
