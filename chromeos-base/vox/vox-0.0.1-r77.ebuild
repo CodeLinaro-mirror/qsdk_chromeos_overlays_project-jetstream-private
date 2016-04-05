@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("75b9bfe5d00dc472a91df9d90af915c79d7f9b4c" "b9e6527d3fa1e711c22c16ecab3115bb9765b338" "680ee76724621ba19081f5a08ab201655f8373c2")
-CROS_WORKON_TREE=("97b8722eadb05dc3837d42cd99af5c3e68791df1" "533da9b3db6c2ce2a190e1fac3234e71f8e1d816" "206a0ffd0147107e68901f64b4f81c84b7ec28ef")
+CROS_WORKON_COMMIT=("1498b4efd3c9bf4cee44c71a21e16b309d197e42" "7ac5ac10f953f4e5218b9b6f3218c28b10e58500" "a9478753ff743cb595545f04201d3cfd044b0f03")
+CROS_WORKON_TREE=("2138efa790abab004e41f74bc6733ae97b4bd875" "9d52a23ca89c8099db4a2c57773c5d4c1d3d3424" "ecd662cc509c4c496709efebe55c20a936f19b08")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -36,6 +36,7 @@ RDEPEND="
 	chromeos-base/ap-daemons
 	chromeos-base/buffet
 	chromeos-base/libbrillo
+	chromeos-base/metrics
 	chromeos-base/speech-micro
 	chromeos-base/shill
 	dev-libs/protobuf
