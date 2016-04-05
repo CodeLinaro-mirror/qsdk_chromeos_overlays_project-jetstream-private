@@ -30,6 +30,7 @@ IUSE="test"
 RDEPEND="
 	chromeos-base/buffet
 	chromeos-base/libbrillo
+	chromeos-base/webserver
 	dev-libs/protobuf
 	"
 
