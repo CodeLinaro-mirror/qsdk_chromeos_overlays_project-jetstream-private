@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("42df3c5b7c015330008f8797a2966e52866e674d" "45a74fa277b2db64a911fc9a59c2ccde78caa6dc")
-CROS_WORKON_TREE=("fab54568a841316c25e3e094f2339f9674215272" "6cf04b9777449ce494f86a098b2afa73f7364f99")
+CROS_WORKON_COMMIT=("42df3c5b7c015330008f8797a2966e52866e674d" "592d1d6fe369caf11b3b4229bf0bb5bfca21798a")
+CROS_WORKON_TREE=("fab54568a841316c25e3e094f2339f9674215272" "8e2468173d27dcd9b40614f8e59a7ca6a9651a18")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -53,6 +53,7 @@ src_install() {
 	generate_upstart_conditions "${D}/etc/init/*"
 
 	dosbin ${OUT}/ap-local-actions
+	dosbin ${OUT}/actions-api-server
 }
 
 src_test() {
@@ -61,5 +62,7 @@ src_test() {
 
 pkg_preinst() {
 	enewuser ap-local-actions
+	enewuser actions-api-server
 	enewgroup ap-local-actions
+	enewgroup actions-api-server
 }
