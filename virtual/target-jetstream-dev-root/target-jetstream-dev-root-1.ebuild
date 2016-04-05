@@ -11,7 +11,9 @@ SLOT="0"
 KEYWORDS="*"
 IUSE=""
 
-RDEPEND="net-misc/dhcp"
+RDEPEND="
+	net-misc/dhcp
+	net-misc/radvd"
 
 S=${WORKDIR}
 
