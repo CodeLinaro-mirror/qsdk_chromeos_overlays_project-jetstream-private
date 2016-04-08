@@ -27,6 +27,10 @@ CROS_GO_BINARIES=(
 	"chromeos/ap/tools/ap-show"
 )
 
+CROS_GO_TEST=(
+	"chromeos/ap/hostapd"
+)
+
 inherit cros-workon generate-upstart-conditions platform cros-go user libchrome
 
 LICENSE="BSD-Google"
@@ -136,6 +140,8 @@ src_install() {
 }
 
 src_test() {
+	cros-go_src_test
+
 	# The emulator (used for our ARM boards) only bind mounts certain paths,
 	# so the output much be placed here.
 	export GCOV_PREFIX="/mnt/host/source/ap-daemons-coverage-tmp"
