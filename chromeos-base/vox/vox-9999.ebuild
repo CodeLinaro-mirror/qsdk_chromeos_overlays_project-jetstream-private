@@ -36,6 +36,7 @@ RDEPEND="
 	chromeos-base/libbrillo
 	chromeos-base/metrics
 	chromeos-base/speech-micro
+	dev-cpp/gflags
 	dev-libs/protobuf
 	media-libs/alsa-lib
 	media-libs/flac
@@ -68,8 +69,9 @@ src_install() {
 
 	generate_upstart_conditions "${D}/etc/init/*"
 
+	dobin ${OUT}/vox-hotword-tool
 	dobin ${OUT}/vox-recognizer
-	dobin ${OUT}/hotword-tool
+	dobin ${OUT}/vox-recognizer-configure
 }
 
 src_test() {
