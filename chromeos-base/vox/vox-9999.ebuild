@@ -36,6 +36,7 @@ RDEPEND="
 	chromeos-base/libbrillo
 	chromeos-base/metrics
 	chromeos-base/speech-micro
+	chromeos-base/webserver
 	dev-cpp/gflags
 	dev-libs/protobuf
 	media-libs/alsa-lib
@@ -70,6 +71,7 @@ src_install() {
 	generate_upstart_conditions "${D}/etc/init/*"
 
 	dobin ${OUT}/vox-hotword-tool
+	dobin ${OUT}/vox-api-server
 	dobin ${OUT}/vox-recognizer
 	dobin ${OUT}/vox-recognizer-configure
 }
@@ -80,5 +82,7 @@ src_test() {
 
 pkg_preinst() {
 	enewuser vox-recognizer
+	enewuser vox-api-server
 	enewgroup vox-recognizer
+	enewgroup vox-api-server
 }

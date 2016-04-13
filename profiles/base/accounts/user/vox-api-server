@@ -1,0 +1,6 @@
+user:vox-api-server
+uid:2100
+gid:2100
+gecos:vox-api-server
+home:/dev/null
+shell:/bin/false
