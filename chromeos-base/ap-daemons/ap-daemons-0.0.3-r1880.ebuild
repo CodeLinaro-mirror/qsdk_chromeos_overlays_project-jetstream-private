@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("98e1516a40e126465e2cd7a10d65fdfb1610de70" "8c73db47e8f53bc128f94e3ba8683790f196dbc6")
-CROS_WORKON_TREE=("0079025f2b825e7d84d04b67d6efc52f37393173" "00fe4414ad79eec00be5eaf1ca16736fd7b64b82")
+CROS_WORKON_COMMIT=("98e1516a40e126465e2cd7a10d65fdfb1610de70" "7219e5e15a628e54d7a1ed54adfb2f0517a9ceca")
+CROS_WORKON_TREE=("0079025f2b825e7d84d04b67d6efc52f37393173" "6a765a45c5a7f3393f6e5eebe38fd6986387c51c")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -25,6 +25,7 @@ DESCRIPTION="WiFi Access point daemons"
 
 CROS_GO_BINARIES=(
 	"chromeos/ap/ap-pipe-reader"
+	"chromeos/ap/ap-wifi-manager"
 	"chromeos/ap/tools/ap-show"
 )
 
@@ -67,6 +68,7 @@ DEPEND="
 	${RDEPEND}
 	dev-cpp/gtest
 	dev-go/protobuf
+	dev-go/dbus
 	"
 
 src_compile() {
@@ -189,6 +191,7 @@ pkg_preinst() {
 	enewuser ap-reflector
 	enewuser ap-update-manager
 	enewuser ap-wan-manager
+	enewuser ap-wifi-manager
 	enewuser dnsmasq
 	enewuser hostapd
 	enewuser minissdpd
@@ -201,6 +204,7 @@ pkg_preinst() {
 	enewgroup ap-reflector
 	enewgroup ap-update-manager
 	enewgroup ap-wan-manager
+	enewgroup ap-wifi-manager
 	enewgroup dnsmasq
 	enewgroup hostapd
 	enewgroup leds
