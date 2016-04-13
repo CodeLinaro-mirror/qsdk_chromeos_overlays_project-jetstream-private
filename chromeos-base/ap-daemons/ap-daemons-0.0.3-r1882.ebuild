@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("98e1516a40e126465e2cd7a10d65fdfb1610de70" "67a55630c3353d4008a39c73d89aacd0e3abc52b")
-CROS_WORKON_TREE=("0079025f2b825e7d84d04b67d6efc52f37393173" "27a251b348c5f0089008966d007090442414d30e")
+CROS_WORKON_COMMIT=("98e1516a40e126465e2cd7a10d65fdfb1610de70" "a71ab578b004bb60dd55b790fcb64bd365985b9c")
+CROS_WORKON_TREE=("0079025f2b825e7d84d04b67d6efc52f37393173" "ddbbb9366e672da45d19fd532ed0d00e1f377f72")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -27,6 +27,10 @@ CROS_GO_BINARIES=(
 	"chromeos/ap/ap-pipe-reader"
 	"chromeos/ap/ap-wifi-manager"
 	"chromeos/ap/tools/ap-show"
+)
+
+CROS_GO_TEST=(
+	"chromeos/ap/hostapd"
 )
 
 inherit cros-workon generate-upstart-conditions platform cros-go user libchrome
@@ -138,6 +142,8 @@ src_install() {
 }
 
 src_test() {
+	cros-go_src_test
+
 	# The emulator (used for our ARM boards) only bind mounts certain paths,
 	# so the output much be placed here.
 	export GCOV_PREFIX="/mnt/host/source/ap-daemons-coverage-tmp"
