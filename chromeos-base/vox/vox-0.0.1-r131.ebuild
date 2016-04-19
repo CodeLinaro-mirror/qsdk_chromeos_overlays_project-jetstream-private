@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("9a64c1ae522308819647503d654b4794c2abc76f" "5a5a7bbc60c97f58988f574407b4d1bb695e0385" "f195500307493d41f20ac3fde9296fdec6d11761")
-CROS_WORKON_TREE=("7306dad86fd29fcf2f8d52eaf51d781c188e96d8" "596346744afd386bd775b65dbfc71ff58feb1ec5" "13126a03f1376a68e9a3c8670c18859c6d67e96e")
+CROS_WORKON_COMMIT=("9a64c1ae522308819647503d654b4794c2abc76f" "5a5a7bbc60c97f58988f574407b4d1bb695e0385" "71939783102e9715b096312fda2c614933b142fd")
+CROS_WORKON_TREE=("7306dad86fd29fcf2f8d52eaf51d781c188e96d8" "596346744afd386bd775b65dbfc71ff58feb1ec5" "c0000636601dcda6c7e1d89cf92eacb6b11b5799")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -38,6 +38,7 @@ RDEPEND="
 	chromeos-base/libbrillo
 	chromeos-base/metrics
 	chromeos-base/speech-micro
+	chromeos-base/webserver
 	dev-cpp/gflags
 	dev-libs/protobuf
 	media-libs/alsa-lib
@@ -72,6 +73,7 @@ src_install() {
 	generate_upstart_conditions "${D}/etc/init/*"
 
 	dobin ${OUT}/vox-hotword-tool
+	dobin ${OUT}/vox-api-server
 	dobin ${OUT}/vox-recognizer
 	dobin ${OUT}/vox-recognizer-configure
 }
@@ -82,5 +84,7 @@ src_test() {
 
 pkg_preinst() {
 	enewuser vox-recognizer
+	enewuser vox-api-server
 	enewgroup vox-recognizer
+	enewgroup vox-api-server
 }
