@@ -7,14 +7,17 @@ CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
 	"platform/actions"
+	"platform/ap-daemons"
 )
 CROS_WORKON_PROJECT=(
 	"chromiumos/platform2"
 	"chromeos/platform/actions"
+	"chromeos/ap-daemons"
 )
 CROS_WORKON_DESTDIR=(
 	"${S}/platform2"
 	"${S}/platform/actions"
+	"${S}/platform/ap-daemons"
 )
 
 PLATFORM_SUBDIR="actions"
@@ -28,6 +31,7 @@ KEYWORDS="~*"
 IUSE="test"
 
 RDEPEND="
+	chromeos-base/ap-daemons
 	chromeos-base/buffet
 	chromeos-base/libbrillo
 	chromeos-base/metrics
