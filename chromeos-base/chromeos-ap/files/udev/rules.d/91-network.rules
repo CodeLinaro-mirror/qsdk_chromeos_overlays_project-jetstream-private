@@ -1,2 +1,0 @@
-# Bridge network device events into upstart.
-SUBSYSTEM=="net", RUN+="emit-upstart-event.sh"

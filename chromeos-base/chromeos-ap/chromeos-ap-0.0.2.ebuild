@@ -41,11 +41,6 @@ S=${WORKDIR}
 src_install() {
 	dosbin "${FILESDIR}"/usr/sbin/*
 
-	exeinto "$(get_udevdir)"
-	doexe "${FILESDIR}"/udev/emit-upstart-event.sh
-
-	udev_dorules "${FILESDIR}"/udev/rules.d/*
-
 	dometricsproductid 3
 
 	docrashid Jetstream
