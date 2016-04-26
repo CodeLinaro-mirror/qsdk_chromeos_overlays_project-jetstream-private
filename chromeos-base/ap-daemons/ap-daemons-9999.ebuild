@@ -31,7 +31,8 @@ CROS_GO_TEST=(
 	"chromeos/ap/hostapd"
 )
 
-inherit cros-workon generate-upstart-conditions platform cros-go user libchrome
+inherit cros-workon generate-upstart-conditions platform cros-go user \
+	libchrome udev
 
 LICENSE="BSD-Google"
 SLOT="0"
@@ -133,6 +134,11 @@ src_install() {
 
 	insinto /usr
 	doins -r "${S}"/usr/*
+
+	exeinto "$(get_udevdir)"
+	doexe "${FILESDIR}"/lib/udev/ap-configure-allspark.sh
+
+	udev_dorules "${FILESDIR}"/lib/udev/rules.d/*
 
 	mkdir -p ${D}/etc/ap
 
