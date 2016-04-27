@@ -41,6 +41,7 @@ RDEPEND="
 	dev-libs/protobuf
 	media-libs/alsa-lib
 	media-libs/flac
+	media-video/ffmpeg
 	"
 
 DEPEND="
