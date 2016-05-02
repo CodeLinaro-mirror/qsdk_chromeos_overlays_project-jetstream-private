@@ -69,7 +69,6 @@ src_install() {
 
 	generate_upstart_conditions "${D}/etc/init/*"
 
-	dobin ${OUT}/vox-hotword-tool
 	dobin ${OUT}/vox-api-server
 	dobin ${OUT}/vox-recognizer
 	dobin ${OUT}/vox-recognizer-configure
