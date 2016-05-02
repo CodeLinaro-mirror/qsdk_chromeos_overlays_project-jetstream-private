@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("79ea1f054d3909d27c3d7cb23b7b4bdac5583236" "ade1677cdd2b1a29538077acf65894c5b4f408c9" "11768563d50862e6abab4f1e1ede18b542a9fcf6")
-CROS_WORKON_TREE=("9d894379f0605db5d4042cc7e967443da07661de" "14a2e9981a2c94a713a2547424a84f5ad56ead58" "2a0101f09c475d3af63e9fe58877205fd5f6538a")
+CROS_WORKON_COMMIT=("79ea1f054d3909d27c3d7cb23b7b4bdac5583236" "5e6aff809a0e57e1957d26f6c937cff2f9b3ef8e" "11768563d50862e6abab4f1e1ede18b542a9fcf6")
+CROS_WORKON_TREE=("9d894379f0605db5d4042cc7e967443da07661de" "fc2fafb7c60879a059970ab1e486694b68cf49ad" "2a0101f09c475d3af63e9fe58877205fd5f6538a")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -59,7 +59,6 @@ src_unpack() {
 
 src_install() {
 	mkdir -p "${D}"/var/lib/vox
-	dobin ${OUT}/recognizer-tool
 
 	insinto /usr/
 	doins -r "${S}"/usr/*
@@ -72,7 +71,6 @@ src_install() {
 
 	generate_upstart_conditions "${D}/etc/init/*"
 
-	dobin ${OUT}/vox-hotword-tool
 	dobin ${OUT}/vox-api-server
 	dobin ${OUT}/vox-recognizer
 	dobin ${OUT}/vox-recognizer-configure
