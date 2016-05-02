@@ -57,7 +57,6 @@ src_unpack() {
 
 src_install() {
 	mkdir -p "${D}"/var/lib/vox
-	dobin ${OUT}/recognizer-tool
 
 	insinto /usr/
 	doins -r "${S}"/usr/*
