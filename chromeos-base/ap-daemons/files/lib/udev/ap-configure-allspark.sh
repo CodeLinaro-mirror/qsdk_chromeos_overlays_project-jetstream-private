@@ -34,18 +34,21 @@ configure_allspark_g() {
   brctl addif "${LAN_BRIDGE}" "${LAN0}"
 }
 
-# TODO(gdk): This per-model detection logic will be folded into a single switch
-# on the iProduct of the device once the Allspark-E descriptors are finalized.
-if [ "${ID_VENDOR_ID}" = "0bda" ] && [ "${ID_MODEL_ID}" = "8152" ]; then
-  configure_allspark_e
-  exit 0
-fi
-
-model=$(printf "${ID_MODEL_ENC}")
-if [ "${mode}" = "Allspark-G" ]; then
-  configure_allspark_g
-  exit 0
-fi
-
-logger -t "${log_name}" "Unknown Allspark configuration: " \
-  "VID = ${ID_VENDOR_ID}, PID = ${ID_MODEL_ID}, model = \"${ID_MODEL}\""
+case "$(printf "${ID_MODEL_ENC}")" in
+  "AE-15W 10/100 Eth")
+    configure_allspark_e
+    ;;
+  "AG-15W 2xGig Eth")
+    configure_allspark_g
+    ;;
+  "USB 10/100 LAN")
+    # This rule matches the Allspark-E prototypes manufactured before their
+    # iProduct was changed to be unique to the product line.  Given the
+    # prevalence of the older units it is impractical to remove this.
+    configure_allspark_e
+    ;;
+  *)
+    logger -t "${log_name}" "Unsupported USB ethernet adapter: " \
+      "VID = ${ID_VENDOR_ID}, PID = ${ID_MODEL_ID}, model = \"${ID_MODEL}\""
+    ;;
+esac

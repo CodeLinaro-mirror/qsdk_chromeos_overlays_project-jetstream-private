@@ -2,9 +2,5 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-# TODO(gdk): This rule is only for non-final Allspark-E devices which do not yet
-# carry the proper iProduct in their descriptor.  Once descriptors are finalized
-# the rule below will catch all Allspark adapters.
-ACTION=="add", SUBSYSTEM=="net", SUBSYSTEMS=="usb", ATTRS{idVendor}=="0bda", ATTRS{idProduct}=="8152", RUN+="ap-configure-allspark.sh"
-
-ACTION=="add", SUBSYSTEM=="net", SUBSYSTEMS=="usb", ATTRS{product}=="Allspark-?", RUN+="ap-configure-allspark.sh"
+# All Allspark adapters currently fall under the Realtek vendor ID.
+ACTION=="add", SUBSYSTEM=="net", SUBSYSTEMS=="usb", ATTRS{idVendor}=="0bda", RUN+="ap-configure-allspark.sh"
