@@ -19,6 +19,7 @@
 
 static bool g_developer_mode = false;
 static bool g_user_action_required = false;
+static bool g_user_action_in_progress = false;
 
 void light_init(bool developer_mode) {
   LOG_FUNCTION_PRINTF("developer_mode: %d", developer_mode);
@@ -44,6 +45,17 @@ bool light_get_user_action_required() {
   LOG_FUNCTION_PRINTF("returning user_action_required: %d",
                       g_user_action_required);
   return g_user_action_required;
+}
+
+void light_set_user_action_in_progress(bool in_progress) {
+  LOG_FUNCTION_PRINTF("set user_action_in_progress to %d", in_progress);
+  g_user_action_in_progress = in_progress;
+}
+
+bool light_get_user_action_in_progress() {
+  LOG_FUNCTION_PRINTF("returning user_action_in_progress: %d",
+                      g_user_action_in_progress);
+  return g_user_action_in_progress;
 }
 
 void light_normal_operation() {

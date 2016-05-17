@@ -35,6 +35,14 @@ void light_set_user_action_required(bool required);
 // Returns the current value of the user action required setting.
 bool light_get_user_action_required();
 
+// Sets whether the system is performing a required user action.  This flag only
+// applies when user action required is true.  This flag alters the lighting in
+// various modes but doesn't switch or restart the current mode.
+void light_set_user_action_in_progress(bool in_progress);
+
+// Returns the current value of the user action in progress setting.
+bool light_get_user_action_in_progress();
+
 // Sets the device lighting to indicate normal operation mode.
 void light_normal_operation();
 
