@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("1e9477522a41280df0eeb4c0b6a7f74fc56a093b" "ae10c93c7b434a9a14634006f8ec1887d0fa2d2c")
-CROS_WORKON_TREE=("ba9462cbb548799d62c11fb5a97a6ba956a35126" "3f11243cbfb8a003e9dd88e2ea5fd325b14aa1ba")
+CROS_WORKON_COMMIT=("1e9477522a41280df0eeb4c0b6a7f74fc56a093b" "61f95e3cf8e55fdc6d17fe4755a2f3e9ecb87426")
+CROS_WORKON_TREE=("ba9462cbb548799d62c11fb5a97a6ba956a35126" "3e39afa9ea980d989471cf4433c3dc4008cf6b84")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -114,6 +114,7 @@ src_install() {
 	dosbin "${OUT}"/ap-diagnostics
 	dosbin "${OUT}"/ap-get-setup-setting
 	dosbin "${OUT}"/ap-group-manager
+	dosbin "${OUT}"/ap-ipv6-daemon
 	dosbin "${OUT}"/ap-light-control
 	dosbin "${OUT}"/ap-monitor
 	dosbin "${OUT}"/ap-reflector
@@ -199,6 +200,7 @@ pkg_preinst() {
 	enewuser ap-controller
 	enewuser ap-diagnostics
 	enewuser ap-group-manager
+	enewuser ap-ipv6
 	enewuser ap-monitor
 	enewuser ap-reflector
 	enewuser ap-update-manager
@@ -212,6 +214,7 @@ pkg_preinst() {
 	enewgroup ap-controller
 	enewgroup ap-diagnostics
 	enewgroup ap-group-manager
+	enewgroup ap-ipv6
 	enewgroup ap-monitor
 	enewgroup ap-reflector
 	enewgroup ap-update-manager
