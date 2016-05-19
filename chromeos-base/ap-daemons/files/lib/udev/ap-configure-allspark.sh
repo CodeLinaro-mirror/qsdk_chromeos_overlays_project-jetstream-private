@@ -25,11 +25,16 @@ configure_allspark_e() {
 configure_allspark_g() {
   abort_if_interface_exists "${WAN0}"
   abort_if_interface_exists "${LAN0}"
+  abort_if_interface_exists "allspark0"
 
   # TODO(gdk): Bring these VLAN assignments inline with the Allspark-G physical
   # markings before shipping.
   ip link add link "${INTERFACE}" name "${WAN0}" type vlan id 1
   ip link add link "${INTERFACE}" name "${LAN0}" type vlan id 2
+
+  # Rename the underlying interface to prevent it being picked up by udev rules
+  # designed to handle unrenamed USB ethernet adapters.
+  ip link set dev "${INTERFACE}" name "allspark0"
 
   brctl addif "${LAN_BRIDGE}" "${LAN0}"
 }
