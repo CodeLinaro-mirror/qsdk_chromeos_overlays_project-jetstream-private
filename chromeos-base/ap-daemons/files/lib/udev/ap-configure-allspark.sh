@@ -52,6 +52,11 @@ case "$(printf "${ID_MODEL_ENC}")" in
     # prevalence of the older units it is impractical to remove this.
     configure_allspark_e
     ;;
+  "USB 10/100/1000 LAN")
+    # TODO(gdk): This rule matches pre-EVT Allspark-G prototypes, remove it once
+    # the prototypes are retired and users are on EVT hardware.
+    configure_allspark_g
+    ;;
   *)
     logger -t "${log_name}" "Unsupported USB ethernet adapter: " \
       "VID = ${ID_VENDOR_ID}, PID = ${ID_MODEL_ID}, model = \"${ID_MODEL}\""
