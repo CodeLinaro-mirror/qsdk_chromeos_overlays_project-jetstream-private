@@ -6,7 +6,7 @@ script
 
   logger -t "${UPSTART_JOB}" \
       "Not entering critical failure mode, developer image."
-  ap-light-control --pattern=critical_failure
+  ap-light-control --state=critical_failure
 
   debug_ip_address="10.0.0.1"
   logger -t "${UPSTART_JOB}" \

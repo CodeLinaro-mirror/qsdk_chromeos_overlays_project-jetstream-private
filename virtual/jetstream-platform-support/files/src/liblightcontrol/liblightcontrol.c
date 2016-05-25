@@ -18,8 +18,6 @@
     syslog(LOG_INFO, "%s invoked: " format, __func__, args);
 
 static bool g_developer_mode = false;
-static bool g_user_action_required = false;
-static bool g_user_action_in_progress = false;
 
 void light_init(bool developer_mode) {
   LOG_FUNCTION_PRINTF("developer_mode: %d", developer_mode);
@@ -36,50 +34,12 @@ bool light_get_developer_mode() {
   return g_developer_mode;
 }
 
-void light_set_user_action_required(bool required) {
-  LOG_FUNCTION_PRINTF("set user_action_required to %d", required);
-  g_user_action_required = required;
+void light_set_state(state_t state) {
+  LOG_FUNCTION_PRINTF("state: %d", state);
 }
 
-bool light_get_user_action_required() {
-  LOG_FUNCTION_PRINTF("returning user_action_required: %d",
-                      g_user_action_required);
-  return g_user_action_required;
-}
-
-void light_set_user_action_in_progress(bool in_progress) {
-  LOG_FUNCTION_PRINTF("set user_action_in_progress to %d", in_progress);
-  g_user_action_in_progress = in_progress;
-}
-
-bool light_get_user_action_in_progress() {
-  LOG_FUNCTION_PRINTF("returning user_action_in_progress: %d",
-                      g_user_action_in_progress);
-  return g_user_action_in_progress;
-}
-
-void light_normal_operation() {
-  LOG_FUNCTION();
-}
-
-void light_operation_in_progress() {
-  LOG_FUNCTION();
-}
-
-void light_operation_successful() {
-  LOG_FUNCTION();
-}
-
-void light_operation_failed() {
-  LOG_FUNCTION();
-}
-
-void light_wan_failure() {
-  LOG_FUNCTION();
-}
-
-void light_critical_failure() {
-  LOG_FUNCTION();
+void light_set_state_with_transition(state_t state, transition_t transition) {
+  LOG_FUNCTION_PRINTF("state: %d, transition %d", state, transition);
 }
 
 void light_set_master_brightness(uint8_t brightness) {

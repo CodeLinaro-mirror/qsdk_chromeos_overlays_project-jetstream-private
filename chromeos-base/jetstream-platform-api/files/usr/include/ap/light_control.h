@@ -16,6 +16,26 @@
 extern "C" {
 #endif
 
+// These patterns are steady state.  Once active, they remain active until a
+// state change.
+typedef enum {
+  STATE_BOOT,
+  STATE_NORMAL_OPERATION,
+  STATE_WAN_FAILURE,
+  STATE_SETUP_REQUIRED,
+  STATE_SETUP_ACTIVITY,
+  STATE_CRITICAL_FAILURE,
+  STATE_VOICE_PROCESSING,
+  STATE_VOICE_IO,
+} state_t;
+
+// These transitions are executed once and then return to a designated steady
+// state.
+typedef enum {
+  TRANSITION_OPERATION_SUCCESSFUL,
+  TRANSITION_OPERATION_FAILED,
+} transition_t;
+
 // Initialize the light library.  The developer_mode parameter indicates whether
 // the device is booted into developer mode or not.
 void light_init(bool developer_mode);
@@ -28,41 +48,12 @@ void light_set_developer_mode(bool active);
 // call to light_init or the most recent call to light_set_developer_mode.
 bool light_get_developer_mode();
 
-// Sets whether the system is waiting for a user action.  This flag alters the
-// lighting in various modes but doesn't switch or restart the current mode.
-void light_set_user_action_required(bool required);
+// Displays a lighting pattern for the provided state.
+void light_set_state(state_t state);
 
-// Returns the current value of the user action required setting.
-bool light_get_user_action_required();
-
-// Sets whether the system is performing a required user action.  This flag only
-// applies when user action required is true.  This flag alters the lighting in
-// various modes but doesn't switch or restart the current mode.
-void light_set_user_action_in_progress(bool in_progress);
-
-// Returns the current value of the user action in progress setting.
-bool light_get_user_action_in_progress();
-
-// Sets the device lighting to indicate normal operation mode.
-void light_normal_operation();
-
-// Sets the device lighting to indicate an operation is currently in progress.
-void light_operation_in_progress();
-
-// Sets the device lighting to indicate an operation has successfully completed.
-void light_operation_successful();
-
-// Sets the device lighting to indicate an operation has failed to complete.
-void light_operation_failed();
-
-// Sets the device lighting to indicate that the WAN connection has failed.
-// The dev_mode parameter must be set to indicate whether or not the device is
-// currently in developer mode.
-void light_wan_failure();
-
-// Sets the device lighting to indicate that the device has suffered a critical
-// failure and is not operational.
-void light_critical_failure();
+// Displays the provieded transition lighting pattern, then displays the pattern
+// for the provided state.
+void light_set_state_with_transition(state_t state, transition_t transition);
 
 // Sets the brightness of the device lighting where 0 is off and 255 is
 // maximum brightness.
