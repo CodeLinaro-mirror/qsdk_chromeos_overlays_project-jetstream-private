@@ -34,7 +34,7 @@ configure_allspark_g() {
 
   # Rename the underlying interface to prevent it being picked up by udev rules
   # designed to handle unrenamed USB ethernet adapters.
-  ip link set dev "${INTERFACE}" name "allspark0"
+  ip link set dev "${INTERFACE}" name "allspark0" up
 
   brctl addif "${LAN_BRIDGE}" "${LAN0}"
 }
