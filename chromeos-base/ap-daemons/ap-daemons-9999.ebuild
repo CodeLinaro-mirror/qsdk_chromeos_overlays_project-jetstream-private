@@ -56,7 +56,6 @@ RDEPEND="
 	dev-libs/openssl
 	dev-libs/protobuf
 	media-sound/adhd
-	net-analyzer/tcpdump
 	net-misc/curl
 	net-misc/socat
 	net-wireless/iw
