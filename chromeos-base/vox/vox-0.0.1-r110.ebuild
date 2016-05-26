@@ -3,27 +3,27 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("4e9515a99c2d049ed39d49f308d8ef7ca0e247dd" "94eb41d5305ec112bce1d863a1be941bd6850d7e" "bd873b61d0a8f9697b0bc5a115e351fb851c9df1")
-CROS_WORKON_TREE=("c0bd94ae73abf571b39570ca7c94302bc8cfb4f5" "710fb9df78640ee00554fc51832c5dbed1425fd8" "4037bfd9e91bb1de65b255440248aa957216aafd")
+CROS_WORKON_COMMIT=("4e9515a99c2d049ed39d49f308d8ef7ca0e247dd" "eb1c5baa19a693ca5826b96b3771105795a58748" "704684f2a5399415f106d80ecbfeb8c8281e53cd")
+CROS_WORKON_TREE=("c0bd94ae73abf571b39570ca7c94302bc8cfb4f5" "25ca3f781467509a5e55447098bb0785800290da" "4d8f39dc2cfdebf0cdb73ebab26a2b41f60b092e")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
-	"platform/actions"
 	"platform/ap-daemons"
+	"platform/vox"
 )
 CROS_WORKON_PROJECT=(
 	"chromiumos/platform2"
-	"chromeos/platform/actions"
 	"chromeos/ap-daemons"
+	"chromeos/platform/vox"
 )
 CROS_WORKON_DESTDIR=(
 	"${S}/platform2"
-	"${S}/platform/actions"
 	"${S}/platform/ap-daemons"
+	"${S}/platform/vox"
 )
 
-PLATFORM_SUBDIR="actions"
-DESCRIPTION="Jetstream Actions Daemons"
+PLATFORM_SUBDIR="vox"
+DESCRIPTION="Jetstream Voice Daemons"
 
 inherit cros-workon generate-upstart-conditions platform user
 
@@ -37,8 +37,10 @@ RDEPEND="
 	chromeos-base/buffet
 	chromeos-base/libbrillo
 	chromeos-base/metrics
-	chromeos-base/webserver
+	chromeos-base/speech-micro
 	dev-libs/protobuf
+	media-libs/alsa-lib
+	media-libs/flac
 	"
 
 DEPEND="
@@ -46,29 +48,37 @@ DEPEND="
 	dev-cpp/gtest
 	"
 
+
 src_unpack() {
 	local s="${S}"
 	platform_src_unpack
-	S="${s}/platform/actions"
+	S="${s}/platform/vox"
 }
 
 src_install() {
+	mkdir -p "${D}"/var/lib/vox
+	dobin ${OUT}/recognizer-tool
+
+	insinto /usr/
+	doins -r "${S}"/usr/*
+
+	insinto /usr/share/vox/
+	doins "${OUT}"/recognizer_configuration_defaults.pbf
+
 	insinto /etc/
 	doins -r "${S}"/etc/*
 
 	generate_upstart_conditions "${D}/etc/init/*"
 
-	dosbin ${OUT}/ap-local-actions
-	dosbin ${OUT}/actions-api-server
+	dobin ${OUT}/vox-recognizer
+	dobin ${OUT}/hotword-tool
 }
 
 src_test() {
-	platform_test "run" "${OUT}/actions_unittest"
+	platform_test "run" "${OUT}/vox_unittest"
 }
 
 pkg_preinst() {
-	enewuser ap-local-actions
-	enewuser actions-api-server
-	enewgroup ap-local-actions
-	enewgroup actions-api-server
+	enewuser vox-recognizer
+	enewgroup vox-recognizer
 }
