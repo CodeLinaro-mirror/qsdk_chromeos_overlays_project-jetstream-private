@@ -207,6 +207,7 @@ pkg_preinst() {
 	enewuser hostapd
 	enewuser minissdpd
 	enewuser miniupnpd
+	enewuser wpa_supplicant
 	enewgroup ap-api-server
 	enewgroup ap-controller
 	enewgroup ap-diagnostics
@@ -222,4 +223,5 @@ pkg_preinst() {
 	enewgroup leds
 	enewgroup minissdpd
 	enewgroup miniupnpd
+	enewgroup wpa_supplicant
 }
