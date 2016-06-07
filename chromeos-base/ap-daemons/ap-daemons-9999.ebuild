@@ -22,6 +22,7 @@ PLATFORM_SUBDIR="ap-daemons"
 DESCRIPTION="WiFi Access point daemons"
 
 CROS_GO_BINARIES=(
+	"chromeos/ap/ap-dns"
 	"chromeos/ap/ap-pipe-reader"
 	"chromeos/ap/ap-ecm-manager"
 	"chromeos/ap/ap-wifi-manager"
@@ -199,6 +200,7 @@ pkg_preinst() {
 	enewuser ap-api-server
 	enewuser ap-controller
 	enewuser ap-diagnostics
+	enewuser ap-dns
 	enewuser ap-group-manager
 	enewuser ap-ipv6
 	enewuser ap-monitor
@@ -214,6 +216,7 @@ pkg_preinst() {
 	enewgroup ap-api-server
 	enewgroup ap-controller
 	enewgroup ap-diagnostics
+	enewgroup ap-dns
 	enewgroup ap-group-manager
 	enewgroup ap-ipv6
 	enewgroup ap-monitor

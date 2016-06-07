@@ -1,0 +1,6 @@
+user:ap-dns
+uid:2002
+gid:2002
+gecos:ap-daemons
+home:/dev/null
+shell:/bin/false
