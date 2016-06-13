@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("959250c43694a8e553873ad03e5ac642492668eb" "88038203721d61e2dd732d63e1da24057fa33e98")
-CROS_WORKON_TREE=("32d2c8f6ebc1bc7d473fbb75e63df7f1523886c6" "9b99103583b5cae9587127ce89522fb634fbdcb0")
+CROS_WORKON_COMMIT=("959250c43694a8e553873ad03e5ac642492668eb" "88a137dca6358065b823bd8369e32f61b6b0ad22")
+CROS_WORKON_TREE=("32d2c8f6ebc1bc7d473fbb75e63df7f1523886c6" "3b707b137e556acff1d5b0edc029138b18be9347")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -209,6 +209,7 @@ pkg_preinst() {
 	enewuser hostapd
 	enewuser minissdpd
 	enewuser miniupnpd
+	enewuser wpa_supplicant
 	enewgroup ap-api-server
 	enewgroup ap-controller
 	enewgroup ap-diagnostics
@@ -224,4 +225,5 @@ pkg_preinst() {
 	enewgroup leds
 	enewgroup minissdpd
 	enewgroup miniupnpd
+	enewgroup wpa_supplicant
 }
