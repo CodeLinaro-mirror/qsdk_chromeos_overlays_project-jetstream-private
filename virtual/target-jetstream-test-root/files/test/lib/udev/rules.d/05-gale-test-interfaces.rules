@@ -1,0 +1,1 @@
+ACTION=="add", SUBSYSTEM=="net", SUBSYSTEMS=="usb", RUN+="configure_gale_test_interface.sh"
