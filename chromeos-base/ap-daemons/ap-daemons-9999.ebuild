@@ -78,7 +78,7 @@ src_compile() {
 
 	# go_proto_files must contain all proto definitions needed by Go binaries,
 	# relative to the 'src' directory.
-	go_proto_files="../common/storage.proto"
+	go_proto_files="../common/storage.proto ../common/runtime_state.proto"
 	go_proto_package=chromeos/ap/proto
 
 	pushd ${CROS_WORKON_DESTDIR[1]}/src
