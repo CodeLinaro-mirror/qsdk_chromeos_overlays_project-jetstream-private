@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("0f16f667487a09a373ef4e3d02db43610e3fb237" "ae3e04060fba5a1485298d3a7e06653bf3daed38")
-CROS_WORKON_TREE=("7c6f1e7edcd82346482ba7579aef615bafa8d95f" "fe47c5af1088cbe159a403dfd5887bf9e205849b")
+CROS_WORKON_COMMIT=("0f16f667487a09a373ef4e3d02db43610e3fb237" "b2e4fb668e37ec3585f3a5464bcf1a8befb620cd")
+CROS_WORKON_TREE=("7c6f1e7edcd82346482ba7579aef615bafa8d95f" "20ef0324e16366ce0800c5d95fffe7e78906c678")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -80,7 +80,7 @@ src_compile() {
 
 	# go_proto_files must contain all proto definitions needed by Go binaries,
 	# relative to the 'src' directory.
-	go_proto_files="../common/storage.proto"
+	go_proto_files="../common/storage.proto ../common/runtime_state.proto"
 	go_proto_package=chromeos/ap/proto
 
 	pushd ${CROS_WORKON_DESTDIR[1]}/src
