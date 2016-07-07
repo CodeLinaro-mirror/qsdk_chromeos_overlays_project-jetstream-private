@@ -28,7 +28,7 @@ CROS_GO_BINARIES=(
 )
 
 CROS_GO_TEST=(
-	"chromeos/ap/hostapd"
+	"chromeos/ap/..."
 )
 
 inherit cros-workon generate-upstart-conditions platform cros-go user \
