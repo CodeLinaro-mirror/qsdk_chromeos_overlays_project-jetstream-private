@@ -23,6 +23,7 @@ DESCRIPTION="WiFi Access point daemons"
 
 CROS_GO_BINARIES=(
 	"chromeos/ap/ap-pipe-reader"
+	"chromeos/ap/ap-ecm-manager"
 	"chromeos/ap/ap-wifi-manager"
 	"chromeos/ap/tools/ap-show"
 )
