@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("16361d4bf233a93faeb0b2f34173974a46918177" "d638a03ad194eccab7485840d18aa59879f09ecb")
-CROS_WORKON_TREE=("ecb7de19560e50ca4f49ba938d94b9211f618a12" "246b7b43ecaabea6f41b1bd15a7f97b85663b4ca")
+CROS_WORKON_COMMIT=("16361d4bf233a93faeb0b2f34173974a46918177" "3df2ff3c269ae08e8f99541df52cb6cc05d5d732")
+CROS_WORKON_TREE=("ecb7de19560e50ca4f49ba938d94b9211f618a12" "ded9a0ffd48654463c389953b3b5d8bc9a44fa1f")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -25,6 +25,7 @@ DESCRIPTION="WiFi Access point daemons"
 
 CROS_GO_BINARIES=(
 	"chromeos/ap/ap-pipe-reader"
+	"chromeos/ap/ap-ecm-manager"
 	"chromeos/ap/ap-wifi-manager"
 	"chromeos/ap/tools/ap-show"
 )
