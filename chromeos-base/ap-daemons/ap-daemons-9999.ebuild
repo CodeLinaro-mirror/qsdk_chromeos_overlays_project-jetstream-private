@@ -70,8 +70,9 @@ RDEPEND="
 DEPEND="
 	${RDEPEND}
 	dev-cpp/gtest
-	dev-go/protobuf
 	dev-go/dbus
+	dev-go/net
+	dev-go/protobuf
 	"
 
 src_compile() {
