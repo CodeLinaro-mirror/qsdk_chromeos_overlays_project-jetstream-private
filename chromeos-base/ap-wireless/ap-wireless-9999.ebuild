@@ -21,7 +21,7 @@ PLATFORM_SUBDIR="wireless"
 
 DESCRIPTION="Jetstream wireless radio configuration and monitoring daemons"
 
-inherit cros-workon platform
+inherit cros-workon generate-upstart-conditions platform user
 
 LICENSE="BSD-Google"
 SLOT="0"
@@ -44,6 +44,19 @@ src_unpack() {
 	S="${s}/platform/ap/wireless"
 }
 
+src_install() {
+	insinto /etc/
+	doins -r "${S}"/etc/*
+
+	generate_upstart_conditions "${D}/etc/init/*"
+	dosbin "${OUT}"/ap-wireless-optimizer
+}
+
 src_test() {
 	platform_test "run" "${OUT}/ap-wireless_unittest"
+}
+
+pkg_preinst() {
+	enewuser ap-wireless-optimizer
+	enewgroup ap-wireless-optimizer
 }

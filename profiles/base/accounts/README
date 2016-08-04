@@ -5,5 +5,6 @@ Under 2000: Reserved for Chrome OS.
 2100-2199:  src/platform/vox
 2200-2299:  src/platform/actions
 2300-2399:  src/third_party
+2400-2499:  src/platform/ap/wireless
 
 Legacy IDs were chosen outside these ranges, and will persist as such.
