@@ -41,6 +41,7 @@ KEYWORDS="~*"
 IUSE="test profiling"
 
 RDEPEND="
+	chromeos-base/ap-common
 	chromeos-base/attestation
 	chromeos-base/buffet
 	chromeos-base/chromeos-minijail
