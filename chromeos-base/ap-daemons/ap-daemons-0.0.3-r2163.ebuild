@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("d4774913e68a0daa4c754edc7e43f87ff1ca3b53" "c11ac0528dca6e8e7a1614cef39c5baf241d595a")
-CROS_WORKON_TREE=("88f89cdd34b7ebf7da77634489fa835c0912f1e7" "27594ddca073e96fdf2f999afa21db18c2cca9eb")
+CROS_WORKON_COMMIT=("d4774913e68a0daa4c754edc7e43f87ff1ca3b53" "271b14e7790951eedddf380a1bda961f478d18ea")
+CROS_WORKON_TREE=("88f89cdd34b7ebf7da77634489fa835c0912f1e7" "e270dfada1a9d8cf963c42b1e4e0a8b307994b5c")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -43,6 +43,7 @@ KEYWORDS="*"
 IUSE="test profiling"
 
 RDEPEND="
+	chromeos-base/ap-common
 	chromeos-base/attestation
 	chromeos-base/buffet
 	chromeos-base/chromeos-minijail
