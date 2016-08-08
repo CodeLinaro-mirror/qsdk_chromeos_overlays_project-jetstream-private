@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("5d272775204bcb45c15a0f5842e4dd26dd6b236c" "48728d6d5c5be1f7b399b2c2be8d17e79dae2b40")
-CROS_WORKON_TREE=("5014fc22493ecadb28f9fdd4352ec214b90541bc" "4b825dc642cb6eb9a060e54bf8d69288fbee4904")
+CROS_WORKON_COMMIT=("5e1b24cbf3d870b12dfc12da75f18738afcbe670" "48728d6d5c5be1f7b399b2c2be8d17e79dae2b40")
+CROS_WORKON_TREE=("d39fa680c4cde5e81d76079e357ab27fa7c278b3" "4b825dc642cb6eb9a060e54bf8d69288fbee4904")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -23,7 +23,7 @@ PLATFORM_SUBDIR="wireless"
 
 DESCRIPTION="Jetstream wireless radio configuration and monitoring daemons"
 
-inherit cros-workon platform
+inherit cros-workon generate-upstart-conditions platform user
 
 LICENSE="BSD-Google"
 SLOT="0"
@@ -46,6 +46,19 @@ src_unpack() {
 	S="${s}/platform/ap/wireless"
 }
 
+src_install() {
+	insinto /etc/
+	doins -r "${S}"/etc/*
+
+	generate_upstart_conditions "${D}/etc/init/*"
+	dosbin "${OUT}"/ap-wireless-optimizer
+}
+
 src_test() {
 	platform_test "run" "${OUT}/ap-wireless_unittest"
+}
+
+pkg_preinst() {
+	enewuser ap-wireless-optimizer
+	enewgroup ap-wireless-optimizer
 }
