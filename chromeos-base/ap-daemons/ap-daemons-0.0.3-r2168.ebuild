@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("ecfe48055571b825d83f15cd7df04f58de0b2bd7" "271b14e7790951eedddf380a1bda961f478d18ea")
-CROS_WORKON_TREE=("1f36ced34122f53774375fcbf4e842beffa00568" "e270dfada1a9d8cf963c42b1e4e0a8b307994b5c")
+CROS_WORKON_COMMIT=("ecfe48055571b825d83f15cd7df04f58de0b2bd7" "11e30b16c1db9fea4e83121fe783dff8247b4871")
+CROS_WORKON_TREE=("1f36ced34122f53774375fcbf4e842beffa00568" "c4bf44c92d74d8c6a1510193eab971add52c4c07")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -24,6 +24,7 @@ PLATFORM_SUBDIR="ap-daemons"
 DESCRIPTION="WiFi Access point daemons"
 
 CROS_GO_BINARIES=(
+	"chromeos/ap/ap-dns"
 	"chromeos/ap/ap-pipe-reader"
 	"chromeos/ap/ap-ecm-manager"
 	"chromeos/ap/ap-wifi-manager"
@@ -201,6 +202,7 @@ pkg_preinst() {
 	enewuser ap-api-server
 	enewuser ap-controller
 	enewuser ap-diagnostics
+	enewuser ap-dns
 	enewuser ap-group-manager
 	enewuser ap-ipv6
 	enewuser ap-monitor
@@ -216,6 +218,7 @@ pkg_preinst() {
 	enewgroup ap-api-server
 	enewgroup ap-controller
 	enewgroup ap-diagnostics
+	enewgroup ap-dns
 	enewgroup ap-group-manager
 	enewgroup ap-ipv6
 	enewgroup ap-monitor
