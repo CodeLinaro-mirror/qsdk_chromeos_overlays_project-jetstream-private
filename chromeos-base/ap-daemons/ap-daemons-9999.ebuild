@@ -152,6 +152,11 @@ src_install() {
 src_test() {
 	cros-go_src_test
 
+	# TODO(kemp): Push this into cros-go.eclass to avoid running the tests twice.
+	if use profiling; then
+		go_test -cover ${CROS_GO_TEST}
+	fi
+
 	# The emulator (used for our ARM boards) only bind mounts certain paths,
 	# so the output much be placed here.
 	export GCOV_PREFIX="/mnt/host/source/ap-daemons-coverage-tmp"
