@@ -1,0 +1,6 @@
+user:ap-wifi-diagnostics
+uid:2401
+gid:2401
+gecos:ap-wifi-diagnostics
+home:/dev/null
+shell:/bin/false

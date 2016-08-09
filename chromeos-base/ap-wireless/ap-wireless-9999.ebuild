@@ -21,7 +21,15 @@ PLATFORM_SUBDIR="wireless"
 
 DESCRIPTION="Jetstream wireless radio configuration and monitoring daemons"
 
-inherit cros-workon generate-upstart-conditions platform user
+CROS_GO_BINARIES=(
+	"chromeos/ap/ap-wifi-diagnostics"
+)
+
+CROS_GO_TEST=(
+	"chromeos/ap/..."
+)
+
+inherit cros-workon generate-upstart-conditions platform cros-go user
 
 LICENSE="BSD-Google"
 SLOT="0"
@@ -36,7 +44,14 @@ RDEPEND="
 DEPEND="
 	${RDEPEND}
 	dev-cpp/gtest
+	dev-go/fsnotify
 	"
+
+src_compile() {
+	platform_src_compile
+
+	cros-go_src_compile
+}
 
 src_unpack() {
 	local s="${S}"
@@ -49,14 +64,21 @@ src_install() {
 	doins -r "${S}"/etc/*
 
 	generate_upstart_conditions "${D}/etc/init/*"
+
 	dosbin "${OUT}"/ap-wireless-optimizer
+
+	cros-go_src_install
 }
 
 src_test() {
+	cros-go_src_test
+
 	platform_test "run" "${OUT}/ap-wireless_unittest"
 }
 
 pkg_preinst() {
 	enewuser ap-wireless-optimizer
+	enewuser ap-wifi-diagnostics
 	enewgroup ap-wireless-optimizer
+	enewgroup ap-wifi-diagnostics
 }
