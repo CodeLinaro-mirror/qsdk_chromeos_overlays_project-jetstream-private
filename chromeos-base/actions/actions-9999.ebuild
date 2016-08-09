@@ -56,6 +56,7 @@ src_install() {
 
 	generate_upstart_conditions "${D}/etc/init/*"
 
+	dosbin ${OUT}/ap-cloud-actions
 	dosbin ${OUT}/ap-local-actions
 	dosbin ${OUT}/actions-api-server
 }
@@ -65,8 +66,10 @@ src_test() {
 }
 
 pkg_preinst() {
+	enewuser ap-cloud-actions
 	enewuser ap-local-actions
 	enewuser actions-api-server
+	enewgroup ap-cloud-actions
 	enewgroup ap-local-actions
 	enewgroup actions-api-server
 }
