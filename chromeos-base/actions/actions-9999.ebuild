@@ -31,6 +31,7 @@ KEYWORDS="~*"
 IUSE="test"
 
 RDEPEND="
+	chromeos-base/ap-common
 	chromeos-base/ap-daemons
 	chromeos-base/buffet
 	chromeos-base/libbrillo
