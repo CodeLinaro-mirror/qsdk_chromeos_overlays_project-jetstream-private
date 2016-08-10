@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("8c3f87db5c1c081b7a0abd52a2dc9a7a597551e6" "a9193ecdf5fd2c08e66cb1c8b57a1d76c3c164e7")
-CROS_WORKON_TREE=("6b051259a9ee8c5f8a1636f45f9adaf3b323f817" "47c42e14e3a142b66ab78e4c44ed87dfcd93e9d5")
+CROS_WORKON_COMMIT=("90ed206852fe245003b3ebe8ef4cd4c7539d9d60" "55e51f14bc8c46cc7caa8d1d5f5f823baff4e3f0")
+CROS_WORKON_TREE=("9187ffd5e724671c50622cd13da7583f0f90b346" "4a29d4d538acda7ff47674831fb679b2da3b0df9")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -153,6 +153,11 @@ src_install() {
 
 src_test() {
 	cros-go_src_test
+
+	# TODO(kemp): Push this into cros-go.eclass to avoid running the tests twice.
+	if use profiling; then
+		go_test -cover ${CROS_GO_TEST}
+	fi
 
 	# The emulator (used for our ARM boards) only bind mounts certain paths,
 	# so the output much be placed here.
