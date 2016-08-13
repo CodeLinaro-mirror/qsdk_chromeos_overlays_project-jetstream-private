@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("3f8d9c4da4d8b7ff4830e08f72a103c9c03114a5" "4179d5e5c46f9534c6dff4d66b6b784153af59d2" "f06b6f89885359f58d09af717c4706974e01478b")
-CROS_WORKON_TREE=("280d998a04fae2631af416ef637e0fd729794b1a" "ed4f8e5722c7e8754471c0378eee26a2e6b512b5" "07176edc5a96286ae12a7a24b7097607c75c2ed8")
+CROS_WORKON_COMMIT=("d15831be6aa906edc3eff0310406e668ef3a9994" "64a8ff48cb71639fb7e6d0b5a44782f1c12771bc" "f06b6f89885359f58d09af717c4706974e01478b")
+CROS_WORKON_TREE=("c411de7a23f5bb5a5ed91afe4fdb181c0c2e4266" "236c8e1f9b9541536236b403a72dc71d5bd72e94" "07176edc5a96286ae12a7a24b7097607c75c2ed8")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -33,6 +33,7 @@ KEYWORDS="*"
 IUSE="test"
 
 RDEPEND="
+	chromeos-base/ap-common
 	chromeos-base/ap-daemons
 	chromeos-base/buffet
 	chromeos-base/libbrillo
@@ -58,6 +59,7 @@ src_install() {
 
 	generate_upstart_conditions "${D}/etc/init/*"
 
+	dosbin ${OUT}/ap-cloud-actions
 	dosbin ${OUT}/ap-local-actions
 	dosbin ${OUT}/actions-api-server
 }
@@ -67,8 +69,10 @@ src_test() {
 }
 
 pkg_preinst() {
+	enewuser ap-cloud-actions
 	enewuser ap-local-actions
 	enewuser actions-api-server
+	enewgroup ap-cloud-actions
 	enewgroup ap-local-actions
 	enewgroup actions-api-server
 }
