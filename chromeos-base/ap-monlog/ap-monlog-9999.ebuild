@@ -49,3 +49,8 @@ src_unpack() {
 src_test() {
 	platform_test "run" "${OUT}/ap-monlog_unittest"
 }
+
+pkg_preinst() {
+	enewuser ap-monlog
+	enewgroup ap-monlog
+}
