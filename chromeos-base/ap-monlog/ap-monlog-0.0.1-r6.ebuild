@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("57d96c7731f9cb7473edbc0979cb4ebb22e9e802" "833c4358f674d0d6436ca9ca013c024331d7aa6f")
-CROS_WORKON_TREE=("28b72b036b040710687121f4ba097d5a4695578b" "7381c2ae1005921e1f3473d7a80b0206e41c11a2")
+CROS_WORKON_COMMIT=("4210f3c955b8dbb6c885fc5caa6afb50f7a55165" "833c4358f674d0d6436ca9ca013c024331d7aa6f")
+CROS_WORKON_TREE=("23d1fbcc5749a7a81c42c41e908bc7299ef56cd5" "7381c2ae1005921e1f3473d7a80b0206e41c11a2")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -19,8 +19,8 @@ CROS_WORKON_DESTDIR=(
 	"${S}/platform/ap"
 )
 
-PLATFORM_SUBDIR="common"
-DESCRIPTION="Jetstream Common Code"
+PLATFORM_SUBDIR="monlog"
+DESCRIPTION="Jetstream Monlog Uploader Daemon"
 
 inherit cros-workon platform user
 
@@ -45,18 +45,14 @@ DEPEND="
 src_unpack() {
 	local s="${S}"
 	platform_src_unpack
-	S="${s}/platform/ap/common"
-}
-
-src_install() {
-	dolib "${OUT}/platform/ap/common/libapcommon.a"
-	# TODO(nathanbullock): Fix so we don't need these .o files.
-	dolib "${OUT}/platform/ap/common/libapcommon."*.o
-
-	insinto /usr/include/ap/common
-	doins *.h
+	S="${s}/platform/ap/monlog"
 }
 
 src_test() {
-	platform_test "run" "${OUT}/ap-common_unittest"
+	platform_test "run" "${OUT}/ap-monlog_unittest"
+}
+
+pkg_preinst() {
+	enewuser ap-monlog
+	enewgroup ap-monlog
 }
