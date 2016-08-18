@@ -6,14 +6,17 @@ EAPI=5
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
+	"platform/ap"
 	"platform/ap-daemons"
 )
 CROS_WORKON_PROJECT=(
 	"chromiumos/platform2"
+	"chromeos/ap"
 	"chromeos/ap-daemons"
 )
 CROS_WORKON_DESTDIR=(
 	"${S}/platform2"
+	"${S}/platform/ap"
 	"${S}/platform/ap-daemons"
 )
 
@@ -43,6 +46,7 @@ IUSE="test profiling"
 
 RDEPEND="
 	chromeos-base/ap-common
+	chromeos-base/ap-monlog
 	chromeos-base/attestation
 	chromeos-base/buffet
 	chromeos-base/chromeos-minijail
@@ -85,7 +89,7 @@ src_compile() {
 	go_proto_files="../common/storage.proto ../common/runtime_state.proto"
 	go_proto_package=chromeos/ap/proto
 
-	pushd ${CROS_WORKON_DESTDIR[1]}/src
+	pushd "${S}/src"
 	mkdir "./${go_proto_package}"
 	for file in ${go_proto_files}; do
 		protoc --go_out=import_path="${go_proto_package}:./${go_proto_package}" \

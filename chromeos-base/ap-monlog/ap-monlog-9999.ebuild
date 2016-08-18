@@ -46,6 +46,13 @@ src_unpack() {
 	S="${s}/platform/ap/monlog"
 }
 
+src_install() {
+	dosbin "${OUT}"/ap-monlog
+
+	insinto /etc/
+	doins -r "${S}"/etc/*
+}
+
 src_test() {
 	platform_test "run" "${OUT}/ap-monlog_unittest"
 }
