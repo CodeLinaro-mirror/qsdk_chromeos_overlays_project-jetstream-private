@@ -3,19 +3,22 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("26e63411ca0c2aa33b1f2db60006c56c6a07587c" "3419e64befc31a892de0cb2de1ef67a6666e07dd")
-CROS_WORKON_TREE=("9800540c0370dce6b0a91d9022f338f025e77f5f" "1f84a0d3ecb3017abf298d5087c4e2922a5ba15f")
+CROS_WORKON_COMMIT=("26e63411ca0c2aa33b1f2db60006c56c6a07587c" "5cc87f27738dd2e94d6c2a584b43e7a35818f409" "53f7f5b5d830278c593053a4077b04b69b293e98")
+CROS_WORKON_TREE=("9800540c0370dce6b0a91d9022f338f025e77f5f" "bfd0ffc8597a05f609cb2084b78f33dcc6df0aa7" "fd8aab1a797fe5e6f7d5feb928728414a9e8f591")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
+	"platform/ap"
 	"platform/ap-daemons"
 )
 CROS_WORKON_PROJECT=(
 	"chromiumos/platform2"
+	"chromeos/ap"
 	"chromeos/ap-daemons"
 )
 CROS_WORKON_DESTDIR=(
 	"${S}/platform2"
+	"${S}/platform/ap"
 	"${S}/platform/ap-daemons"
 )
 
@@ -45,6 +48,7 @@ IUSE="test profiling"
 
 RDEPEND="
 	chromeos-base/ap-common
+	chromeos-base/ap-monlog
 	chromeos-base/attestation
 	chromeos-base/buffet
 	chromeos-base/chromeos-minijail
@@ -87,7 +91,7 @@ src_compile() {
 	go_proto_files="../common/storage.proto ../common/runtime_state.proto"
 	go_proto_package=chromeos/ap/proto
 
-	pushd ${CROS_WORKON_DESTDIR[1]}/src
+	pushd "${S}/src"
 	mkdir "./${go_proto_package}"
 	for file in ${go_proto_files}; do
 		protoc --go_out=import_path="${go_proto_package}:./${go_proto_package}" \
