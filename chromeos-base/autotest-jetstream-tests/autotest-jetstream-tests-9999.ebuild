@@ -41,7 +41,6 @@ CLIENT_TESTS="
 "
 
 SERVER_TESTS="
-	+tests_jetstream_AuxRadioReboot
 	+tests_jetstream_BridgeMode
 	+tests_jetstream_ChannelChangeStress
 	+tests_jetstream_ClientCount
@@ -62,6 +61,7 @@ SERVER_TESTS="
 	+tests_jetstream_RebootViaCloud
 	+tests_jetstream_RenameDevice
 	+tests_jetstream_SetSsidPsk
+	+tests_jetstream_SoftRebootStress
 	+tests_jetstream_WanStaticIP
 	+tests_jetstream_WanStaticIPViaCloud
 	+tests_jetstream_Waveguide
