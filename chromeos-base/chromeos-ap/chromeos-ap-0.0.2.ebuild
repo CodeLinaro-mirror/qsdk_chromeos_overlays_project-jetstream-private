@@ -16,6 +16,7 @@ RDEPEND="
 	app-arch/gzip
 	app-shells/dash
 	chromeos-base/ap-daemons
+	chromeos-base/ap-wireless
 	chromeos-base/cryptohome
 	chromeos-base/feedback
 	chromeos-base/thermald
