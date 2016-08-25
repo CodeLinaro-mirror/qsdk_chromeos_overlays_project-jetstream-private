@@ -6,14 +6,17 @@ EAPI=5
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
+	"platform/ap"
 	"platform/ap/wireless"
 )
 CROS_WORKON_PROJECT=(
 	"chromiumos/platform2"
+	"chromeos/ap"
 	"chromeos/ap/wireless"
 )
 CROS_WORKON_DESTDIR=(
 	"${S}/platform2"
+	"${S}/platform/ap"
 	"${S}/platform/ap/wireless"
 )
 
@@ -37,6 +40,7 @@ KEYWORDS="~*"
 IUSE="test"
 
 RDEPEND="
+	chromeos-base/ap-monlog
 	chromeos-base/libbrillo
 	dev-cpp/gflags
 	"
