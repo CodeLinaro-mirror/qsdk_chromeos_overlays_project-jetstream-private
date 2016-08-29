@@ -125,7 +125,6 @@ src_install() {
 	dosbin "${OUT}"/ap-reflector
 	dosbin "${OUT}"/ap-ui-server
 	dosbin "${OUT}"/ap-update-manager
-	dosbin "${OUT}"/ap-wan-manager
 	dosbin "${OUT}"/ap-wifiblaster-daemon
 	dosbin "${OUT}"/shill-configure
 	dosbin "${OUT}"/speed-test
@@ -215,7 +214,6 @@ pkg_preinst() {
 	enewuser ap-monitor
 	enewuser ap-reflector
 	enewuser ap-update-manager
-	enewuser ap-wan-manager
 	enewuser ap-wifi-manager
 	enewuser dnsmasq
 	enewuser hostapd
@@ -231,7 +229,6 @@ pkg_preinst() {
 	enewgroup ap-monitor
 	enewgroup ap-reflector
 	enewgroup ap-update-manager
-	enewgroup ap-wan-manager
 	enewgroup ap-wifi-manager
 	enewgroup dnsmasq
 	enewgroup hostapd

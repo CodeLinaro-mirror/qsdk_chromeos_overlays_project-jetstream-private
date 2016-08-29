@@ -1,6 +1,0 @@
-user:ap-wan-manager
-uid:1110
-gid:1110
-gecos:ap-daemons
-home:/dev/null
-shell:/bin/false
