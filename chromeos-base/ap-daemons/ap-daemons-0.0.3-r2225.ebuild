@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("f1eed6c2806b4cfa4114f5ecbfb1e6582ce717c6" "1afa029ad594ca84170e6a01fc837934bb75ee48" "a87360d951ad6a53360bbcf14f967e2f7bf2a24d")
-CROS_WORKON_TREE=("657e136c3ef0640e2c636cff71c039e116c36262" "32a4686adf635c73b2e929578bef8eecd265b5e9" "0b1a04b08bc44654e3ad05f317f77a1fbdce96c1")
+CROS_WORKON_COMMIT=("f1eed6c2806b4cfa4114f5ecbfb1e6582ce717c6" "1afa029ad594ca84170e6a01fc837934bb75ee48" "67b657cb52a7b191cf28603e2766d4e2978fe4b6")
+CROS_WORKON_TREE=("657e136c3ef0640e2c636cff71c039e116c36262" "32a4686adf635c73b2e929578bef8eecd265b5e9" "9ecbbc81a83871f8af44a145c12d29ecc28d7580")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -127,7 +127,6 @@ src_install() {
 	dosbin "${OUT}"/ap-reflector
 	dosbin "${OUT}"/ap-ui-server
 	dosbin "${OUT}"/ap-update-manager
-	dosbin "${OUT}"/ap-wan-manager
 	dosbin "${OUT}"/ap-wifiblaster-daemon
 	dosbin "${OUT}"/shill-configure
 	dosbin "${OUT}"/speed-test
@@ -217,7 +216,6 @@ pkg_preinst() {
 	enewuser ap-monitor
 	enewuser ap-reflector
 	enewuser ap-update-manager
-	enewuser ap-wan-manager
 	enewuser ap-wifi-manager
 	enewuser dnsmasq
 	enewuser hostapd
@@ -233,7 +231,6 @@ pkg_preinst() {
 	enewgroup ap-monitor
 	enewgroup ap-reflector
 	enewgroup ap-update-manager
-	enewgroup ap-wan-manager
 	enewgroup ap-wifi-manager
 	enewgroup dnsmasq
 	enewgroup hostapd
