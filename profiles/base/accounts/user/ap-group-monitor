@@ -1,0 +1,6 @@
+user:ap-group-monitor
+uid:2003
+gid:2003
+gecos:ap-daemons
+home:/dev/null
+shell:/bin/false
