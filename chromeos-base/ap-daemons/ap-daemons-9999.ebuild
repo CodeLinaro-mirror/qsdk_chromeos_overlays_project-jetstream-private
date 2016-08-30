@@ -28,6 +28,7 @@ CROS_GO_BINARIES=(
 	"chromeos/ap/ap-dns"
 	"chromeos/ap/ap-pipe-reader"
 	"chromeos/ap/ap-ecm-manager"
+	"chromeos/ap/ap-group-monitor"
 	"chromeos/ap/ap-wifi-manager"
 	"chromeos/ap/tools/ap-show"
 )
@@ -90,11 +91,14 @@ src_compile() {
 	go_proto_package=chromeos/ap/proto
 
 	pushd "${S}/src"
+
 	mkdir "./${go_proto_package}"
 	for file in ${go_proto_files}; do
 		protoc --go_out=import_path="${go_proto_package}:./${go_proto_package}" \
 				-I $(dirname "${file}") "${file}"
 	done
+	protoc --go_out="./" \
+			"chromeos/ap/ap-group-monitor/internal/broadcast/packet/packet.proto"
 	popd
 
 	# TODO(kemp): This is not ideal, but allows go binaries to use the UMA C
@@ -228,6 +232,7 @@ pkg_preinst() {
 	enewuser ap-diagnostics
 	enewuser ap-dns
 	enewuser ap-group-manager
+	enewuser ap-group-monitor
 	enewuser ap-ipv6
 	enewuser ap-monitor
 	enewuser ap-reflector
@@ -243,6 +248,7 @@ pkg_preinst() {
 	enewgroup ap-diagnostics
 	enewgroup ap-dns
 	enewgroup ap-group-manager
+	enewgroup ap-group-monitor
 	enewgroup ap-ipv6
 	enewgroup ap-monitor
 	enewgroup ap-reflector
