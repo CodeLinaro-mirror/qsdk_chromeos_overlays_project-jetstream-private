@@ -150,14 +150,32 @@ src_install() {
 	mkdir -p ${D}/etc/ap
 
 	cros-go_src_install
+
+	if use profiling; then
+		input="${T}/coverage"
+		if [ -e "${input}" ]; then
+			output="/usr/share/profiling/${PN}"
+			insinto "${output}"
+			doins -r "${input}"
+			elog "Go coverage data is installed under: ${output}"
+		fi
+	fi
 }
 
 src_test() {
 	cros-go_src_test
 
-	# TODO(kemp): Push this into cros-go.eclass to avoid running the tests twice.
+	# TODO(kemp): Push this into cros-go.eclass.
 	if use profiling; then
-		go_test -cover ${CROS_GO_TEST}
+		packages=$(cros_go list "${CROS_GO_TEST}")
+		for package in ${packages}; do
+			profile="$(tempfile)"
+			go_test -coverprofile="${profile}" "${package}"
+			directory="${T}/coverage/${package}"
+			mkdir -p "${directory}"
+			cros_go tool cover -html "${profile}" -o "${directory}/output.html"
+			rm -f "${profile}"
+		done
 	fi
 
 	# The emulator (used for our ARM boards) only bind mounts certain paths,
