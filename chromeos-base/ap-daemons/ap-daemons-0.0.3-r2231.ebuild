@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("037b1e663b835ed011abf1f0b5603f1ece4a8586" "1afa029ad594ca84170e6a01fc837934bb75ee48" "32302dc8bf96303d653d18e46e837203b6580b79")
-CROS_WORKON_TREE=("2e2f67f784f05835790cec7b137d4bcae7d68b34" "32a4686adf635c73b2e929578bef8eecd265b5e9" "5c2d1baacd70455fe5da51b3cc0b81bd37220bad")
+CROS_WORKON_COMMIT=("c80db3d612e62e6fed857680b4606e6533c1739e" "1afa029ad594ca84170e6a01fc837934bb75ee48" "e4170b28db45f4fe536cd18e123173a28260aae0")
+CROS_WORKON_TREE=("5e95f0881c7e419b3dac3587e91f45ff9060f66e" "32a4686adf635c73b2e929578bef8eecd265b5e9" "9688260e7309efd303b9567c9a32a655d457146b")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -152,14 +152,32 @@ src_install() {
 	mkdir -p ${D}/etc/ap
 
 	cros-go_src_install
+
+	if use profiling; then
+		input="${T}/coverage"
+		if [ -e "${input}" ]; then
+			output="/usr/share/profiling/${PN}"
+			insinto "${output}"
+			doins -r "${input}"
+			elog "Go coverage data is installed under: ${output}"
+		fi
+	fi
 }
 
 src_test() {
 	cros-go_src_test
 
-	# TODO(kemp): Push this into cros-go.eclass to avoid running the tests twice.
+	# TODO(kemp): Push this into cros-go.eclass.
 	if use profiling; then
-		go_test -cover ${CROS_GO_TEST}
+		packages=$(cros_go list "${CROS_GO_TEST}")
+		for package in ${packages}; do
+			profile="$(tempfile)"
+			go_test -coverprofile="${profile}" "${package}"
+			directory="${T}/coverage/${package}"
+			mkdir -p "${directory}"
+			cros_go tool cover -html "${profile}" -o "${directory}/output.html"
+			rm -f "${profile}"
+		done
 	fi
 
 	# The emulator (used for our ARM boards) only bind mounts certain paths,
