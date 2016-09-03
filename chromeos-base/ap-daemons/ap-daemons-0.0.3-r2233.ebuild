@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("2556f03031228d9643729b3b854c60f0f8adc066" "0d2c793995d27a1f3c5ac91ec64c195165165c5e" "b1a3293dae234e7a476808664362a587de7773c9")
-CROS_WORKON_TREE=("321c72be681cd27b92c664c6e43546be1bda3fcc" "d7f6a823b0abe74ffb0ca249007d300e7e4d6c2f" "19a561e8202e4dfc8f50ae29fba28422e921b416")
+CROS_WORKON_COMMIT=("2556f03031228d9643729b3b854c60f0f8adc066" "0d2c793995d27a1f3c5ac91ec64c195165165c5e" "bf59812369478caa2befbe5b20e5ae7bc130a629")
+CROS_WORKON_TREE=("321c72be681cd27b92c664c6e43546be1bda3fcc" "d7f6a823b0abe74ffb0ca249007d300e7e4d6c2f" "d6b85efb6d23b6116f1e80837dff810162e96971")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -30,6 +30,7 @@ CROS_GO_BINARIES=(
 	"chromeos/ap/ap-dns"
 	"chromeos/ap/ap-pipe-reader"
 	"chromeos/ap/ap-ecm-manager"
+	"chromeos/ap/ap-group-monitor"
 	"chromeos/ap/ap-wifi-manager"
 	"chromeos/ap/tools/ap-show"
 )
@@ -92,11 +93,14 @@ src_compile() {
 	go_proto_package=chromeos/ap/proto
 
 	pushd "${S}/src"
+
 	mkdir "./${go_proto_package}"
 	for file in ${go_proto_files}; do
 		protoc --go_out=import_path="${go_proto_package}:./${go_proto_package}" \
 				-I $(dirname "${file}") "${file}"
 	done
+	protoc --go_out="./" \
+			"chromeos/ap/ap-group-monitor/internal/broadcast/packet/packet.proto"
 	popd
 
 	# TODO(kemp): This is not ideal, but allows go binaries to use the UMA C
@@ -230,6 +234,7 @@ pkg_preinst() {
 	enewuser ap-diagnostics
 	enewuser ap-dns
 	enewuser ap-group-manager
+	enewuser ap-group-monitor
 	enewuser ap-ipv6
 	enewuser ap-monitor
 	enewuser ap-reflector
@@ -245,6 +250,7 @@ pkg_preinst() {
 	enewgroup ap-diagnostics
 	enewgroup ap-dns
 	enewgroup ap-group-manager
+	enewgroup ap-group-monitor
 	enewgroup ap-ipv6
 	enewgroup ap-monitor
 	enewgroup ap-reflector
