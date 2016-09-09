@@ -16,12 +16,18 @@ CROS_WORKON_PROJECT="chromeos/ap"
 
 CROS_GO_PACKAGES=(
 	"chromeos/ap/syslog"
+	"chromeos/ap/uma"
 )
 CROS_GO_TEST="chromeos/ap/..."
 
-inherit cros-workon cros-go
+# TODO(kemp): The cros-debug dependency should be inside libchrome, but it is
+# not.  This is masked by most packages because they depend on platform, which
+# depends on cros-debug.
+inherit cros-workon cros-go cros-debug libchrome
 
-RDEPEND=""
+RDEPEND="
+	chromeos-base/metrics
+	"
 
 DEPEND="${RDEPEND}"
 
@@ -29,4 +35,9 @@ src_unpack() {
 	cros-workon_src_unpack
 
 	S="${S}/common"
+
+	# TODO(kemp): This is terrible, but it saves any package that depends on
+	# this package from having to set a CGO_LDFLAGS variable.
+	sed -i -e "s/##BASE_VERSION##/${BASE_VER}/" \
+		"${S}/src/chromeos/ap/uma/uma.go"
 }
