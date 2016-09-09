@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("e502b09d1a130c667b4ffcb731e8dc41de3178b0" "68eabd913130687798f5e2140380af27e1de2577")
-CROS_WORKON_TREE=("a181ef46f14d8ade3dd5d7a197c6157a67f6c8d5" "7e3ca22e0cd9b3e3439e12166f6512db73bb9ee2")
+CROS_WORKON_COMMIT=("e502b09d1a130c667b4ffcb731e8dc41de3178b0" "1b52c378347f82306af1e40e5580b34eede0593b")
+CROS_WORKON_TREE=("a181ef46f14d8ade3dd5d7a197c6157a67f6c8d5" "b82694d4b62dc38c5a1b1b81b7fac413113c60f8")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -33,6 +33,7 @@ RDEPEND="
 	chromeos-base/buffet
 	chromeos-base/libbrillo
 	chromeos-base/metrics
+	chromeos-base/shill
 	dev-cpp/gflags
 	dev-libs/protobuf
 	"
