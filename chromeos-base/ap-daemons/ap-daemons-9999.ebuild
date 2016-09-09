@@ -37,8 +37,7 @@ CROS_GO_TEST=(
 	"chromeos/ap/..."
 )
 
-inherit cros-workon generate-upstart-conditions platform cros-go user \
-	libchrome udev
+inherit cros-workon generate-upstart-conditions platform cros-go user udev
 
 LICENSE="BSD-Google"
 SLOT="0"
@@ -76,6 +75,7 @@ RDEPEND="
 
 DEPEND="
 	${RDEPEND}
+	chromeos-base/ap-common-go
 	dev-cpp/gtest
 	dev-go/dbus
 	dev-go/net
@@ -101,10 +101,6 @@ src_compile() {
 			"chromeos/ap/ap-group-monitor/internal/broadcast/packet/packet.proto"
 	popd
 
-	# TODO(kemp): This is not ideal, but allows go binaries to use the UMA C
-	# library.  A better solution is probably to export a native go library from
-	# the metrics code.
-	export CGO_LDFLAGS="-lmetrics-${BASE_VER}"
 	cros-go_src_compile
 }
 
