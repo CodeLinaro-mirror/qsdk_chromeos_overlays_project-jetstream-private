@@ -4,33 +4,47 @@
 EAPI=5
 
 CROS_WORKON_INCREMENTAL_BUILD=1
-CROS_WORKON_LOCALNAME=(
-	"platform/ap/security"
-)
-CROS_WORKON_PROJECT=(
-	"chromeos/ap/security"
-)
-CROS_WORKON_DESTDIR=(
-	"${S}/platform/ap/security"
-)
+CROS_WORKON_LOCALNAME=("platform2" "platform/ap/security")
+CROS_WORKON_PROJECT=("chromiumos/platform2" "chromeos/ap/security")
+CROS_WORKON_DESTDIR=("${S}/platform2" "${S}/platform/ap/security")
 
 PLATFORM_SUBDIR="security"
 
 DESCRIPTION="Jetstream security daemons and scripts."
 
-inherit cros-workon
+inherit cros-workon platform user
 
 LICENSE="BSD-Google"
 SLOT="0"
 KEYWORDS="~*"
+IUSE="test"
 
-RDEPEND=""
+RDEPEND="sys-apps/dbus"
 
-DEPEND="
-	${RDEPEND}
-	"
+DEPEND="${RDEPEND}"
+
+src_compile() {
+	platform_src_compile
+}
+
+src_unpack() {
+	local root="${S}"
+	platform_src_unpack
+	S="${root}/platform/ap/security"
+}
 
 src_install() {
+	dosbin "${OUT}"/ap-arp-spoofing-detector
+
 	insinto /etc/
-	doins -r platform/ap/security/etc/*
+	doins -r "${S}"/etc/*
+}
+
+src_test() {
+	platform_test "run" "${OUT}/ap-security_unittest"
+}
+
+pkg_preinst() {
+	enewuser ap-arp-spoofing-detector
+	enewgroup ap-arp-spoofing-detector
 }
