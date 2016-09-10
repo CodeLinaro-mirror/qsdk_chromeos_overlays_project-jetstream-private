@@ -49,6 +49,7 @@ SERVER_TESTS="
 	+tests_jetstream_CloudBridgeMode
 	+tests_jetstream_Connect
 	+tests_jetstream_DhcpNaming
+	+tests_jetstream_Groobe
 	+tests_jetstream_LedBrightness
 	+tests_jetstream_MdnsNaming
 	+tests_jetstream_Mesh
