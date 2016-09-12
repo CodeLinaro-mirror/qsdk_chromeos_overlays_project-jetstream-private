@@ -18,12 +18,8 @@ CROS_GO_PACKAGES=(
 	"chromeos/ap/syslog"
 	"chromeos/ap/uma"
 )
-CROS_GO_TEST="chromeos/ap/..."
 
-# TODO(kemp): The cros-debug dependency should be inside libchrome, but it is
-# not.  This is masked by most packages because they depend on platform, which
-# depends on cros-debug.
-inherit cros-workon cros-go cros-debug libchrome
+inherit cros-workon cros-go libchrome
 
 RDEPEND="
 	chromeos-base/metrics
