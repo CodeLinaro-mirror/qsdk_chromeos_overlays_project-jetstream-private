@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT="59d5fad2cc16b8ddc9e4db8f049e05fdfe6d11a8"
-CROS_WORKON_TREE="8d13eafda500bd4bc76f8a2e2c2863669a75b407"
+CROS_WORKON_COMMIT="54cecaf6815fc9073c8b440ca9e207213fe79f94"
+CROS_WORKON_TREE="03ebdbd9ce5c7dce4005f1d5b32e95ad349ea12e"
 DESCRIPTION="Go support libraries for Jetstream"
 
 LICENSE="BSD-Google"
@@ -20,12 +20,8 @@ CROS_GO_PACKAGES=(
 	"chromeos/ap/syslog"
 	"chromeos/ap/uma"
 )
-CROS_GO_TEST="chromeos/ap/..."
 
-# TODO(kemp): The cros-debug dependency should be inside libchrome, but it is
-# not.  This is masked by most packages because they depend on platform, which
-# depends on cros-debug.
-inherit cros-workon cros-go cros-debug libchrome
+inherit cros-workon cros-go libchrome
 
 RDEPEND="
 	chromeos-base/metrics
