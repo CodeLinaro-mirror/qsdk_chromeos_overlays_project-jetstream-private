@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("f5d519aafc468b80e4ecd5dc66564c0c5a6d7d66" "54cecaf6815fc9073c8b440ca9e207213fe79f94" "efd1caee0938d897773a7d649f5e3d9f4bb2ecbd")
-CROS_WORKON_TREE=("ea3fc9321e30d32ec72a22f22e04b62fd528e780" "03ebdbd9ce5c7dce4005f1d5b32e95ad349ea12e" "6a6286ad3f964a6f2f3c1388c6c00f5cea489f9b")
+CROS_WORKON_COMMIT=("1b8d931117c99e31691654e5fcb3d75096daa29f" "54cecaf6815fc9073c8b440ca9e207213fe79f94" "9878be5fa14780d76290aa93a22eb749c2ed2371")
+CROS_WORKON_TREE=("7b4724f55f7bed85bd495472e19747167f997116" "03ebdbd9ce5c7dce4005f1d5b32e95ad349ea12e" "66fe61025f08730a1a616eb802cff50317bf8007")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -39,8 +39,7 @@ CROS_GO_TEST=(
 	"chromeos/ap/..."
 )
 
-inherit cros-workon generate-upstart-conditions platform cros-go user \
-	libchrome udev
+inherit cros-workon generate-upstart-conditions platform cros-go user udev
 
 LICENSE="BSD-Google"
 SLOT="0"
@@ -78,6 +77,7 @@ RDEPEND="
 
 DEPEND="
 	${RDEPEND}
+	chromeos-base/ap-common-go
 	dev-cpp/gtest
 	dev-go/dbus
 	dev-go/net
@@ -103,10 +103,6 @@ src_compile() {
 			"chromeos/ap/ap-group-monitor/internal/broadcast/packet/packet.proto"
 	popd
 
-	# TODO(kemp): This is not ideal, but allows go binaries to use the UMA C
-	# library.  A better solution is probably to export a native go library from
-	# the metrics code.
-	export CGO_LDFLAGS="-lmetrics-${BASE_VER}"
 	cros-go_src_compile
 }
 
