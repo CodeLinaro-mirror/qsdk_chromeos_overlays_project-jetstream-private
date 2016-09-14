@@ -27,6 +27,7 @@ typedef enum {
   STATE_CRITICAL_FAILURE,
   STATE_VOICE_PROCESSING,
   STATE_VOICE_IO,
+  STATE_POWER_WASH,
 } state_t;
 
 // These transitions are executed once and then return to a designated steady
