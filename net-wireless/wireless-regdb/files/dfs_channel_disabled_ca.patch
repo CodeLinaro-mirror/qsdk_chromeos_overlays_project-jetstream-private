@@ -1,0 +1,14 @@
+Patched by Yixiang Li
+
+To disable DFS channels in region CA. 
+--- db.txt
++++ db.txt
+@@ -209,8 +209,8 @@
+ country CA: DFS-FCC
+ 	(2402 - 2472 @ 40), (30)
+ 	(5170 - 5250 @ 80), (17), AUTO-BW
+-	(5250 - 5330 @ 80), (24), DFS, AUTO-BW
+-	(5490 - 5730 @ 160), (24), DFS
++	#(5250 - 5330 @ 80), (24), DFS, AUTO-BW
++	#(5490 - 5730 @ 160), (24), DFS
+ 	(5735 - 5835 @ 80), (30)
