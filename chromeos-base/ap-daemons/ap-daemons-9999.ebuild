@@ -142,11 +142,6 @@ src_install() {
 	insinto /usr
 	doins -r "${S}"/usr/*
 
-	exeinto "$(get_udevdir)"
-	doexe "${FILESDIR}"/lib/udev/ap-configure-allspark.sh
-
-	udev_dorules "${FILESDIR}"/lib/udev/rules.d/*
-
 	mkdir -p ${D}/etc/ap
 
 	cros-go_src_install
