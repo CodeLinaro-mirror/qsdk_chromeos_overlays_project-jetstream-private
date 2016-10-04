@@ -1,0 +1,58 @@
+# Copyright 2016 The Chromium OS Authors. All rights reserved.
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=5
+
+CROS_WORKON_COMMIT=("5f190002cd832bb4948120c69abb79491e62c153" "4368177cdba7bceda7bbc95a9cf2e88833c002cb")
+CROS_WORKON_TREE=("015a4e620f01e7bc82b34db12979a742eb831d98" "04c5fe26fa62b595e95c59246892fe22315cc60c")
+CROS_WORKON_INCREMENTAL_BUILD=1
+CROS_WORKON_LOCALNAME=(
+	"platform2"
+	"platform/ap"
+)
+CROS_WORKON_PROJECT=(
+	"chromiumos/platform2"
+	"chromeos/ap"
+)
+CROS_WORKON_DESTDIR=(
+	"${S}/${CROS_WORKON_LOCALNAME[0]}"
+	"${S}/${CROS_WORKON_LOCALNAME[1]}"
+)
+
+PLATFORM_SUBDIR="flags"
+DESCRIPTION="Jetstream Runtime Flags daemon"
+
+inherit cros-workon platform user
+
+LICENSE="BSD-Google"
+SLOT="0"
+KEYWORDS="*"
+IUSE="test"
+
+RDEPEND="
+	chromeos-base/buffet
+	chromeos-base/libbrillo
+	chromeos-base/libchrome
+	"
+
+DEPEND="
+	${RDEPEND}
+	"
+
+src_unpack() {
+	local s="${S}"
+	platform_src_unpack
+	S="${s}/platform/ap/flags"
+}
+
+src_install() {
+	insinto /etc/
+	doins -r "${S}"/etc/*
+
+	dosbin ${OUT}/ap-flags
+}
+
+pkg_preinst() {
+	enewuser ap-flags
+	enewgroup ap-flags
+}
