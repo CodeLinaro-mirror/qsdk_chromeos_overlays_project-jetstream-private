@@ -27,6 +27,7 @@ case "${action}" in
     # is not deal, but for developer testing, it's helpful.  Doing this here
     # means we can leave dhclient-script unmodified.
     echo 2 > /proc/sys/net/ipv4/conf/${interface}/rp_filter
+    iptables -A OUTPUT -o ${interface} -p udp -m udp --dport 53 -j DROP
 
     /sbin/dhclient -nw -e IF_METRIC=${metric} -e PEER_DNS=no \
         -lf "${leasefile}" -pf "${pidfile}" -cf "${configfile}" "${interface}"
