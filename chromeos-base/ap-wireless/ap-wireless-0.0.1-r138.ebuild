@@ -45,11 +45,13 @@ RDEPEND="
 	chromeos-base/ap-monlog
 	chromeos-base/libbrillo
 	dev-cpp/gflags
+	sys-apps/dbus
 	"
 
 DEPEND="
 	${RDEPEND}
 	dev-cpp/gtest
+	dev-go/dbus
 	dev-go/fsnotify
 	"
 
