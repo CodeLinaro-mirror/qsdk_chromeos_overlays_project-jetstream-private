@@ -19,7 +19,14 @@ SLOT="0"
 KEYWORDS="~*"
 IUSE="test"
 
-RDEPEND="sys-apps/dbus"
+RDEPEND="
+	chromeos-base/ap-common
+	chromeos-base/libbrillo
+	chromeos-base/libchrome
+	chromeos-base/metrics
+	chromeos-base/shill
+	sys-apps/dbus
+	"
 
 DEPEND="${RDEPEND}"
 
