@@ -25,6 +25,7 @@ RDEPEND="
 	chromeos-base/libchrome
 	chromeos-base/metrics
 	chromeos-base/shill
+	dev-libs/re2
 	sys-apps/dbus
 	"
 
