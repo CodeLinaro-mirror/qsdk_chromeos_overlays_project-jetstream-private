@@ -45,6 +45,19 @@ src_unpack() {
 	S="${s}/platform/ap/net"
 }
 
+src_install() {
+	insinto /etc/
+	doins -r "${S}"/etc/*
+
+	generate_upstart_conditions "${D}/etc/init/*"
+	dosbin "${OUT}"/ap-net-monitor
+}
+
 src_test() {
 	platform_test "run" "${OUT}/ap-net_unittest"
+}
+
+pkt_preinst() {
+	enewuser ap-net-monitor
+	enewgroup ap-net-monitor
 }

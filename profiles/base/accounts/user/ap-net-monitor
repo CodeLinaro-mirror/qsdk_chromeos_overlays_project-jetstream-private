@@ -1,0 +1,6 @@
+user:ap-net-monitor
+uid:2600
+gid:2600
+gecos:ap-net-monitor
+home:/dev/null
+shell:/bin/false
