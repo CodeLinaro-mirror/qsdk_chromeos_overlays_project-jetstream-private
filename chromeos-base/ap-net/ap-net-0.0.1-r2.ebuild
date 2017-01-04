@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("c446013ceaae05128b1a5abc8d1070ffd826ff95" "7a7d79adf225e9e25a8424ff6e598f0a9a234ab8")
-CROS_WORKON_TREE=("105aabe2f6b1bd77b3ee39b1a7633845a9a97c65" "77252ca3c98c1b295f8a725d590ca8b51d934420")
+CROS_WORKON_COMMIT=("f7ef2e17a2a2a45a3cdf10228c543a84f024bf13" "7a7d79adf225e9e25a8424ff6e598f0a9a234ab8")
+CROS_WORKON_TREE=("479bf3837538f66ae7abedaaa8b0353c1ee25eec" "77252ca3c98c1b295f8a725d590ca8b51d934420")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -47,6 +47,19 @@ src_unpack() {
 	S="${s}/platform/ap/net"
 }
 
+src_install() {
+	insinto /etc/
+	doins -r "${S}"/etc/*
+
+	generate_upstart_conditions "${D}/etc/init/*"
+	dosbin "${OUT}"/ap-net-monitor
+}
+
 src_test() {
 	platform_test "run" "${OUT}/ap-net_unittest"
+}
+
+pkt_preinst() {
+	enewuser ap-net-monitor
+	enewgroup ap-net-monitor
 }
