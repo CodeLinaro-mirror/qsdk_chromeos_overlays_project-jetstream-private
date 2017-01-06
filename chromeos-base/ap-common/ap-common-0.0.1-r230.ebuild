@@ -36,6 +36,7 @@ RDEPEND="
 	chromeos-base/shill
 	dev-cpp/gflags
 	dev-libs/protobuf
+	dev-libs/re2
 	"
 
 DEPEND="

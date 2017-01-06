@@ -64,6 +64,7 @@ RDEPEND="
 	dev-libs/libnl
 	dev-libs/openssl
 	dev-libs/protobuf
+	dev-libs/re2
 	media-sound/adhd
 	net-misc/curl
 	net-misc/socat

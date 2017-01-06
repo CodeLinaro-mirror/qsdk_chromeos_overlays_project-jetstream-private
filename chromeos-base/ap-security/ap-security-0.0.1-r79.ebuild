@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("203d22014e786ff8b5f3ed68c9e83c5a82b5368f" "e5b00162615486c7e99f097f02fb8a1481a2e80b")
-CROS_WORKON_TREE=("706198c26ed6a2092e90554d66bc88b2654ff217" "294d35e0999351920fb3981933f0953e45303077")
+CROS_WORKON_COMMIT=("203d22014e786ff8b5f3ed68c9e83c5a82b5368f" "be82888e9b2e1f394c277633364faf47b4fb88e7")
+CROS_WORKON_TREE=("706198c26ed6a2092e90554d66bc88b2654ff217" "2be33d589314a4d5dc75ebf68d8a99cd0ebcad06")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=("platform2" "platform/ap/security")
 CROS_WORKON_PROJECT=("chromiumos/platform2" "chromeos/ap/security")
@@ -27,6 +27,7 @@ RDEPEND="
 	chromeos-base/libchrome
 	chromeos-base/metrics
 	chromeos-base/shill
+	dev-libs/re2
 	sys-apps/dbus
 	"
 
