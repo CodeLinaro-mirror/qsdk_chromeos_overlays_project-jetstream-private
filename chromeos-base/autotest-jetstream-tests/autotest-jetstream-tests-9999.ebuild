@@ -32,6 +32,7 @@ CLIENT_TESTS="
 	+tests_jetstream_BluetoothBeaconing
 	+tests_jetstream_DiagnosticReport
 	+tests_jetstream_DnsQuery
+	+tests_jetstream_FutureBlockedStations
 	+tests_jetstream_GcdCommands
 	+tests_jetstream_GuestFirewall
 	+tests_jetstream_GuestInterfaces
