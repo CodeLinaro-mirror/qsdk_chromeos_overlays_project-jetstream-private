@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("b513d812fcbef2ebf8f38bd38e25e9be9623dd10" "b67a5b4ad8bfd5ba4d0c3904521dd9d92c3895d5")
-CROS_WORKON_TREE=("238feb041c8c2551fd84b7b1feb3d96cad730af4" "e1b1da90c951f985fcee06831d31ef0b2f1ac4e6")
+CROS_WORKON_COMMIT=("a5d9e02d2d7bdf68378cdacb2fc7ba2eaaaedf97" "b67a5b4ad8bfd5ba4d0c3904521dd9d92c3895d5")
+CROS_WORKON_TREE=("07bc6ad29e0151578adb27e508abac73aa322eb1" "e1b1da90c951f985fcee06831d31ef0b2f1ac4e6")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=("platform2" "platform/ap/security")
 CROS_WORKON_PROJECT=("chromiumos/platform2" "chromeos/ap/security")
