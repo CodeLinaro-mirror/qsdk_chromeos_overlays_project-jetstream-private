@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("b3b6e4063c8349ff650622e7d3cfcb4fbf3271ff" "d88b9e35acd7de21624abd511b4bdf76822b36b0")
-CROS_WORKON_TREE=("1493a6d562762bfd04fb8f88ef7ac49e143d5754" "e5e485b56e181a44aa54539ad2b7a993e483aeec")
+CROS_WORKON_COMMIT=("914f0457742295402df8d4f38df3c533e67d5392" "d88b9e35acd7de21624abd511b4bdf76822b36b0")
+CROS_WORKON_TREE=("fd597aab580be2b3a282bf92ba2e9b99af854f5e" "e5e485b56e181a44aa54539ad2b7a993e483aeec")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -19,8 +19,8 @@ CROS_WORKON_DESTDIR=(
 	"${S}/platform/ap"
 )
 
-PLATFORM_SUBDIR="common"
-DESCRIPTION="Jetstream Common Code"
+PLATFORM_SUBDIR="monlog"
+DESCRIPTION="Jetstream Monlog Uploader Daemon"
 
 inherit cros-workon platform user
 
@@ -30,13 +30,12 @@ KEYWORDS="*"
 IUSE="test"
 
 RDEPEND="
+	chromeos-base/ap-common
 	chromeos-base/buffet
 	chromeos-base/libbrillo
 	chromeos-base/metrics
-	chromeos-base/shill
 	dev-cpp/gflags
 	dev-libs/protobuf
-	dev-libs/re2
 	"
 
 DEPEND="
@@ -47,18 +46,21 @@ DEPEND="
 src_unpack() {
 	local s="${S}"
 	platform_src_unpack
-	S="${s}/platform/ap/common"
+	S="${s}/platform/ap/monlog"
 }
 
 src_install() {
-	dolib "${OUT}/platform/ap/common/libapcommon.a"
-	# TODO(nathanbullock): Fix so we don't need these .o files.
-	dolib "${OUT}/platform/ap/common/libapcommon."*.o
+	dosbin "${OUT}"/ap-monlog
 
-	insinto /usr/include/ap/common
-	doins *.h
+	insinto /etc/
+	doins -r "${S}"/etc/*
 }
 
 src_test() {
-	platform_test "run" "${OUT}/ap-common_unittest"
+	platform_test "run" "${OUT}/ap-monlog_unittest"
+}
+
+pkg_preinst() {
+	enewuser ap-monlog
+	enewgroup ap-monlog
 }
