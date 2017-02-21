@@ -51,6 +51,7 @@ SERVER_TESTS="
 	+tests_jetstream_DhcpNaming
 	+tests_jetstream_EthernetStressPlug
 	+tests_jetstream_Groobe
+	+tests_jetstream_GuestNetworking
 	+tests_jetstream_LedBrightness
 	+tests_jetstream_MdnsNaming
 	+tests_jetstream_Mesh
