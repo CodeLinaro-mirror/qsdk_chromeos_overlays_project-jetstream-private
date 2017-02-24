@@ -1,6 +1,0 @@
-user:ap-arp-spoofing-detector
-uid:2500
-gid:2500
-gecos:ap-arp-spoofing-detector
-home:/dev/null
-shell:/bin/false
