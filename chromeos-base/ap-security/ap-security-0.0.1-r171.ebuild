@@ -44,17 +44,10 @@ src_unpack() {
 }
 
 src_install() {
-	dosbin "${OUT}"/ap-arp-spoofing-detector
-
 	insinto /etc/
 	doins -r "${S}"/etc/*
 }
 
 src_test() {
 	platform_test "run" "${OUT}/ap-security_unittest"
-}
-
-pkg_preinst() {
-	enewuser ap-arp-spoofing-detector
-	enewgroup ap-arp-spoofing-detector
 }
