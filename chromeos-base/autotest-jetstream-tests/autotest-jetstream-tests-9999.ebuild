@@ -42,6 +42,7 @@ CLIENT_TESTS="
 "
 
 SERVER_TESTS="
+	+tests_jetstream_AutoUpdate
 	+tests_jetstream_BridgeMode
 	+tests_jetstream_ChannelChangeStress
 	+tests_jetstream_ClientCount
