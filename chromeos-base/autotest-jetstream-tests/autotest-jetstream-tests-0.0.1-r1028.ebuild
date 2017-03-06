@@ -31,6 +31,7 @@ CLIENT_TESTS="
 	+tests_jetstream_ApiServerAttestation
 	+tests_jetstream_ApiServerDeveloperConfiguration
 	+tests_jetstream_BlockedStations
+	+tests_jetstream_BluetoothBeaconing
 	+tests_jetstream_DiagnosticReport
 	+tests_jetstream_DnsQuery
 	+tests_jetstream_GcdCommands
