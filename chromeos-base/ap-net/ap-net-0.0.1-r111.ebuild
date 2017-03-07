@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("c69ea9b1292491306bb749aba1f015d8374b26fb" "289a00a7e96d42fd827326db8721e0218c32f927")
-CROS_WORKON_TREE=("55fd83203e37940ac3291933b0bf79dbfa5f26e6" "6daa1757eb606ed36fb1d034a89330856c0bd6a7")
+CROS_WORKON_COMMIT=("d574684b083ce2f6a579b58717c1d50b0ddd8f11" "289a00a7e96d42fd827326db8721e0218c32f927")
+CROS_WORKON_TREE=("2a64fd0767ea406b1c80f5c957783889fd470f4c" "6daa1757eb606ed36fb1d034a89330856c0bd6a7")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -19,10 +19,10 @@ CROS_WORKON_DESTDIR=(
 	"${S}/platform/ap"
 )
 
-PLATFORM_SUBDIR="monlog"
-DESCRIPTION="Jetstream Monlog Uploader Daemon"
+PLATFORM_SUBDIR="net"
+DESCRIPTION="Jetstream Networking related daemons"
 
-inherit cros-workon platform user
+inherit cros-workon platform
 
 LICENSE="BSD-Google"
 SLOT="0"
@@ -30,13 +30,11 @@ KEYWORDS="*"
 IUSE="test"
 
 RDEPEND="
-	chromeos-base/ap-common
-	chromeos-base/buffet
 	chromeos-base/libbrillo
-	chromeos-base/metrics
+	chromeos-base/libchrome
 	dev-cpp/gflags
-	dev-libs/protobuf
-	"
+	sys-apps/dbus
+  "
 
 DEPEND="
 	${RDEPEND}
@@ -46,21 +44,22 @@ DEPEND="
 src_unpack() {
 	local s="${S}"
 	platform_src_unpack
-	S="${s}/platform/ap/monlog"
+	S="${s}/platform/ap/net"
 }
 
 src_install() {
-	dosbin "${OUT}"/ap-monlog
-
 	insinto /etc/
 	doins -r "${S}"/etc/*
+
+	generate_upstart_conditions "${D}/etc/init/*"
+	dosbin "${OUT}"/ap-net-monitor
 }
 
 src_test() {
-	platform_test "run" "${OUT}/ap-monlog_unittest"
+	platform_test "run" "${OUT}/ap-net_unittest"
 }
 
-pkg_preinst() {
-	enewuser ap-monlog
-	enewgroup ap-monlog
+pkt_preinst() {
+	enewuser ap-net-monitor
+	enewgroup ap-net-monitor
 }
