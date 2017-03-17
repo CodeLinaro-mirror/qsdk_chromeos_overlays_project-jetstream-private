@@ -67,6 +67,7 @@ SERVER_TESTS="
 	+tests_jetstream_MdnsNaming
 	+tests_jetstream_Mesh
 	+tests_jetstream_MeshExample
+	+tests_jetstream_NatLoopback
 	+tests_jetstream_Oobe
 	+tests_jetstream_OobeViaClient
 	+tests_jetstream_Performance
