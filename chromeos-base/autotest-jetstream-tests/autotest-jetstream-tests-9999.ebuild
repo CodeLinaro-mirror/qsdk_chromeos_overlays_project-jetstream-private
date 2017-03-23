@@ -62,6 +62,7 @@ SERVER_TESTS="
 	+tests_jetstream_MeshExample
 	+tests_jetstream_Oobe
 	+tests_jetstream_OobeViaClient
+	+tests_jetstream_Performance
 	+tests_jetstream_Pppoe
 	+tests_jetstream_PrioritizeDeviceViaCloud
 	+tests_jetstream_RealtimeTraffic
