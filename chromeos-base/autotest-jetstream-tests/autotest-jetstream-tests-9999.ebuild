@@ -80,6 +80,7 @@ SERVER_TESTS="
 	+tests_jetstream_WanStaticIPViaCloud
 	+tests_jetstream_Waveguide
 	+tests_jetstream_WeaveConfigChange
+	+tests_jetstream_WiredClient
 "
 
 IUSE_TESTS="${CLIENT_TESTS} ${SERVER_TESTS}"
