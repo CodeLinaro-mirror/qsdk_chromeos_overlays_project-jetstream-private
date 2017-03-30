@@ -50,6 +50,7 @@ SERVER_TESTS="
 	+tests_jetstream_BlockSingleStation
 	+tests_jetstream_BlockStationWithPppoe
 	+tests_jetstream_BlockTwoStations
+	+tests_jetstream_BlockWiredClient
 	+tests_jetstream_BridgeMode
 	+tests_jetstream_ChannelChangeStress
 	+tests_jetstream_ClientCount
@@ -82,6 +83,7 @@ SERVER_TESTS="
 	+tests_jetstream_WanStaticIPViaCloud
 	+tests_jetstream_Waveguide
 	+tests_jetstream_WeaveConfigChange
+	+tests_jetstream_WiredClient
 "
 
 IUSE_TESTS="${CLIENT_TESTS} ${SERVER_TESTS}"
