@@ -58,6 +58,28 @@ src_install() {
 
 	insinto /usr/include/ap/common
 	doins *.h
+
+	dolib "${OUT}/platform/ap/common/libdevice-configuration.a"
+	dolib "${OUT}/platform/ap/common/device-configuration."*o
+	dolib "${OUT}/platform/ap/common/libinterface_names.a"
+	dolib "${OUT}/platform/ap/common/interface_names."*o
+	dolib "${OUT}/platform/ap/common/libip-address.a"
+	dolib "${OUT}/platform/ap/common/ip-address."*o
+	dolib "${OUT}/platform/ap/common/libmonitorplugin.a"
+	dolib "${OUT}/platform/ap/common/libmonitorplugin."*o
+	dolib "${OUT}/platform/ap/common/libshill-common-client.a"
+	dolib "${OUT}/platform/ap/common/libshill-common-client."*o
+
+	dolib "${OUT}/platform/ap/common/libstorage_proto.a"
+	dolib "${OUT}/platform/ap/common/libruntime_state_proto.a"
+	dolib "${OUT}/platform/ap/common/libstats_proto.a"
+	insinto /usr/lib/gen/ap/common
+	doins "${OUT}/platform/ap/common/gen/ap/common/runtime_state_proto."*o
+	doins "${OUT}/platform/ap/common/gen/ap/common/storage_proto."*o
+	doins "${OUT}/platform/ap/common/gen/ap/common/stats_proto."*o
+
+	insinto /usr/include/ap/common
+	doins "${OUT}/gen/ap/common/"*.pb.h
 }
 
 src_test() {
