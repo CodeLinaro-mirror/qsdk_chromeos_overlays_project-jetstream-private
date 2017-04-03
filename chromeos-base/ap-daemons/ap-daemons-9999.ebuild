@@ -31,6 +31,7 @@ CROS_GO_BINARIES=(
 	"chromeos/ap/ap-group-monitor"
 	"chromeos/ap/ap-wifi-manager"
 	"chromeos/ap/tools/ap-show"
+	"chromeos/ap/pfd"
 )
 
 CROS_GO_TEST=(
@@ -167,6 +168,7 @@ pkg_preinst() {
 	enewuser ap-group-monitor
 	enewuser ap-ipv6
 	enewuser ap-monitor
+	enewuser ap-pfd
 	enewuser ap-reflector
 	enewuser ap-update-manager
 	enewuser ap-wifi-manager
@@ -183,6 +185,7 @@ pkg_preinst() {
 	enewgroup ap-group-monitor
 	enewgroup ap-ipv6
 	enewgroup ap-monitor
+	enewgroup ap-pfd
 	enewgroup ap-reflector
 	enewgroup ap-update-manager
 	enewgroup ap-wifi-manager
