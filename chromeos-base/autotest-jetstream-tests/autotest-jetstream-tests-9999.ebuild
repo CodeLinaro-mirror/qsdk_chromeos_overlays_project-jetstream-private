@@ -60,6 +60,7 @@ SERVER_TESTS="
 	+tests_jetstream_Groobe
 	+tests_jetstream_GroobeInteroperability
 	+tests_jetstream_GuestNetworkAfterApReboot
+	+tests_jetstream_GuestNetworkDeviceBoost
 	+tests_jetstream_GuestNetworking
 	+tests_jetstream_LedBrightness
 	+tests_jetstream_MdnsNaming
