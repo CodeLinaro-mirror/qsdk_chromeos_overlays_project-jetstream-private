@@ -183,6 +183,7 @@ src_test() {
 	#     ap-daemons/out/Default
 	export GCOV_PREFIX_STRIP="9"
 
+	rm -rf ${GCOV_PREFIX}
 	platform_test "run" "${OUT}/ap-daemons_unittest"
 
 	if use profiling; then
