@@ -59,6 +59,7 @@ SERVER_TESTS="
 	+tests_jetstream_EthernetStressPlug
 	+tests_jetstream_Groobe
 	+tests_jetstream_GroobeInteroperability
+	+tests_jetstream_GuestConnectPrimaryConnect
 	+tests_jetstream_GuestNetworkAfterApReboot
 	+tests_jetstream_GuestNetworkDeviceBoost
 	+tests_jetstream_GuestNetworking
