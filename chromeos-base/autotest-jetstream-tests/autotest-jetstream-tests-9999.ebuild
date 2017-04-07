@@ -63,6 +63,7 @@ SERVER_TESTS="
 	+tests_jetstream_GuestNetworkAfterApReboot
 	+tests_jetstream_GuestNetworkDeviceBoost
 	+tests_jetstream_GuestNetworking
+	+tests_jetstream_GuestNetworkIsolation
 	+tests_jetstream_LedBrightness
 	+tests_jetstream_MdnsNaming
 	+tests_jetstream_Mesh
