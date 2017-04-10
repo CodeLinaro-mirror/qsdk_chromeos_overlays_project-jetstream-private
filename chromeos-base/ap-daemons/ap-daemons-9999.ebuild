@@ -158,67 +158,6 @@ src_install() {
 	fi
 }
 
-src_test() {
-	cros-go_src_test
-
-	# TODO(kemp): Push this into cros-go.eclass.
-	if use profiling; then
-		packages=$(cros_go list "${CROS_GO_TEST}")
-		for package in ${packages}; do
-			profile="$(tempfile)"
-			go_test -coverprofile="${profile}" "${package}"
-			directory="${T}/coverage/${package}"
-			mkdir -p "${directory}"
-			cros_go tool cover -html "${profile}" -o "${directory}/output.html"
-			rm -f "${profile}"
-		done
-	fi
-
-	# The emulator (used for our ARM boards) only bind mounts certain paths,
-	# so the output much be placed here.
-	export GCOV_PREFIX="/mnt/host/source/ap-daemons-coverage-tmp"
-
-	# Strip off the first 9 directories of the output path.
-	# /build/${BOARD}/var/cache/portage/chromeos-base/
-	#     ap-daemons/out/Default
-	export GCOV_PREFIX_STRIP="9"
-
-	rm -rf ${GCOV_PREFIX}
-	platform_test "run" "${OUT}/ap-daemons_unittest"
-
-	if use profiling; then
-		echo "Generating unit test coverage..."
-
-		rsync -r "${GCOV_PREFIX}"/platform/ap-daemons/ \
-			"${OUT}"/platform/ap-daemons/
-
-		rm -f /tmp/lcov-*
-
-		lcov --no-external --capture --initial \
-			--directory "${OUT}"/platform/ap-daemons --directory \
-			"${S}" --output-file /tmp/lcov-initial &>/dev/null
-		lcov --external --capture --directory \
-			"${OUT}"/platform/ap-daemons \
-			--output-file /tmp/lcov-test &>/dev/null
-		lcov --add-tracefile /tmp/lcov-initial --add-tracefile \
-			/tmp/lcov-test --output-file /tmp/lcov-total \
-			&>/dev/null
-		lcov --extract /tmp/lcov-total "*/platform/ap-daemons/*" \
-			-o /tmp/lcov-total &>/dev/null
-		lcov --remove /tmp/lcov-total "*_test.cc" "*_mock.*" \
-			"*/mock_*" "*_fake.*" "*/fake_*" \
-			-o /tmp/lcov-total &>/dev/null
-
-		output_path="/tmp/ap-daemons-coverage"
-		rm -rf "${output_path}"
-		mkdir "${output_path}"
-		genhtml --prefix "${S}" --ignore-errors source /tmp/lcov-total \
-			--output-directory="${output_path}" &>/dev/null
-
-		echo "Coverage data located at: ${output_path}"
-	fi
-}
-
 pkg_preinst() {
 	enewuser ap-api-server
 	enewuser ap-controller
