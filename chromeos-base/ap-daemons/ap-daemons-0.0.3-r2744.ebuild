@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("5ffdcf1ceeb31a03fdd626187f377aa7268f94b5" "289a00a7e96d42fd827326db8721e0218c32f927" "f4a322e41cdc32649af0ebaa697c2a9787e1be8f")
-CROS_WORKON_TREE=("a85922e3ce5df394f8c789c7dd260f4f05656b81" "6daa1757eb606ed36fb1d034a89330856c0bd6a7" "69b83c7c572c04d90b5d54b9a91c49bf07b90dad")
+CROS_WORKON_COMMIT=("5ffdcf1ceeb31a03fdd626187f377aa7268f94b5" "289a00a7e96d42fd827326db8721e0218c32f927" "8fb9b770a518e0aa88f75c44e24bcd9fe1322967")
+CROS_WORKON_TREE=("a85922e3ce5df394f8c789c7dd260f4f05656b81" "6daa1757eb606ed36fb1d034a89330856c0bd6a7" "e4812cc16f8a2d906b6e05342c73a2b60298cadc")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -157,67 +157,6 @@ src_install() {
 			doins -r "${input}"
 			elog "Go coverage data is installed under: ${output}"
 		fi
-	fi
-}
-
-src_test() {
-	cros-go_src_test
-
-	# TODO(kemp): Push this into cros-go.eclass.
-	if use profiling; then
-		packages=$(cros_go list "${CROS_GO_TEST}")
-		for package in ${packages}; do
-			profile="$(tempfile)"
-			go_test -coverprofile="${profile}" "${package}"
-			directory="${T}/coverage/${package}"
-			mkdir -p "${directory}"
-			cros_go tool cover -html "${profile}" -o "${directory}/output.html"
-			rm -f "${profile}"
-		done
-	fi
-
-	# The emulator (used for our ARM boards) only bind mounts certain paths,
-	# so the output much be placed here.
-	export GCOV_PREFIX="/mnt/host/source/ap-daemons-coverage-tmp"
-
-	# Strip off the first 9 directories of the output path.
-	# /build/${BOARD}/var/cache/portage/chromeos-base/
-	#     ap-daemons/out/Default
-	export GCOV_PREFIX_STRIP="9"
-
-	rm -rf ${GCOV_PREFIX}
-	platform_test "run" "${OUT}/ap-daemons_unittest"
-
-	if use profiling; then
-		echo "Generating unit test coverage..."
-
-		rsync -r "${GCOV_PREFIX}"/platform/ap-daemons/ \
-			"${OUT}"/platform/ap-daemons/
-
-		rm -f /tmp/lcov-*
-
-		lcov --no-external --capture --initial \
-			--directory "${OUT}"/platform/ap-daemons --directory \
-			"${S}" --output-file /tmp/lcov-initial &>/dev/null
-		lcov --external --capture --directory \
-			"${OUT}"/platform/ap-daemons \
-			--output-file /tmp/lcov-test &>/dev/null
-		lcov --add-tracefile /tmp/lcov-initial --add-tracefile \
-			/tmp/lcov-test --output-file /tmp/lcov-total \
-			&>/dev/null
-		lcov --extract /tmp/lcov-total "*/platform/ap-daemons/*" \
-			-o /tmp/lcov-total &>/dev/null
-		lcov --remove /tmp/lcov-total "*_test.cc" "*_mock.*" \
-			"*/mock_*" "*_fake.*" "*/fake_*" \
-			-o /tmp/lcov-total &>/dev/null
-
-		output_path="/tmp/ap-daemons-coverage"
-		rm -rf "${output_path}"
-		mkdir "${output_path}"
-		genhtml --prefix "${S}" --ignore-errors source /tmp/lcov-total \
-			--output-directory="${output_path}" &>/dev/null
-
-		echo "Coverage data located at: ${output_path}"
 	fi
 }
 
