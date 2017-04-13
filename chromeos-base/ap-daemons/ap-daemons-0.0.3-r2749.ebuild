@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("a5f842478f4b056ea27bcbbce7cd1b2538515d10" "289a00a7e96d42fd827326db8721e0218c32f927" "96f91801107f55177a1818e17dab7a5f76f11fab")
-CROS_WORKON_TREE=("ac34f8ec71f7a9abafceb579f57cd0aa22d72066" "6daa1757eb606ed36fb1d034a89330856c0bd6a7" "5b1df305386b1b7d7b6298d8d45a385e502a8399")
+CROS_WORKON_COMMIT=("7cb1e7de9d74ce74b998edbb52876160bbd8a145" "289a00a7e96d42fd827326db8721e0218c32f927" "e73e9c290f9ca300fb43f5e28fe12b0b2c99c832")
+CROS_WORKON_TREE=("845668728c7f621b6defb96d53717f0b1f52bfe6" "6daa1757eb606ed36fb1d034a89330856c0bd6a7" "697adf1aba711191de737d2082c5870478bdb60e")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -33,6 +33,7 @@ CROS_GO_BINARIES=(
 	"chromeos/ap/ap-group-monitor"
 	"chromeos/ap/ap-wifi-manager"
 	"chromeos/ap/tools/ap-show"
+	"chromeos/ap/pfd"
 )
 
 CROS_GO_TEST=(
@@ -169,6 +170,7 @@ pkg_preinst() {
 	enewuser ap-group-monitor
 	enewuser ap-ipv6
 	enewuser ap-monitor
+	enewuser ap-pfd
 	enewuser ap-reflector
 	enewuser ap-update-manager
 	enewuser ap-wifi-manager
@@ -185,6 +187,7 @@ pkg_preinst() {
 	enewgroup ap-group-monitor
 	enewgroup ap-ipv6
 	enewgroup ap-monitor
+	enewgroup ap-pfd
 	enewgroup ap-reflector
 	enewgroup ap-update-manager
 	enewgroup ap-wifi-manager
