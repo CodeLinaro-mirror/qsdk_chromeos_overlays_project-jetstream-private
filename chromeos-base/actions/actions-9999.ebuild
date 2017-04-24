@@ -7,16 +7,19 @@ CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
 	"platform/actions"
+	"platform/ap"
 	"platform/ap-daemons"
 )
 CROS_WORKON_PROJECT=(
 	"chromiumos/platform2"
 	"chromeos/platform/actions"
+	"chromeos/ap"
 	"chromeos/ap-daemons"
 )
 CROS_WORKON_DESTDIR=(
 	"${S}/platform2"
 	"${S}/platform/actions"
+	"${S}/platform/ap"
 	"${S}/platform/ap-daemons"
 )
 
