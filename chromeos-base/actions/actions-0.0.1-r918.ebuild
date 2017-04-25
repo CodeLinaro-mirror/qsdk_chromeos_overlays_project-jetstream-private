@@ -3,22 +3,25 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("d8f979688a951894d560f7eba199c5dbc0f0d8e5" "8a2d30d35f94de0d96bfefd3429145dc75050e9e" "e33a75a8a80ca084e459a2c9efa70438c5dc948b")
-CROS_WORKON_TREE=("7a19dee94b0de212ee915387e38e26ef6dcfb015" "632d6c2320e385c8e5ab47c16a6d5cf73ae6432d" "77dedaf2240edaf0c9b737ba463e50a932c3991a")
+CROS_WORKON_COMMIT=("bcd325ac971915ea92304b7a7325296cbfde4b6d" "e2104de67b0a87c6c29650f212c1ea1003e8bf88" "5d99f49cf6a13b028421b99a748c050e3359f7b7" "ac52a659a15ad9760e1aedc0ed4f56fab904536c")
+CROS_WORKON_TREE=("7e193f24ad85cda1ddd1365823e6cff58a2f7ea8" "79c5ee5cf33e8bb8bf0414c5a75cf047889a00a3" "7f3af434294da90fda42658dc627d488f07da347" "dcd3e428ba2047edcc5b93532b317c86924445dc")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
 	"platform/actions"
+	"platform/ap"
 	"platform/ap-daemons"
 )
 CROS_WORKON_PROJECT=(
 	"chromiumos/platform2"
 	"chromeos/platform/actions"
+	"chromeos/ap"
 	"chromeos/ap-daemons"
 )
 CROS_WORKON_DESTDIR=(
 	"${S}/platform2"
 	"${S}/platform/actions"
+	"${S}/platform/ap"
 	"${S}/platform/ap-daemons"
 )
 
