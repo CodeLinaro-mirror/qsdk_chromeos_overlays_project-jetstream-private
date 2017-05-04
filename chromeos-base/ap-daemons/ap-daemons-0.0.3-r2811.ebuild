@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("5cc31738dd7240a0564eba0dc33e60705fa36f63" "663d650455811f58794c0c5f7650368fc435f4ef" "c6e7a530081cd590571e1270d6dde0f222decabf" "aab21ed9035378eda3f106c40a9e64e0e2fee51d")
-CROS_WORKON_TREE=("12cd66d5d90bc79c0413780497847a9340ab954e" "150e4b2c4a8b8c8c38f6db8678c0fd5385e7d1b6" "82bb2f782123abc9ef081640f07db4c5e8f54d8e" "a0c4eaf2c304d7c1ad5d47a153f16b805053687d")
+CROS_WORKON_COMMIT=("5cc31738dd7240a0564eba0dc33e60705fa36f63" "663d650455811f58794c0c5f7650368fc435f4ef" "c6e7a530081cd590571e1270d6dde0f222decabf" "5310382c6b0430828c825181f1f5404189ec9684")
+CROS_WORKON_TREE=("12cd66d5d90bc79c0413780497847a9340ab954e" "150e4b2c4a8b8c8c38f6db8678c0fd5385e7d1b6" "82bb2f782123abc9ef081640f07db4c5e8f54d8e" "e4929930a5ce2ad81cccbe642e7ce57c397160e0")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -94,7 +94,7 @@ src_compile() {
 
 	# go_proto_files must contain all proto definitions needed by Go binaries,
 	# relative to the 'src' directory.
-	go_proto_files="../../ap/common/storage.proto ../common/runtime_state.proto"
+	go_proto_files="../../ap/common/storage.proto ../../ap/common/runtime_state.proto"
 	go_proto_package=chromeos/ap/proto
 
 	pushd "${S}/src"
