@@ -48,7 +48,8 @@ inherit cros-workon generate-upstart-conditions platform cros-go user udev
 LICENSE="BSD-Google"
 SLOT="0"
 KEYWORDS="*"
-IUSE="test profiling"
+
+IUSE="test"
 
 RDEPEND="
 	chromeos-base/ap-common
@@ -153,15 +154,11 @@ src_install() {
 
 	cros-go_src_install
 
-	if use profiling; then
-		input="${T}/coverage"
-		if [ -e "${input}" ]; then
-			output="/usr/share/profiling/${PN}"
-			insinto "${output}"
-			doins -r "${input}"
-			elog "Go coverage data is installed under: ${output}"
-		fi
-	fi
+}
+src_test() {
+	cros-go_src_test
+
+	platform_test "run" "${OUT}/ap-daemons_unittest"
 }
 
 pkg_preinst() {
