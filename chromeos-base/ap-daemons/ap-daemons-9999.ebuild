@@ -132,6 +132,8 @@ src_install() {
 	dosbin "${OUT}"/ap-reflector
 	dosbin "${OUT}"/ap-ui-server
 	dosbin "${OUT}"/ap-update-manager
+	dosbin "${OUT}"/ap-vorlon-client
+	dosbin "${OUT}"/fake-vorlon-manager
 	dosbin "${OUT}"/shill-configure
 	dosbin "${OUT}"/speed-test
 	dosbin "${OUT}"/whisper
@@ -171,6 +173,7 @@ pkg_preinst() {
 	enewuser ap-reflector
 	enewuser ap-update-manager
 	enewuser ap-wifi-manager
+	enewuser ap-vorlon-client
 	enewuser dnsmasq
 	enewuser hostapd
 	enewuser minissdpd
@@ -188,6 +191,7 @@ pkg_preinst() {
 	enewgroup ap-reflector
 	enewgroup ap-update-manager
 	enewgroup ap-wifi-manager
+	enewgroup ap-vorlon-client
 	enewgroup dnsmasq
 	enewgroup hostapd
 	enewgroup leds

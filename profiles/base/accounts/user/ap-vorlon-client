@@ -1,0 +1,6 @@
+user:ap-vorlon-client
+uid:2008
+gid:2008
+gecos:ap-daemons
+home:/dev/null
+shell:/bin/false
