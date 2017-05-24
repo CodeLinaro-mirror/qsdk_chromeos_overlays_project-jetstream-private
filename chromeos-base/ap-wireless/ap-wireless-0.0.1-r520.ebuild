@@ -3,23 +3,26 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("c8ec294fdf9b683c2280c56edda29bb498ac57e1" "df7ea386b22a068a30db6dd2365915e005a3b92b" "c6e7a530081cd590571e1270d6dde0f222decabf")
-CROS_WORKON_TREE=("248ab28be0348bac2a0717197096ead47dc5bade" "fcc644756dc58cd8a1581cd72d2d503e29f2b33d" "82bb2f782123abc9ef081640f07db4c5e8f54d8e")
+CROS_WORKON_COMMIT=("c8ec294fdf9b683c2280c56edda29bb498ac57e1" "df7ea386b22a068a30db6dd2365915e005a3b92b" "c6e7a530081cd590571e1270d6dde0f222decabf" "424e2796f2cad562c18c9b389c4b0dd8d1f380c9")
+CROS_WORKON_TREE=("248ab28be0348bac2a0717197096ead47dc5bade" "fcc644756dc58cd8a1581cd72d2d503e29f2b33d" "82bb2f782123abc9ef081640f07db4c5e8f54d8e" "e6fc323f87caf48a495f329a979919ed0fb32654")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
 	"platform/ap"
 	"platform/ap/wireless"
+	"platform/ap-daemons"
 )
 CROS_WORKON_PROJECT=(
 	"chromiumos/platform2"
 	"chromeos/ap"
 	"chromeos/ap/wireless"
+	"chromeos/ap-daemons"
 )
 CROS_WORKON_DESTDIR=(
 	"${S}/platform2"
 	"${S}/platform/ap"
 	"${S}/platform/ap/wireless"
+	"${S}/platform/ap-daemons"
 )
 
 PLATFORM_SUBDIR="wireless"
@@ -42,6 +45,7 @@ KEYWORDS="*"
 IUSE="test"
 
 RDEPEND="
+	chromeos-base/ap-common
 	chromeos-base/ap-monlog
 	chromeos-base/libbrillo
 	dev-cpp/gflags
