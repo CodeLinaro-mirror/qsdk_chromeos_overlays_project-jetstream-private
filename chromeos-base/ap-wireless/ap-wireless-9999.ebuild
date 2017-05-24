@@ -76,6 +76,8 @@ src_install() {
 	generate_upstart_conditions "${D}/etc/init/*"
 
 	dosbin "${OUT}"/ap-wireless-optimizer
+	dosbin "${OUT}"/ap-wifiblaster-daemon
+	dosbin "${OUT}"/wifiblaster
 
 	cros-go_src_install
 }

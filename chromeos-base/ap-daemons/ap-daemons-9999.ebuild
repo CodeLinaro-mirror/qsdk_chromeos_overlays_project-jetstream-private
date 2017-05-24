@@ -132,11 +132,9 @@ src_install() {
 	dosbin "${OUT}"/ap-reflector
 	dosbin "${OUT}"/ap-ui-server
 	dosbin "${OUT}"/ap-update-manager
-	dosbin "${OUT}"/ap-wifiblaster-daemon
 	dosbin "${OUT}"/shill-configure
 	dosbin "${OUT}"/speed-test
 	dosbin "${OUT}"/whisper
-	dosbin "${OUT}"/wifiblaster
 
 	insinto /etc/
 	doins -r "${S}"/etc/*
