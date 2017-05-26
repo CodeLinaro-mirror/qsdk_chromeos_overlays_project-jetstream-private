@@ -52,7 +52,6 @@ src_prepare()
 	epatch "${FILESDIR}"/patches/${P}-Handle-DHCP-iSNS-option.patch
 	epatch "${FILESDIR}"/patches/${P}-Send-more-DHCPv6-options-over-DBus-RPC.patch
 	epatch "${FILESDIR}"/patches/${P}-UPSTREAM-Mix-IA_NA-and-IA_PD-options.patch
-	epatch "${FILESDIR}"/patches/${P}-Hardcoded-Hint-prefix-as-60-in-DHCPv6-IA_PD-request.patch
 }
 
 src_configure()
