@@ -39,6 +39,7 @@ CLIENT_TESTS="
 	+tests_jetstream_GuestFirewall
 	+tests_jetstream_GuestInterfaces
 	+tests_jetstream_LocalApi
+	+tests_jetstream_LocalHostnames
 	+tests_jetstream_NetworkInterfaces
 	+tests_jetstream_PortForwarding
 	+tests_jetstream_PrioritizedDevice
@@ -67,6 +68,7 @@ SERVER_TESTS="
 	+tests_jetstream_GuestNetworkDeviceBoost
 	+tests_jetstream_GuestNetworking
 	+tests_jetstream_GuestNetworkIsolation
+	+tests_jetstream_Insights
 	+tests_jetstream_LedBrightness
 	+tests_jetstream_MdnsNaming
 	+tests_jetstream_Mesh
