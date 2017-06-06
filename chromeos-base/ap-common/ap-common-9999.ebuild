@@ -73,10 +73,12 @@ src_install() {
 	dolib "${OUT}/platform/ap/common/libstorage_proto.a"
 	dolib "${OUT}/platform/ap/common/libruntime_state_proto.a"
 	dolib "${OUT}/platform/ap/common/libstats_proto.a"
+	dolib "${OUT}/platform/ap/common/libcommand_response_proto.a"
 	insinto /usr/lib/gen/ap/common
 	doins "${OUT}/platform/ap/common/gen/ap/common/runtime_state_proto."*o
 	doins "${OUT}/platform/ap/common/gen/ap/common/storage_proto."*o
 	doins "${OUT}/platform/ap/common/gen/ap/common/stats_proto."*o
+	doins "${OUT}/platform/ap/common/gen/ap/common/command_response_proto."*o
 
 	insinto /usr/include/ap/common
 	doins "${OUT}/gen/ap/common/"*.pb.h
