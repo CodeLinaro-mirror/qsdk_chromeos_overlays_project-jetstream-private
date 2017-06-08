@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("38faa612c47e5fe5f5d6e4579a4880d54825f0d6" "3723aa42d4b156fbc21f8128f861d0289feb5be1" "429bf9e447ef4b8039a9c9330835a7aa85b0137f")
-CROS_WORKON_TREE=("7fbbbe1063de6470b796325ec3500ceccd24b6b3" "6643b22a048033e9de5b29ab39f352fe74ec85fe" "08f9e627f09eff98ea2bd9613572cae5f45aaf59")
+CROS_WORKON_COMMIT=("a3aeae31bd4c8e1e69a5aef54ef46b73d6dc3c72" "3723aa42d4b156fbc21f8128f861d0289feb5be1" "8d880f5e90b9e4f5be5a5c061faeaf6ecc90d5a2")
+CROS_WORKON_TREE=("db9a0ecf976bb663f06c37c2268c015e769eee73" "6643b22a048033e9de5b29ab39f352fe74ec85fe" "f885a821e891fb6379227f855a0305548bf03f00")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -75,10 +75,12 @@ src_install() {
 	dolib "${OUT}/platform/ap/common/libstorage_proto.a"
 	dolib "${OUT}/platform/ap/common/libruntime_state_proto.a"
 	dolib "${OUT}/platform/ap/common/libstats_proto.a"
+	dolib "${OUT}/platform/ap/common/libcommand_response_proto.a"
 	insinto /usr/lib/gen/ap/common
 	doins "${OUT}/platform/ap/common/gen/ap/common/runtime_state_proto."*o
 	doins "${OUT}/platform/ap/common/gen/ap/common/storage_proto."*o
 	doins "${OUT}/platform/ap/common/gen/ap/common/stats_proto."*o
+	doins "${OUT}/platform/ap/common/gen/ap/common/command_response_proto."*o
 
 	insinto /usr/include/ap/common
 	doins "${OUT}/gen/ap/common/"*.pb.h
