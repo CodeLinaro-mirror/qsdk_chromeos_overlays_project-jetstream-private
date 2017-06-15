@@ -58,6 +58,7 @@ SERVER_TESTS="
 	+tests_jetstream_CloudGroobe
 	+tests_jetstream_Connect
 	+tests_jetstream_DhcpNaming
+	+tests_jetstream_DnsQueriesToUpstreamServer
 	+tests_jetstream_EthernetStressPlug
 	+tests_jetstream_Groobe
 	+tests_jetstream_GroobeInteroperability
