@@ -130,6 +130,7 @@ src_install() {
 	dosbin "${OUT}"/ap-update-manager
 	dosbin "${OUT}"/ap-vorlon-client
 	dosbin "${OUT}"/fake-vorlon-manager
+	dosbin "${OUT}"/fake-rodizio
 	dosbin "${OUT}"/shill-configure
 	dosbin "${OUT}"/speed-test
 	dosbin "${OUT}"/whisper
