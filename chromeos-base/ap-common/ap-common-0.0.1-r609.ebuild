@@ -3,22 +3,25 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("343661e6c08fac3715a593035e6cd2e3003f8ba7" "98d36927b625eee37975943043345e91e2ee6942" "1d332af0abc4fa9cb28fe8136fced20fc40ffa89")
-CROS_WORKON_TREE=("04d28c3659be1274fdc93918ff9ba111a595f0db" "e8b7b29fe58f44fd8f1050ea6364600171f46df9" "d38f41972cf580921cd203df01531e5f5f9850cf")
+CROS_WORKON_COMMIT=("b4f0511e76ac30daeba543d40fee8f44a493ed96" "7c9e48342029d43a5d83e8968d5bb41110bff4a0" "790a1412e1f47fca2165c8c7b15f409bbddb50a3" "2578775c6b5d3e06e17a8015622806bd8e595e5b")
+CROS_WORKON_TREE=("4ea20781803a0013b9d81ec3c079c2ec9cb5ac90" "52e7836d946bb9be3afff2af34627b55fd45693b" "d860f3b15a571457f6668dee96232ed376c41544" "5185724b2fbb2a4d6f5ff9f8145fcc06eaf8715e")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
 	"platform/ap"
+	"platform/ap/wireless"
 	"platform/ap-daemons"
 )
 CROS_WORKON_PROJECT=(
 	"chromiumos/platform2"
 	"chromeos/ap"
+	"chromeos/ap/wireless"
 	"chromeos/ap-daemons"
 )
 CROS_WORKON_DESTDIR=(
 	"${S}/platform2"
 	"${S}/platform/ap"
+	"${S}/platform/ap/wireless"
 	"${S}/platform/ap-daemons"
 )
 
