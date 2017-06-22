@@ -30,7 +30,6 @@ DESCRIPTION="WiFi Access point daemons"
 CROS_GO_BINARIES=(
 	"chromeos/ap/ap-dns"
 	"chromeos/ap/ap-ecm-manager"
-	"chromeos/ap/ap-group-monitor"
 	"chromeos/ap/ap-wifi-manager"
 	"chromeos/ap/tools/ap-show"
 	"chromeos/ap/pfd"
@@ -161,7 +160,6 @@ pkg_preinst() {
 	enewuser ap-certificate
 	enewuser ap-controller
 	enewuser ap-dns
-	enewuser ap-group-monitor
 	enewuser ap-ipv6
 	enewuser ap-monitor
 	enewuser ap-pfd
@@ -178,7 +176,6 @@ pkg_preinst() {
 	enewgroup ap-certificate
 	enewgroup ap-controller
 	enewgroup ap-dns
-	enewgroup ap-group-monitor
 	enewgroup ap-ipv6
 	enewgroup ap-monitor
 	enewgroup ap-pfd

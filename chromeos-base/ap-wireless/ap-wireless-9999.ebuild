@@ -75,6 +75,7 @@ src_install() {
 	generate_upstart_conditions "${D}/etc/init/*"
 
 	dosbin "${OUT}"/ap-group-manager
+	dosbin "${OUT}"/ap-group-monitor
 	dosbin "${OUT}"/ap-wireless-optimizer
 	dosbin "${OUT}"/ap-wifiblaster-daemon
 	dosbin "${OUT}"/wifiblaster
@@ -93,6 +94,8 @@ pkg_preinst() {
 	enewuser ap-wireless-optimizer
 	enewuser ap-wifi-diagnostics
 	enewgroup ap-group-manager
+	enewuser ap-group-monitor
 	enewgroup ap-wireless-optimizer
 	enewgroup ap-wifi-diagnostics
+	enewgroup ap-group-monitor
 }
