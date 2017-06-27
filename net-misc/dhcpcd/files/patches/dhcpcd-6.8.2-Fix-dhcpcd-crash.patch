@@ -1,0 +1,88 @@
+From ba52192710555ea7e8396229466c1fd3a0c8c438 Mon Sep 17 00:00:00 2001
+From: shamanthakumar <shamanthakumar@google.com>
+Date: Thu, 22 Jun 2017 15:13:21 -0700
+Subject: [PATCH] Fix for dhcpcd crash
+
+---
+ dhcpcd.c | 43 ++++++++++++++++++++++++++++++++++---------
+ 1 file changed, 34 insertions(+), 9 deletions(-)
+
+diff --git a/dhcpcd.c b/dhcpcd.c
+index ad0829e..404f048 100644
+--- a/dhcpcd.c
++++ b/dhcpcd.c
+@@ -329,6 +329,12 @@ stop_interface(struct interface *ifp)
+ {
+ 	struct dhcpcd_ctx *ctx;
+
++	if (!ifp->options) {
++		logger(ctx, LOG_INFO, "%s - %s: DHCPCD: inactive interface",
++			       		__func__, ifp->name);
++		return;
++	}
++
+ 	ctx = ifp->ctx;
+ 	logger(ctx, LOG_INFO, "%s: removing interface", ifp->name);
+ 	ifp->options->options |= DHCPCD_STOPPING;
+@@ -938,10 +944,17 @@ dhcpcd_handleinterface(void *arg, int action, const char *ifname)
+ 			errno = ESRCH;
+ 			return -1;
+ 		}
+-		logger(ctx, LOG_DEBUG, "%s: interface departed", ifp->name);
+-		ifp->options->options |= DHCPCD_DEPARTED;
+-		stop_interface(ifp);
+-		return 0;
++		if(ifp->options) {
++			logger(ctx, LOG_DEBUG, "%s:DHCPCD: interface departed",
++				       		ifp->name);
++			ifp->options->options |= DHCPCD_DEPARTED;
++			stop_interface(ifp);
++			return 0;
++		} else {
++			logger(ctx, LOG_DEBUG, "%s - %s:DHCPCD: Inactive interface",
++						__func__, ifp->name);
++			return 0;
++		}
+ 	}
+
+ 	/* If running off an interface list, check it's in it. */
+@@ -1142,12 +1155,18 @@ stop_all_interfaces(struct dhcpcd_ctx *ctx, int do_release)
+
+         /* Drop the last interface first */
+         while ((ifp = TAILQ_LAST(ctx->ifaces, if_head)) != NULL) {
+-		if (do_release) {
+-			ifp->options->options |= DHCPCD_RELEASE;
+-			ifp->options->options &= ~DHCPCD_PERSISTENT;
++		if(ifp->options) {
++			if (do_release) {
++				ifp->options->options |= DHCPCD_RELEASE;
++				ifp->options->options &= ~DHCPCD_PERSISTENT;
++			}
++			ifp->options->options |= DHCPCD_EXITING;
++			stop_interface(ifp);
++		} else {
++
++			logger(ctx, LOG_INFO,"%s - %s DHCPCD: Inactive inteface ",
++						__func__, ifp->name);
+ 		}
+-		ifp->options->options |= DHCPCD_EXITING;
+-		stop_interface(ifp);
+ 	}
+ }
+
+@@ -1365,6 +1384,12 @@ dhcpcd_handleargs(struct dhcpcd_ctx *ctx, struct fd_list *fd,
+ 		for (oi = optind; oi < argc; oi++) {
+ 			if ((ifp = if_find(ctx->ifaces, argv[oi])) == NULL)
+ 				continue;
++			if (!ifp->options) {
++				logger(ctx, LOG_INFO,
++				"%s - %s DHCPCD: Inactive inteface",
++				__func__, ifp->name);
++				continue;
++			}
+ 			if (do_release) {
+ 				ifp->options->options |= DHCPCD_RELEASE;
+ 				ifp->options->options &= ~DHCPCD_PERSISTENT;
+--
+2.13.1.611.g7e3b11ae1-goog
+
