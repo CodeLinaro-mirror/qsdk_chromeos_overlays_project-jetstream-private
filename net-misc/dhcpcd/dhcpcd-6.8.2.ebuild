@@ -52,6 +52,7 @@ src_prepare()
 	epatch "${FILESDIR}"/patches/${P}-Handle-DHCP-iSNS-option.patch
 	epatch "${FILESDIR}"/patches/${P}-Send-more-DHCPv6-options-over-DBus-RPC.patch
 	epatch "${FILESDIR}"/patches/${P}-UPSTREAM-Mix-IA_NA-and-IA_PD-options.patch
+	epatch "${FILESDIR}"/patches/${P}-Fix-dhcpcd-crash.patch
 }
 
 src_configure()
