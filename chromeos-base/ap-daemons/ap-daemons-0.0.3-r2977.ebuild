@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("b2a895224165aa2e6b71e3645c41536b709e301b" "5f97c27c433a17506d870dcd4dd5394613301f6f" "790a1412e1f47fca2165c8c7b15f409bbddb50a3" "8787d7b7e0f0bc9ec78b64e29c9ac862b41dff0d")
-CROS_WORKON_TREE=("4e9b75d7057be506f5759dfbed93209d213fe79f" "8d999b01f007c981834c1cd2d925df4aa98174c4" "d860f3b15a571457f6668dee96232ed376c41544" "ac83258df6ce65354e5b2652e49f56f1e9adf003")
+CROS_WORKON_COMMIT=("b2a895224165aa2e6b71e3645c41536b709e301b" "5f97c27c433a17506d870dcd4dd5394613301f6f" "790a1412e1f47fca2165c8c7b15f409bbddb50a3" "778c0a66e1c00679b84c72aaf1a64fb44e1c7f0b")
+CROS_WORKON_TREE=("4e9b75d7057be506f5759dfbed93209d213fe79f" "8d999b01f007c981834c1cd2d925df4aa98174c4" "d860f3b15a571457f6668dee96232ed376c41544" "28c88c43c68d68e61f73a69bf950b145ca300c7e")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -134,6 +134,8 @@ src_install() {
 	dosbin "${OUT}"/ap-reflector
 	dosbin "${OUT}"/ap-ui-server
 	dosbin "${OUT}"/ap-update-manager
+	dosbin "${OUT}"/ap-vorlon-client
+	dosbin "${OUT}"/fake-vorlon-manager
 	dosbin "${OUT}"/shill-configure
 	dosbin "${OUT}"/speed-test
 	dosbin "${OUT}"/whisper
@@ -173,6 +175,7 @@ pkg_preinst() {
 	enewuser ap-reflector
 	enewuser ap-update-manager
 	enewuser ap-wifi-manager
+	enewuser ap-vorlon-client
 	enewuser dnsmasq
 	enewuser hostapd
 	enewuser minissdpd
@@ -190,6 +193,7 @@ pkg_preinst() {
 	enewgroup ap-reflector
 	enewgroup ap-update-manager
 	enewgroup ap-wifi-manager
+	enewgroup ap-vorlon-client
 	enewgroup dnsmasq
 	enewgroup hostapd
 	enewgroup leds
