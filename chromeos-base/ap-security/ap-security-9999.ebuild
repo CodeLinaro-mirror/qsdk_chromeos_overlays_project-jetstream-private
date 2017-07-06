@@ -4,9 +4,27 @@
 EAPI=5
 
 CROS_WORKON_INCREMENTAL_BUILD=1
-CROS_WORKON_LOCALNAME=("platform2" "platform/ap/security")
-CROS_WORKON_PROJECT=("chromiumos/platform2" "chromeos/ap/security")
-CROS_WORKON_DESTDIR=("${S}/platform2" "${S}/platform/ap/security")
+CROS_WORKON_LOCALNAME=(
+	"platform2"
+	"platform/ap"
+	"platform/ap/security"
+	"platform/ap/wireless"
+	"platform/ap-daemons"
+)
+CROS_WORKON_PROJECT=(
+	"chromiumos/platform2"
+	"chromeos/ap"
+	"chromeos/ap/security"
+	"chromeos/ap/wireless"
+	"chromeos/ap-daemons"
+)
+CROS_WORKON_DESTDIR=(
+	"${S}/platform2"
+	"${S}/platform/ap"
+	"${S}/platform/ap/security"
+	"${S}/platform/ap/wireless"
+	"${S}/platform/ap-daemons"
+)
 
 PLATFORM_SUBDIR="security"
 
@@ -20,7 +38,6 @@ KEYWORDS="~*"
 IUSE="test"
 
 RDEPEND="
-	chromeos-base/ap-common
 	chromeos-base/libbrillo
 	chromeos-base/libchrome
 	chromeos-base/metrics

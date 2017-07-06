@@ -50,8 +50,6 @@ KEYWORDS="~*"
 IUSE="test"
 
 RDEPEND="
-	chromeos-base/ap-common
-	chromeos-base/ap-monlog
 	chromeos-base/attestation
 	chromeos-base/buffet
 	chromeos-base/chromeos-minijail
@@ -154,12 +152,17 @@ src_install() {
 	mkdir -p ${D}/etc/ap
 
 	cros-go_src_install
-
 }
 src_test() {
 	cros-go_src_test
 
 	platform_test "run" "${OUT}/ap-daemons_unittest"
+
+	# NOTE(jintao): need to change the cwd to ap/common as ap-common_unittest
+	# uses testdata path relative to ${S}/../ap/common
+	pushd "${S}/../ap/common"
+	platform_test "run" "${OUT}/ap-common_unittest"
+	popd
 }
 
 pkg_preinst() {

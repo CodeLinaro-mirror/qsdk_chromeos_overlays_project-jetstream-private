@@ -7,14 +7,20 @@ CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
 	"platform/ap"
+	"platform/ap/wireless"
+	"platform/ap-daemons"
 )
 CROS_WORKON_PROJECT=(
 	"chromiumos/platform2"
 	"chromeos/ap"
+	"chromeos/ap/wireless"
+	"chromeos/ap-daemons"
 )
 CROS_WORKON_DESTDIR=(
-	"${S}/${CROS_WORKON_LOCALNAME[0]}"
-	"${S}/${CROS_WORKON_LOCALNAME[1]}"
+	"${S}/platform2"
+	"${S}/platform/ap"
+	"${S}/platform/ap/wireless"
+	"${S}/platform/ap-daemons"
 )
 
 PLATFORM_SUBDIR="flags"
@@ -31,6 +37,7 @@ RDEPEND="
 	chromeos-base/buffet
 	chromeos-base/libbrillo
 	chromeos-base/libchrome
+	chromeos-base/shill
 	"
 
 DEPEND="

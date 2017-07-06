@@ -43,9 +43,8 @@ KEYWORDS="~*"
 IUSE="test"
 
 RDEPEND="
-	chromeos-base/ap-common
-	chromeos-base/ap-monlog
 	chromeos-base/libbrillo
+	chromeos-base/shill
 	dev-cpp/gflags
 	sys-apps/dbus
 	"

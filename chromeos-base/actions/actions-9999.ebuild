@@ -8,18 +8,21 @@ CROS_WORKON_LOCALNAME=(
 	"platform2"
 	"platform/actions"
 	"platform/ap"
+	"platform/ap/wireless"
 	"platform/ap-daemons"
 )
 CROS_WORKON_PROJECT=(
 	"chromiumos/platform2"
 	"chromeos/platform/actions"
 	"chromeos/ap"
+	"chromeos/ap/wireless"
 	"chromeos/ap-daemons"
 )
 CROS_WORKON_DESTDIR=(
 	"${S}/platform2"
 	"${S}/platform/actions"
 	"${S}/platform/ap"
+	"${S}/platform/ap/wireless"
 	"${S}/platform/ap-daemons"
 )
 
@@ -34,8 +37,6 @@ KEYWORDS="~*"
 IUSE="test"
 
 RDEPEND="
-	chromeos-base/ap-common
-	chromeos-base/ap-daemons
 	chromeos-base/buffet
 	chromeos-base/libbrillo
 	chromeos-base/metrics
