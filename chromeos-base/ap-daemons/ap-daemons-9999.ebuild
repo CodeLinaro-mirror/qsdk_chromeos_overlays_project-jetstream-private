@@ -121,6 +121,7 @@ src_install() {
 	dosbin "${OUT}"/ap-api-server
 	dosbin "${OUT}"/ap-attestation-client
 	dosbin "${OUT}"/ap-av
+	dosbin "${OUT}"/ap-certificate
 	dosbin "${OUT}"/ap-configure
 	dosbin "${OUT}"/ap-controller
 	dosbin "${OUT}"/ap-diagnostics
@@ -162,6 +163,7 @@ src_test() {
 
 pkg_preinst() {
 	enewuser ap-api-server
+	enewuser ap-certificate
 	enewuser ap-controller
 	enewuser ap-diagnostics
 	enewuser ap-dns
@@ -180,6 +182,7 @@ pkg_preinst() {
 	enewuser miniupnpd
 	enewuser wpa_supplicant
 	enewgroup ap-api-server
+	enewgroup ap-certificate
 	enewgroup ap-controller
 	enewgroup ap-diagnostics
 	enewgroup ap-dns

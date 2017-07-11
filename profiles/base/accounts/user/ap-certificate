@@ -1,0 +1,6 @@
+user:ap-certificate
+uid:2006
+gid:2006
+gecos:ap-daemons
+home:/dev/null
+shell:/bin/false
