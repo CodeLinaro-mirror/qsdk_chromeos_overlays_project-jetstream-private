@@ -40,6 +40,7 @@ RDEPEND="
 	chromeos-base/buffet
 	chromeos-base/libbrillo
 	chromeos-base/metrics
+	chromeos-base/shill
 	chromeos-base/webserver
 	dev-libs/protobuf
 	"
