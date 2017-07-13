@@ -56,14 +56,18 @@ src_unpack() {
 src_install() {
 	dosbin "${OUT}"/ap-api-server
 	dosbin "${OUT}"/ap-attestation-client
+	dosbin "${OUT}"/ap-diagnostics
 }
 
 src_test() {
 	platform_test "run" "${OUT}/ap-api-server_unittest"
 	platform_test "run" "${OUT}/ap-common_unittest"
+	platform_test "run" "${OUT}/ap-diagnostics_unittest"
 }
 
 pkg_preinst() {
 	enewuser ap-api-server
+	enewuser ap-diagnostics
 	enewgroup ap-api-server
+	enewgroup ap-diagnostics
 }
