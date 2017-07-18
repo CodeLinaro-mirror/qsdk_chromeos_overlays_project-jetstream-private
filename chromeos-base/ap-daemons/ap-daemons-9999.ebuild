@@ -138,7 +138,7 @@ src_install() {
 	insinto /etc/
 	doins -r "${S}"/etc/*
 
-	generate_upstart_conditions "${D}/etc/init/*"
+	generate_upstart_conditions "${D}/etc/init/"*
 
 	insinto /usr/share/ap
 	doins "${OUT}"/device_configuration_defaults.pbf

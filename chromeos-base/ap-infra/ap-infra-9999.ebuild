@@ -62,7 +62,7 @@ src_install() {
 	insinto /etc/
 	doins -r "${S}"/etc/*
 
-	generate_upstart_conditions "${D}/etc/init/*"
+	generate_upstart_conditions "${D}/etc/init/"*
 }
 
 src_test() {
