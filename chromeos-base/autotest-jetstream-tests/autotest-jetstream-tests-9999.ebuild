@@ -50,6 +50,7 @@ SERVER_TESTS="
 	+tests_jetstream_BlockStationWithPppoe
 	+tests_jetstream_BlockTwoStations
 	+tests_jetstream_BlockWiredClient
+	+tests_jetstream_BluetoothSanity
 	+tests_jetstream_BridgeMode
 	+tests_jetstream_ChannelChangeStress
 	+tests_jetstream_ClientCount
