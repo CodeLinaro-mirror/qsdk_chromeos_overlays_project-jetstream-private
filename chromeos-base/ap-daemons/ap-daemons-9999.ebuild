@@ -97,13 +97,13 @@ src_compile() {
 	go_proto_files="../../ap/common/storage.proto ../../ap/common/runtime_state.proto"
 	go_proto_package=chromeos/ap/proto
 
+	# replace newlines with ':' to concatenate paths.
+	proto_paths=$(dirname ${go_proto_files} | sed -e ':a;N;$!ba;s/\n/:/g' )
+
 	pushd "${S}/src"
 
 	mkdir "./${go_proto_package}"
-	for file in ${go_proto_files}; do
-		protoc --go_out=import_path="${go_proto_package}:./${go_proto_package}" \
-				-I $(dirname "${file}") "${file}"
-	done
+	protoc --go_out=import_path="${go_proto_package}:./${go_proto_package}" --proto_path="${proto_paths}" ${go_proto_files}
 	protoc --go_out="./" \
 			"chromeos/ap/ap-group-monitor/internal/broadcast/packet/packet.proto"
 	popd
