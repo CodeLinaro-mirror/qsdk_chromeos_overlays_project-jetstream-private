@@ -42,6 +42,7 @@ CLIENT_TESTS="
 	+tests_jetstream_LocalHostnames
 	+tests_jetstream_NetworkInterfaces
 	+tests_jetstream_PortForwarding
+	+tests_jetstream_PrefixDelegation
 	+tests_jetstream_PrioritizedDevice
 	+tests_jetstream_WanCustomDns
 "
