@@ -91,6 +91,7 @@ SERVER_TESTS="
 	+tests_jetstream_RenameDevice
 	+tests_jetstream_SetSsidPsk
 	+tests_jetstream_SoftRebootStress
+	+tests_jetstream_WanClient
 	+tests_jetstream_WanSpeedtestViaCloud
 	+tests_jetstream_WanStaticIP
 	+tests_jetstream_WanStaticIPViaCloud
