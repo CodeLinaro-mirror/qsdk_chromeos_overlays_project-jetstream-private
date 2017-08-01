@@ -4,7 +4,7 @@
 
 EAPI="4"
 
-inherit toolchain-funcs multilib udev
+inherit eutils toolchain-funcs multilib udev
 
 DESCRIPTION="Central Regulatory Domain Agent for wireless networks."
 HOMEPAGE="http://wireless.kernel.org/en/developers/Regulatory"
@@ -21,6 +21,7 @@ DEPEND="${RDEPEND}
 	dev-python/m2crypto"
 
 src_prepare() {
+	epatch "${FILESDIR}"/crda-makefile-clang.patch
 	##Make sure we install the rules where udev rules go...
 	sed -i -e "/^UDEV_RULE_DIR/s:lib:$(get_libdir):" "${S}"/Makefile || \
 	    die "Makefile sed failed"
