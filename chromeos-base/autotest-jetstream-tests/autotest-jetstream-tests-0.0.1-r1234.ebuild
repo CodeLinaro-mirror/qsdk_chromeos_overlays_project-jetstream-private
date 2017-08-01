@@ -30,6 +30,7 @@ DEPEND="${RDEPEND}"
 CLIENT_TESTS="
 	+tests_jetstream_ApiServerAttestation
 	+tests_jetstream_ApiServerDeveloperConfiguration
+	+tests_jetstream_ApPortForwarding
 	+tests_jetstream_BlockedStations
 	+tests_jetstream_BluetoothBeaconing
 	+tests_jetstream_DiagnosticReport
@@ -57,6 +58,7 @@ SERVER_TESTS="
 	+tests_jetstream_BridgeMode
 	+tests_jetstream_ChannelChangeStress
 	+tests_jetstream_ClientCount
+	+tests_jetstream_ClientFetchUrl
 	+tests_jetstream_ClientHistoricalUsage
 	+tests_jetstream_CloudBridgeMode
 	+tests_jetstream_CloudGroobe
