@@ -1,1 +1,2 @@
+net-dns/dnsmasq::chromiumos
 net-misc/dhcpcd::chromiumos
