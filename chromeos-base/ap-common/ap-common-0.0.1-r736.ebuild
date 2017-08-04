@@ -25,6 +25,8 @@ CROS_WORKON_DESTDIR=(
 	"${S}/platform/ap-daemons"
 )
 
+CROS_WORKON_BLACKLIST="1"
+
 PLATFORM_SUBDIR="common"
 DESCRIPTION="Jetstream Common Code"
 
