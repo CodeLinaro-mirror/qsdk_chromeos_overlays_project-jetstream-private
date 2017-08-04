@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("6789d660471dc274a5d2f3007a9cc5fe2300f31c" "1665297b2c816702f598d6fc26a9d15dd6d96154" "dc69a611acb6f470ea42dec8e26ce6f9f817931f" "6b56548e942ded7a869dea5a01f4fcd9b065a099")
-CROS_WORKON_TREE=("8a68e12f753264434ce38dd6a64d17658d46b6f2" "8a5514c5f8005a74b9a1898332756031de9ad323" "fa3867497bda1bf4b2927b9c76618788fb0428f4" "2e3f147efd624c0233881421e5543d881186936b")
+CROS_WORKON_COMMIT=("6789d660471dc274a5d2f3007a9cc5fe2300f31c" "4295870ccd06d675555ce8f5b1e67f94138d3f94" "dc69a611acb6f470ea42dec8e26ce6f9f817931f" "bdbf1d65f8a51828010f969d0fb5e473a01109c0")
+CROS_WORKON_TREE=("8a68e12f753264434ce38dd6a64d17658d46b6f2" "bac3ac76168ad529999b149996b0a60eb02b89fe" "fa3867497bda1bf4b2927b9c76618788fb0428f4" "f85d613c6518d8f22f0e1a8981e9d4bd6cadd889")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -123,7 +123,6 @@ src_install() {
 	dosbin "${OUT}"/ap-certificate
 	dosbin "${OUT}"/ap-configure
 	dosbin "${OUT}"/ap-controller
-	dosbin "${OUT}"/ap-diagnostics
 	dosbin "${OUT}"/ap-get-setup-setting
 	dosbin "${OUT}"/ap-ipv6-daemon
 	dosbin "${OUT}"/ap-light-control
@@ -161,7 +160,6 @@ src_test() {
 pkg_preinst() {
 	enewuser ap-certificate
 	enewuser ap-controller
-	enewuser ap-diagnostics
 	enewuser ap-dns
 	enewuser ap-group-monitor
 	enewuser ap-ipv6
@@ -178,7 +176,6 @@ pkg_preinst() {
 	enewuser wpa_supplicant
 	enewgroup ap-certificate
 	enewgroup ap-controller
-	enewgroup ap-diagnostics
 	enewgroup ap-dns
 	enewgroup ap-group-monitor
 	enewgroup ap-ipv6

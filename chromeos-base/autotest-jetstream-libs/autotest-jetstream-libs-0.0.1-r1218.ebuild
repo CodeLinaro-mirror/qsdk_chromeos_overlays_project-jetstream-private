@@ -4,10 +4,20 @@
 
 EAPI=4
 
-CROS_WORKON_COMMIT="6b56548e942ded7a869dea5a01f4fcd9b065a099"
-CROS_WORKON_TREE="2e3f147efd624c0233881421e5543d881186936b"
-CROS_WORKON_PROJECT="chromeos/ap-daemons"
-CROS_WORKON_LOCALNAME="platform/ap-daemons"
+CROS_WORKON_COMMIT=("4295870ccd06d675555ce8f5b1e67f94138d3f94" "bdbf1d65f8a51828010f969d0fb5e473a01109c0")
+CROS_WORKON_TREE=("bac3ac76168ad529999b149996b0a60eb02b89fe" "f85d613c6518d8f22f0e1a8981e9d4bd6cadd889")
+CROS_WORKON_PROJECT=(
+	"chromeos/ap"
+	"chromeos/ap-daemons"
+)
+CROS_WORKON_LOCALNAME=(
+	"platform/ap"
+	"platform/ap-daemons"
+)
+CROS_WORKON_DESTDIR=(
+	"${S}/platform/ap"
+	"${S}/platform/ap-daemons"
+)
 
 inherit cros-workon
 
@@ -24,21 +34,23 @@ UNITTESTS=(
 )
 
 src_compile() {
-	protoc --proto_path="${S}" "${S}"/diagnostics/diagnostic_report.proto \
+	protoc --proto_path="${S}" \
+		"${S}"/platform/ap/diagnostics/diagnostic_report.proto \
 		--python_out="${T}"
 }
 
 src_install() {
 	insinto "${AUTOTEST_BASE}"/client
-	doins -r "${S}"/autotest/client/cros
-	doins -r "${S}"/autotest/client/common_lib
+	doins -r "${S}"/platform/ap-daemons/autotest/client/cros
+	doins -r "${S}"/platform/ap-daemons/autotest/client/common_lib
 	insinto "${AUTOTEST_BASE}"/server
-	doins -r "${S}"/autotest/server/cros
+	doins -r "${S}"/platform/ap-daemons/autotest/server/cros
 	insinto "${AUTOTEST_BASE}"
-	doins -r "${S}"/autotest/test_suites
+	doins -r "${S}"/platform/ap-daemons/autotest/test_suites
 
 	insinto "${AUTOTEST_BASE}"/client/common_lib/cros/jetstream
-	doins -r "${T}"/diagnostics/*.py
+
+	doins -r "${T}"/platform/ap/diagnostics/*.py
 }
 
 src_test() {
@@ -51,7 +63,7 @@ src_test() {
 
 	testdir="${T}"/test_runner
 	mkdir "${testdir}"
-	rsync -aL autotest/ "${testdir}"/autotest_lib
+	rsync -aL ${S}/platform/ap-daemons/autotest/ "${testdir}"/autotest_lib
 	pushd "${testdir}"
 
 	touch autotest_lib/__init__.py
