@@ -90,6 +90,8 @@ pkg_setup() {
 src_prepare() {
 	default
 
+	epatch "${FILESDIR}"/${PN}-2.76.patch
+
 	if use dhcp-options; then
 		epatch "${FILESDIR}"/${PN}-2.72-Write-DHCP-request-options-to-lease-file.patch
 	fi
