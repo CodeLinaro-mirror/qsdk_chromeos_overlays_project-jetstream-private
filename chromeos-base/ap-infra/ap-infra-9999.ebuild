@@ -60,9 +60,7 @@ src_install() {
 }
 
 src_test() {
-	platform_test "run" "${OUT}/ap-api-server_unittest"
-	platform_test "run" "${OUT}/ap-common_unittest"
-	platform_test "run" "${OUT}/ap-diagnostics_unittest"
+	platform_test "run" "${OUT}/ap-infra_unittests"
 }
 
 pkg_preinst() {
