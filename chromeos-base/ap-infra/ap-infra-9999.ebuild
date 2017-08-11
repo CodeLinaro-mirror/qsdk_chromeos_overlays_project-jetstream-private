@@ -57,6 +57,12 @@ src_install() {
 	dosbin "${OUT}"/ap-api-server
 	dosbin "${OUT}"/ap-attestation-client
 	dosbin "${OUT}"/ap-diagnostics
+	dosbin "${OUT}"/ap-pipe-reader
+
+	insinto /etc/
+	doins -r "${S}"/etc/*
+
+	generate_upstart_conditions "${D}/etc/init/*"
 }
 
 src_test() {
@@ -66,6 +72,8 @@ src_test() {
 pkg_preinst() {
 	enewuser ap-api-server
 	enewuser ap-diagnostics
+	enewuser ap-pipe-reader
 	enewgroup ap-api-server
 	enewgroup ap-diagnostics
+	enewgroup ap-pipe-reader
 }

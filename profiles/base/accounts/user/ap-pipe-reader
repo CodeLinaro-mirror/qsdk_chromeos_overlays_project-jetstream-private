@@ -1,0 +1,6 @@
+user:ap-pipe-reader
+uid:2009
+gid:2009
+gecos:ap/pipe-reader
+home:/dev/null
+shell:/bin/false
