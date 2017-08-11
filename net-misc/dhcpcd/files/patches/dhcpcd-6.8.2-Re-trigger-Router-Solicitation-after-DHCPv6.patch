@@ -1,0 +1,24 @@
+From 3771b55d43f0ca1ddd571df906a9497649eee2ad Mon Sep 17 00:00:00 2001
+From: Jaspreet Singh <s.jaspreet@globaledgesoftware.corp-partner.google.com>
+Date: Thu, 27 Jul 2017 19:45:08 +0530
+Subject: [PATCH] Re-trigger Router Solicitation after DHCPv6
+
+---
+ dhcp6.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/dhcp6.c b/dhcp6.c
+index b3d0781..df03ac8 100644
+--- a/dhcp6.c
++++ b/dhcp6.c
+@@ -2786,6 +2786,7 @@ dhcp6_handledata(void *arg)
+					dhcp6_startdiscover(ifp);
+				return;
+			}
++          ipv6nd_startrs(ifp);
+			break;
+		default:
+			op = NULL;
+--
+1.9.1
+
