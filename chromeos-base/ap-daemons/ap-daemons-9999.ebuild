@@ -126,6 +126,7 @@ src_install() {
 	dosbin "${OUT}"/ap-light-control
 	dosbin "${OUT}"/ap-monitor
 	dosbin "${OUT}"/ap-reflector
+	dosbin "${OUT}"/ap-rodizio
 	dosbin "${OUT}"/ap-ui-server
 	dosbin "${OUT}"/ap-update-manager
 	dosbin "${OUT}"/ap-vorlon-client
@@ -165,6 +166,7 @@ pkg_preinst() {
 	enewuser ap-monitor
 	enewuser ap-pfd
 	enewuser ap-reflector
+	enewuser ap-rodizio
 	enewuser ap-update-manager
 	enewuser ap-wifi-manager
 	enewuser ap-vorlon-client
@@ -181,6 +183,7 @@ pkg_preinst() {
 	enewgroup ap-monitor
 	enewgroup ap-pfd
 	enewgroup ap-reflector
+	enewgroup ap-rodizio
 	enewgroup ap-update-manager
 	enewgroup ap-wifi-manager
 	enewgroup ap-vorlon-client
