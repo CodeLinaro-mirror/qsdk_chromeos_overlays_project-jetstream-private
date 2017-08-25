@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("314ebe1a8384305bf69c375ea1d8aae351009239" "187cd859d4b7946f8c338b0c0a986f6915490aac" "ead7af479c41bc9961f7e5023c654c10aac1bafa" "b2f34709a8836b22f757665b8996cbec187bce10")
-CROS_WORKON_TREE=("2530521053d16e66e66cd3955831a66a180f184c" "6f3392438550f44a7ff889bfc662fc223e956c14" "e48bea19db4dd7451e3525810e68aa17cd25a410" "ff9f1c7aba52734e02ca89b5e4c9ec65048b1131")
+CROS_WORKON_COMMIT=("fac10fb511083aa115156169297d3143b58ce2b3" "fb844675cd070373d19bb281550816fa73837c2f" "ead7af479c41bc9961f7e5023c654c10aac1bafa" "6b95783ae87fac7a252654477b48be973040d103")
+CROS_WORKON_TREE=("29be1759627557bb0a2a01f066955e3f08f86e11" "f4a1f803c162a5e1e4893d213b32867ccd62d5e5" "e48bea19db4dd7451e3525810e68aa17cd25a410" "06ed63ec7c6c55c921844c388f3c0235c7bab81f")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -25,8 +25,8 @@ CROS_WORKON_DESTDIR=(
 	"${S}/platform/ap-daemons"
 )
 
-PLATFORM_SUBDIR="flags"
-DESCRIPTION="Jetstream Runtime Flags daemon"
+PLATFORM_SUBDIR="monlog"
+DESCRIPTION="Jetstream Monlog Uploader Daemon"
 
 inherit cros-workon platform user
 
@@ -38,28 +38,35 @@ IUSE="test"
 RDEPEND="
 	chromeos-base/buffet
 	chromeos-base/libbrillo
-	chromeos-base/libchrome
+	chromeos-base/metrics
 	chromeos-base/shill
+	dev-cpp/gflags
+	dev-libs/protobuf
 	"
 
 DEPEND="
 	${RDEPEND}
+	dev-cpp/gtest
 	"
 
 src_unpack() {
 	local s="${S}"
 	platform_src_unpack
-	S="${s}/platform/ap/flags"
+	S="${s}/platform/ap/monlog"
 }
 
 src_install() {
+	dosbin "${OUT}"/ap-monlog
+
 	insinto /etc/
 	doins -r "${S}"/etc/*
+}
 
-	dosbin ${OUT}/ap-flags
+src_test() {
+	platform_test "run" "${OUT}/ap-monlog_unittest"
 }
 
 pkg_preinst() {
-	enewuser ap-flags
-	enewgroup ap-flags
+	enewuser ap-monlog
+	enewgroup ap-monlog
 }
