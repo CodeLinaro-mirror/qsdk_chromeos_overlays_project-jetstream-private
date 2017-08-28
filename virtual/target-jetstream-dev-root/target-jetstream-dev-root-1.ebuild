@@ -13,7 +13,8 @@ IUSE=""
 
 RDEPEND="
 	net-misc/dhcp
-	net-misc/radvd"
+	net-misc/radvd
+	net-firewall/ipset"
 
 S=${WORKDIR}
 

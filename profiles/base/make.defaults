@@ -52,6 +52,9 @@ USE="${USE} adns"
 # Disable transparent_hugepage, since jetstream does not use Chrome.
 USE="${USE} -transparent_hugepage"
 
+# For ipset
+USE="${USE} -modules"
+
 # These bvt-inline tests fail, b/31243930
 USE="${USE}
   -tests_kernel_ConfigVerify
