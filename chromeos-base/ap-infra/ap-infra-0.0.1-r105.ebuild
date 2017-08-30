@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("e1294415254de755f86f2596c106a03bf739369c" "5c2e32fa24400a8f6306f514b095f8703c68fada" "3fdaf407ed6a863831f4000a4fc432087109ee6a" "31e816ba55a510dac6baf240f84e2af2f021b554")
-CROS_WORKON_TREE=("362f67a9d9d9ad6318f954a0dc163f5bdf7d432f" "6f0f0a217988afd0888552d784e955ab4936cbe0" "86028d2273599b0fcf5c0e41ae4fc1acf4c52396" "313f6780409f11fcb2fb458445d8d44fa8bc0dd7")
+CROS_WORKON_COMMIT=("e1294415254de755f86f2596c106a03bf739369c" "efacb3bf946f9453830120ab9b3a8e87b4444975" "a0f805a23b2c3f903064cac40f3233956517ff53" "55480e011485e6aae6fe50b181a729b464d10b85")
+CROS_WORKON_TREE=("362f67a9d9d9ad6318f954a0dc163f5bdf7d432f" "e9d4393b014798d88c89677d20315c16670b2e44" "8704b98045907839a7bc4a86a87dea7913cc9a61" "c1ddce5f3af5478257d97b15c8657ce26467122c")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -25,8 +25,8 @@ CROS_WORKON_DESTDIR=(
 	"${S}/platform/ap-daemons"
 )
 
-PLATFORM_SUBDIR="monlog"
-DESCRIPTION="Jetstream Monlog Uploader Daemon"
+PLATFORM_SUBDIR="ap-infra"
+DESCRIPTION="Jetstream infrastructure daemons and libs shared across products"
 
 inherit cros-workon platform user
 
@@ -52,21 +52,22 @@ DEPEND="
 src_unpack() {
 	local s="${S}"
 	platform_src_unpack
-	S="${s}/platform/ap/monlog"
+	S="${s}/platform/ap"
 }
 
 src_install() {
-	dosbin "${OUT}"/ap-monlog
-
-	insinto /etc/
-	doins -r "${S}"/etc/*
+	dosbin "${OUT}"/ap-api-server
+	dosbin "${OUT}"/ap-attestation-client
+	dosbin "${OUT}"/ap-diagnostics
 }
 
 src_test() {
-	platform_test "run" "${OUT}/ap-monlog_unittest"
+	platform_test "run" "${OUT}/ap-infra_unittests"
 }
 
 pkg_preinst() {
-	enewuser ap-monlog
-	enewgroup ap-monlog
+	enewuser ap-api-server
+	enewuser ap-diagnostics
+	enewgroup ap-api-server
+	enewgroup ap-diagnostics
 }
