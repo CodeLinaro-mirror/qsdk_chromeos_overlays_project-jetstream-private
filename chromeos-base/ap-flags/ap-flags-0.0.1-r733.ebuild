@@ -1,0 +1,65 @@
+# Copyright 2016 The Chromium OS Authors. All rights reserved.
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=5
+
+CROS_WORKON_COMMIT=("364d2e91ed22e891bcfeb0a92ba257ff2865d811" "5b82ca73358b3fa90a330a8eee63c148e3d4da25" "aa4ced630fbdbc15b47a3336ec6a697f161461df" "3acd00062ab18ebc2674bc7b430244b781ccd474")
+CROS_WORKON_TREE=("7f34ac4cc608baa0769a472fc86888adb5188cb9" "ffb1539ead69861314bddba2a1140683c72b70ee" "a5f38ca2da2757a2ed182c78bd4b7dcfe926e3fd" "b6bfc2cd422985364927bdff891d4ec2f388e913")
+CROS_WORKON_INCREMENTAL_BUILD=1
+CROS_WORKON_LOCALNAME=(
+	"platform2"
+	"platform/ap"
+	"platform/ap/wireless"
+	"platform/ap-daemons"
+)
+CROS_WORKON_PROJECT=(
+	"chromiumos/platform2"
+	"chromeos/ap"
+	"chromeos/ap/wireless"
+	"chromeos/ap-daemons"
+)
+CROS_WORKON_DESTDIR=(
+	"${S}/platform2"
+	"${S}/platform/ap"
+	"${S}/platform/ap/wireless"
+	"${S}/platform/ap-daemons"
+)
+
+PLATFORM_SUBDIR="flags"
+DESCRIPTION="Jetstream Runtime Flags daemon"
+
+inherit cros-workon platform user
+
+LICENSE="BSD-Google"
+SLOT="0"
+KEYWORDS="*"
+IUSE="test"
+
+RDEPEND="
+	chromeos-base/buffet
+	chromeos-base/libbrillo
+	chromeos-base/libchrome
+	chromeos-base/shill
+	"
+
+DEPEND="
+	${RDEPEND}
+	"
+
+src_unpack() {
+	local s="${S}"
+	platform_src_unpack
+	S="${s}/platform/ap/flags"
+}
+
+src_install() {
+	insinto /etc/
+	doins -r "${S}"/etc/*
+
+	dosbin ${OUT}/ap-flags
+}
+
+pkg_preinst() {
+	enewuser ap-flags
+	enewgroup ap-flags
+}
