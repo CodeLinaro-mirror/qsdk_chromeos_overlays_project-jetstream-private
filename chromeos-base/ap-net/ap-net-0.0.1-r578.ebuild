@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("2988f535b6db1534fe5464b72348fbf6a20a9b0b" "5c1ad925bfca04e5077be85442a2b39b86885b5b")
-CROS_WORKON_TREE=("40ab53d9ef551bb17395c842c3f0ab6a3202b178" "05d64b8da7cb0162d71fe2f79b1621bd661aeaf2")
+CROS_WORKON_COMMIT=("3c0a202e95c7293d7124db48b7c1529b23390bfc" "a96d792a0270d0cd2281d27808069088502fdf01")
+CROS_WORKON_TREE=("f1bf40dc7afdc74d5eace1e0933f2cc56dcab0af" "315b213b7a88a5b0240c5f3f86f236408faebedc")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -51,7 +51,7 @@ src_install() {
 	insinto /etc/
 	doins -r "${S}"/etc/*
 
-	generate_upstart_conditions "${D}/etc/init/*"
+	generate_upstart_conditions "${D}/etc/init/"*
 	dosbin "${OUT}"/ap-net-monitor
 }
 

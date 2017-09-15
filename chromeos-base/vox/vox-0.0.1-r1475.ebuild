@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("2988f535b6db1534fe5464b72348fbf6a20a9b0b" "ee1e8d1c9fdf222385d43d992f6191a1047587d3" "7133bc0fd52e4e0aae900e4f3d1d3f23696acf93")
-CROS_WORKON_TREE=("40ab53d9ef551bb17395c842c3f0ab6a3202b178" "bdd09382a6e8876dbc4d77fb223844ee462d7e0d" "7b7a388825c6f9c04dcf030dff2b9e3fb403510f")
+CROS_WORKON_COMMIT=("3c0a202e95c7293d7124db48b7c1529b23390bfc" "60a02b3e2cfac91b8f9e8b7f03e53dd774a683ae" "7133bc0fd52e4e0aae900e4f3d1d3f23696acf93")
+CROS_WORKON_TREE=("f1bf40dc7afdc74d5eace1e0933f2cc56dcab0af" "2934fc8c6208cd885bc4660b797ea002fd079efc" "7b7a388825c6f9c04dcf030dff2b9e3fb403510f")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -70,7 +70,7 @@ src_install() {
 	insinto /etc/
 	doins -r "${S}"/etc/*
 
-	generate_upstart_conditions "${D}/etc/init/*"
+	generate_upstart_conditions "${D}/etc/init/"*
 
 	dobin ${OUT}/vox-api-server
 	dobin ${OUT}/vox-recognizer
