@@ -26,7 +26,7 @@ CROS_WORKON_DESTDIR=(
 PLATFORM_SUBDIR="ap-infra"
 DESCRIPTION="Jetstream infrastructure daemons and libs shared across products"
 
-inherit cros-workon platform user
+inherit cros-workon platform user generate-upstart-conditions
 
 LICENSE="BSD-Google"
 SLOT="0"
