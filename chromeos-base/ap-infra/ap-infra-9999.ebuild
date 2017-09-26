@@ -40,6 +40,7 @@ RDEPEND="
 	chromeos-base/shill
 	dev-cpp/gflags
 	dev-libs/protobuf
+	!chromeos-base/ap-monlog
 	"
 
 DEPEND="
@@ -57,6 +58,7 @@ src_install() {
 	dosbin "${OUT}"/ap-api-server
 	dosbin "${OUT}"/ap-attestation-client
 	dosbin "${OUT}"/ap-diagnostics
+	dosbin "${OUT}"/ap-monlog
 	dosbin "${OUT}"/ap-pipe-reader
 
 	insinto /etc/
@@ -75,8 +77,10 @@ src_test() {
 pkg_preinst() {
 	enewuser ap-api-server
 	enewuser ap-diagnostics
+	enewuser ap-monlog
 	enewuser ap-pipe-reader
 	enewgroup ap-api-server
 	enewgroup ap-diagnostics
+	enewgroup ap-monlog
 	enewgroup ap-pipe-reader
 }
