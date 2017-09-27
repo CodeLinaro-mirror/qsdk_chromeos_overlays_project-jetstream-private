@@ -62,6 +62,9 @@ src_install() {
 	insinto /etc/
 	doins -r "${S}"/etc/*
 
+	insinto /etc/ap/
+	doins -r "${OUT}"/job_triggers
+
 	generate_upstart_conditions "${D}/etc/init/"*
 }
 
