@@ -1,3 +1,2 @@
-net-dns/dnsmasq::chromiumos
 net-misc/dhcpcd::chromiumos
 net-wireless/wpa_supplicant::chromiumos
