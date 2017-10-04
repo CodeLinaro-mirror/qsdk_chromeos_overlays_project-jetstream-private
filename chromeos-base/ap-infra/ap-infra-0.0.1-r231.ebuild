@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("a0cbb19dfc35d23ceda49290195de06e765f0e65" "1db7b2522b1d2d785e40a04996ec269003046e5c" "71cde4b0d27ad076aee9e237f969de072dc05c2f" "1f027fd1a941e9d651cf3bf0cd72ba3da67a3c8b")
-CROS_WORKON_TREE=("fb074ee22261819c95fb531041ba3ddf6292c1f0" "0faabdcffebe1b771cde35040906ac51f7507ccb" "e5dcb0625986ae411ab5d8cc40b9c87e9b2ffdb9" "5053c04fdab702f2c0cb9b41b17facd4b7db7cbf")
+CROS_WORKON_COMMIT=("a0cbb19dfc35d23ceda49290195de06e765f0e65" "96d4a053cea760cd99d7d9d3b4d6a6a83d0409f5" "71cde4b0d27ad076aee9e237f969de072dc05c2f" "1dc7abcf4477737ad763a85c710c5d5318a710d8")
+CROS_WORKON_TREE=("fb074ee22261819c95fb531041ba3ddf6292c1f0" "588f96aab842fd82549af55331a8072b025c4b5f" "e5dcb0625986ae411ab5d8cc40b9c87e9b2ffdb9" "e7f67e9d81d47a8f6046794736b8bfa3ffa239a2")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -42,6 +42,7 @@ RDEPEND="
 	chromeos-base/shill
 	dev-cpp/gflags
 	dev-libs/protobuf
+	!chromeos-base/ap-monlog
 	"
 
 DEPEND="
@@ -59,6 +60,7 @@ src_install() {
 	dosbin "${OUT}"/ap-api-server
 	dosbin "${OUT}"/ap-attestation-client
 	dosbin "${OUT}"/ap-diagnostics
+	dosbin "${OUT}"/ap-monlog
 	dosbin "${OUT}"/ap-pipe-reader
 
 	insinto /etc/
@@ -77,8 +79,10 @@ src_test() {
 pkg_preinst() {
 	enewuser ap-api-server
 	enewuser ap-diagnostics
+	enewuser ap-monlog
 	enewuser ap-pipe-reader
 	enewgroup ap-api-server
 	enewgroup ap-diagnostics
+	enewgroup ap-monlog
 	enewgroup ap-pipe-reader
 }
