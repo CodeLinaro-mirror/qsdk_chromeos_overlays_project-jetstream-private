@@ -65,7 +65,7 @@ src_install() {
 	dosbin "${OUT}"/ap-pipe-reader
 
 	insinto /etc/
-	doins -r "${S}"/etc/*
+	doins -r "${S}"/rootfs_overlay/cros/etc/*
 
 	insinto /etc/ap/
 	doins -r "${OUT}"/job_triggers

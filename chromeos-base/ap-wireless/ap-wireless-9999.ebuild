@@ -70,7 +70,7 @@ src_unpack() {
 
 src_install() {
 	insinto /etc/
-	doins -r "${S}"/etc/*
+	doins -r "${S}"/rootfs_overlay/cros/etc/*
 
 	generate_upstart_conditions "${D}/etc/init/"*
 
