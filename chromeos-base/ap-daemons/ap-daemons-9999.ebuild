@@ -134,6 +134,7 @@ src_install() {
 	dosbin "${OUT}"/shill-configure
 	dosbin "${OUT}"/speed-test
 	dosbin "${OUT}"/whisper
+	dosbin "${OUT}"/ap-health-monitor
 
 	insinto /etc/
 	doins -r "${S}"/rootfs_overlay/cros/etc/*
@@ -162,6 +163,7 @@ pkg_preinst() {
 	enewuser ap-pfd
 	enewuser ap-reflector
 	enewuser ap-rodizio
+	enewuser ap-health-monitor
 	enewuser ap-update-manager
 	enewuser ap-wifi-manager
 	enewuser ap-vorlon-client
@@ -178,6 +180,7 @@ pkg_preinst() {
 	enewgroup ap-pfd
 	enewgroup ap-reflector
 	enewgroup ap-rodizio
+	enewgroup ap-health-monitor
 	enewgroup ap-update-manager
 	enewgroup ap-wifi-manager
 	enewgroup ap-vorlon-client

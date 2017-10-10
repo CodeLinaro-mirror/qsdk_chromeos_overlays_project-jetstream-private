@@ -1,0 +1,6 @@
+user:ap-health-monitor
+uid:2011
+gid:2011
+gecos:ap-daemons
+home:/dev/null
+shell:/bin/false
