@@ -32,9 +32,9 @@ KEYWORDS="*"
 IUSE="test"
 
 RDEPEND="
-	chromeos-base/chromeos-minijail
 	chromeos-base/libbrillo
 	chromeos-base/metrics
+	chromeos-base/minijail
 	"
 
 DEPEND="

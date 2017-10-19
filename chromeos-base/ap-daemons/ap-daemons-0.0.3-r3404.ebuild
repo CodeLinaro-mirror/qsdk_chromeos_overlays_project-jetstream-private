@@ -52,9 +52,9 @@ IUSE="test"
 RDEPEND="
 	chromeos-base/attestation
 	chromeos-base/buffet
-	chromeos-base/chromeos-minijail
 	chromeos-base/cryptohome
 	chromeos-base/libbrillo
+	chromeos-base/minijail
 	chromeos-base/shill
 	chromeos-base/power_manager
 	chromeos-base/power_manager-client
