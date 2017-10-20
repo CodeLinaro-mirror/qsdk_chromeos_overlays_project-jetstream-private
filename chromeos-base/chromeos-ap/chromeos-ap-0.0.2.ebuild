@@ -26,6 +26,7 @@ RDEPEND="
 	dev-util/trace-cmd
 	net-dns/dnsmasq
 	net-firewall/ebtables
+	net-firewall/ipset
 	net-misc/bridge-utils
 	net-misc/minissdpd
 	net-misc/miniupnpd
