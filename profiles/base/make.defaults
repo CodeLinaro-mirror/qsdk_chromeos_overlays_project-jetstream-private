@@ -59,7 +59,6 @@ USE="${USE} -modules"
 USE="${USE}
   -tests_kernel_ConfigVerify
   -tests_platform_OSLimits
-  -tests_security_AccountsBaseline
   -tests_security_Firewall
   -tests_security_ProtocolFamilies
   -tests_security_RootfsStatefulSymlinks
