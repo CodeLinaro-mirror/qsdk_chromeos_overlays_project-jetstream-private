@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("aae4ab6ef8ff8cf231b9341b2795374bd778bfa5" "1c41f41ca7e7b10c16bcf88ce9c14856146a1e36" "f8b66d57911704136d476f4ab022b10e85215a53" "74d64eefcb95f61f2efd316b346c1f6b51207ac8")
-CROS_WORKON_TREE=("2dc5129dec304b598a5abf76d16ee49d74f82099" "893c01496db5d47addd18014acee536097bdb2fb" "cb9aac86493a4e79eb1a00f9f37a90c45527a5fa" "26131281505d944682cba5b49ed2b28d860f1049")
+CROS_WORKON_COMMIT=("aae4ab6ef8ff8cf231b9341b2795374bd778bfa5" "1c41f41ca7e7b10c16bcf88ce9c14856146a1e36" "f8b66d57911704136d476f4ab022b10e85215a53" "c42e907f96bc4494ad80a808351654ebb2215f03")
+CROS_WORKON_TREE=("2dc5129dec304b598a5abf76d16ee49d74f82099" "893c01496db5d47addd18014acee536097bdb2fb" "cb9aac86493a4e79eb1a00f9f37a90c45527a5fa" "e32c99a365b3335199df5335cb184f934907a23c")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -136,6 +136,7 @@ src_install() {
 	dosbin "${OUT}"/shill-configure
 	dosbin "${OUT}"/speed-test
 	dosbin "${OUT}"/whisper
+	dosbin "${OUT}"/ap-health-monitor
 
 	insinto /etc/
 	doins -r "${S}"/rootfs_overlay/cros/etc/*
@@ -164,6 +165,7 @@ pkg_preinst() {
 	enewuser ap-pfd
 	enewuser ap-reflector
 	enewuser ap-rodizio
+	enewuser ap-health-monitor
 	enewuser ap-update-manager
 	enewuser ap-wifi-manager
 	enewuser ap-vorlon-client
@@ -180,6 +182,7 @@ pkg_preinst() {
 	enewgroup ap-pfd
 	enewgroup ap-reflector
 	enewgroup ap-rodizio
+	enewgroup ap-health-monitor
 	enewgroup ap-update-manager
 	enewgroup ap-wifi-manager
 	enewgroup ap-vorlon-client
