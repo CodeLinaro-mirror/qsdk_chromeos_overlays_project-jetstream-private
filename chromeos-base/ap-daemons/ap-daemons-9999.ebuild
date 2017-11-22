@@ -136,6 +136,8 @@ src_install() {
 	dosbin "${OUT}"/speed-test
 	dosbin "${OUT}"/whisper
 	dosbin "${OUT}"/ap-health-monitor
+	dosbin "${S}"/rootfs_overlay/cros/etc/jetstream-cleanup-logs
+	dosbin "${S}"/rootfs_overlay/cros/etc/jetstream-update-stats
 
 	insinto /etc/
 	doins -r "${S}"/rootfs_overlay/cros/etc/*
