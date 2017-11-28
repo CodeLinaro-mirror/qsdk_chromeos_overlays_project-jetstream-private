@@ -39,6 +39,7 @@ RDEPEND="
 	chromeos-base/libchrome
 	chromeos-base/metrics
 	chromeos-base/shill
+	chromeos-base/webserver
 	dev-cpp/gflags
 	dev-libs/protobuf
 	!chromeos-base/ap-flags

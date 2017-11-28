@@ -45,6 +45,7 @@ IUSE="test"
 RDEPEND="
 	chromeos-base/libbrillo
 	chromeos-base/shill
+	chromeos-base/webserver
 	dev-cpp/gflags
 	sys-apps/dbus
 	"
