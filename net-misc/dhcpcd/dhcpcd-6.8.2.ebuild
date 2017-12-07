@@ -53,6 +53,7 @@ src_prepare()
 	epatch "${FILESDIR}"/patches/${P}-Send-more-DHCPv6-options-over-DBus-RPC.patch
 	epatch "${FILESDIR}"/patches/${P}-UPSTREAM-Mix-IA_NA-and-IA_PD-options.patch
 	epatch "${FILESDIR}"/patches/${P}-Fix-dhcpcd-crash.patch
+	epatch "${FILESDIR}"/patches/${P}-Add-vendorclassid-to-dhcpcd.conf.patch
 }
 
 src_configure()

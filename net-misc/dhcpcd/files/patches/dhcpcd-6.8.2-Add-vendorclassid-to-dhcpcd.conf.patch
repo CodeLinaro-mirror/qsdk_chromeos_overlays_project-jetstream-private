@@ -1,0 +1,23 @@
+From 7e211485b5415eca2ee7d85a15f9369c95c8c2e7 Mon Sep 17 00:00:00 2001
+From: Neelothpala Chaithanya <cneelothpala@google.com>
+Date: Thu, 7 Dec 2017 12:20:09 -0800
+Subject: [PATCH] Add vendorclassid to dhcpcd.conf
+
+---
+ dhcpcd.conf | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/dhcpcd.conf b/dhcpcd.conf
+index 833c5b6..5d0ad4e 100644
+--- a/dhcpcd.conf
++++ b/dhcpcd.conf
+@@ -50,3 +50,6 @@ require dhcp_server_identifier
+ 
+ # Disable IPv6 router solicitation
+ noipv6rs
++
++# Send Vendor Class Identifier to DHCP Server
++vendorclassid GoogleWifi
+-- 
+2.15.1.424.g9478a66081-goog
+
