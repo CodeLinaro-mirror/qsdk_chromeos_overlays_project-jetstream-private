@@ -55,9 +55,6 @@ USE="${USE} -transparent_hugepage"
 # For ipset
 USE="${USE} -modules"
 
-# Enable UPNP strict mode
-USE="${USE} strict_mode"
-
 # These bvt-inline tests fail, b/31243930
 USE="${USE}
   -tests_kernel_ConfigVerify

@@ -1,2 +1,3 @@
 net-dns/dnsmasq dbus
 sys-apps/busybox -pam
+net-misc/miniupnpd strict
