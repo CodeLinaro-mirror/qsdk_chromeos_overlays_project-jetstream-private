@@ -1,0 +1,6 @@
+user:ap-net-controller
+uid:2012
+gid:2012
+gecos:ap-daemons
+home:/dev/null
+shell:/bin/false

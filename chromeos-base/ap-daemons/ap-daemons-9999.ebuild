@@ -124,6 +124,7 @@ src_install() {
 	dosbin "${OUT}"/ap-ipv6-daemon
 	dosbin "${OUT}"/ap-light-control
 	dosbin "${OUT}"/ap-monitor
+	dosbin "${OUT}"/ap-net-controller
 	dosbin "${OUT}"/ap-reflector
 	dosbin "${OUT}"/ap-rodizio
 	dosbin "${OUT}"/ap-ui-server
@@ -161,6 +162,7 @@ pkg_preinst() {
 	enewuser ap-dns
 	enewuser ap-ipv6
 	enewuser ap-monitor
+	enewuser ap-net-controller
 	enewuser ap-pfd
 	enewuser ap-reflector
 	enewuser ap-rodizio
@@ -178,6 +180,7 @@ pkg_preinst() {
 	enewgroup ap-dns
 	enewgroup ap-ipv6
 	enewgroup ap-monitor
+	enewgroup ap-net-controller
 	enewgroup ap-pfd
 	enewgroup ap-reflector
 	enewgroup ap-rodizio
