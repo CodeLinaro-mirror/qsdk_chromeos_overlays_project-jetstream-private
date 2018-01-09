@@ -9,11 +9,10 @@ HOMEPAGE="http://dev.chromium.org/"
 LICENSE="BSD-Google"
 SLOT="0"
 KEYWORDS="*"
-IUSE="actions vox"
+IUSE="actions"
 
 RDEPEND="
 	app-shells/bash
 	chromeos-base/chromeos-ap
 	actions? ( chromeos-base/actions )
-	vox? ( chromeos-base/vox )
 "
