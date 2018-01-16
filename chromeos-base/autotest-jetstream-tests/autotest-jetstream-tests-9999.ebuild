@@ -66,6 +66,7 @@ SERVER_TESTS="
 	+tests_jetstream_EthernetStressPlug
 	+tests_jetstream_Groobe
 	+tests_jetstream_GroobeInteroperability
+	+tests_jetstream_GroupVoobe
 	+tests_jetstream_GuestConnectPrimaryConnect
 	+tests_jetstream_GuestNetworkAfterApReboot
 	+tests_jetstream_GuestNetworkDeviceBoost
@@ -91,6 +92,7 @@ SERVER_TESTS="
 	+tests_jetstream_RenameDevice
 	+tests_jetstream_SetSsidPsk
 	+tests_jetstream_SoftRebootStress
+	+tests_jetstream_Voobe
 	+tests_jetstream_WanClient
 	+tests_jetstream_WanSpeedtestViaCloud
 	+tests_jetstream_WanStaticIP
