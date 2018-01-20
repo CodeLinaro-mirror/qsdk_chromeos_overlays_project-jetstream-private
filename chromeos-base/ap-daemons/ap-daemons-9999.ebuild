@@ -52,6 +52,7 @@ RDEPEND="
 	chromeos-base/buffet
 	chromeos-base/cryptohome
 	chromeos-base/libbrillo
+	chromeos-base/libchrome
 	chromeos-base/minijail
 	chromeos-base/shill
 	chromeos-base/power_manager
