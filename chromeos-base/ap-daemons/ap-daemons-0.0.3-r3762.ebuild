@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("3c2976ce5ec350b0d5f0e7d5d06771980c36e42c" "6969e937a41785eb2e1c56c04e51d1952e7f3594" "99684b5c7a0e4e708b365f534fcb90132a058296" "b6cf413b0f6ea861960378b75e48e502c8f06e23")
-CROS_WORKON_TREE=("303a2c64fa1010ee559855ee859c74178ff1a0ef" "77b6baeafa8f88d0747ad15145923df5a9f87087" "e8405058d4270dd68e18c14da5a0f53567086e82" "1beb0a75e679994d93bb17ea20e8d1faf933aba8")
+CROS_WORKON_COMMIT=("3cc3ad612a50a432e32dc0c043444873763c6c7b" "6969e937a41785eb2e1c56c04e51d1952e7f3594" "99684b5c7a0e4e708b365f534fcb90132a058296" "148bd6a99defb801b6ee3594b5de3dc0d0d15b5a")
+CROS_WORKON_TREE=("dab18def770df77a5e612f422bfb9adb9087a4b4" "77b6baeafa8f88d0747ad15145923df5a9f87087" "e8405058d4270dd68e18c14da5a0f53567086e82" "563b409e7725dc141067ce2b230e177ac6fe7ba6")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -138,6 +138,8 @@ src_install() {
 	dosbin "${OUT}"/speed-test
 	dosbin "${OUT}"/whisper
 	dosbin "${OUT}"/ap-health-monitor
+	dosbin "${S}"/rootfs_overlay/cros/etc/jetstream-cleanup-logs
+	dosbin "${S}"/rootfs_overlay/cros/etc/jetstream-update-stats
 
 	insinto /etc/
 	doins -r "${S}"/rootfs_overlay/cros/etc/*
