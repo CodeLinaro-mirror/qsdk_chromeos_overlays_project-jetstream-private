@@ -34,6 +34,7 @@ KEYWORDS="~*"
 IUSE="test"
 
 RDEPEND="
+	chromeos-base/attestation
 	chromeos-base/buffet
 	chromeos-base/libbrillo
 	chromeos-base/libchrome
