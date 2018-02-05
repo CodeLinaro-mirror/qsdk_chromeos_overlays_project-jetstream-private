@@ -63,6 +63,7 @@ src_install() {
 	dosbin "${OUT}"/ap-attestation-client
 	dosbin "${OUT}"/ap-diagnostics
 	dosbin "${OUT}"/ap-flags
+	dosbin "${OUT}"/ap-hal
 	dosbin "${OUT}"/ap-monlog
 	dosbin "${OUT}"/ap-pipe-reader
 
@@ -83,11 +84,13 @@ pkg_preinst() {
 	enewuser ap-api-server
 	enewuser ap-diagnostics
 	enewuser ap-flags
+	enewuser ap-hal
 	enewuser ap-monlog
 	enewuser ap-pipe-reader
 	enewgroup ap-api-server
 	enewgroup ap-diagnostics
 	enewgroup ap-flags
+	enewgroup ap-hal
 	enewgroup ap-monlog
 	enewgroup ap-pipe-reader
 }
