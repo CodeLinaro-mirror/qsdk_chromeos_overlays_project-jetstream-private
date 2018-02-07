@@ -90,6 +90,7 @@ DEPEND="
 	chromeos-base/ap-common-go
 	dev-cpp/gtest
 	dev-go/dbus
+	dev-go/glog
 	dev-go/net
 	dev-go/protobuf
 	"
