@@ -91,7 +91,7 @@ src_compile() {
 
 	# go_proto_files must contain all proto definitions needed by Go binaries,
 	# relative to the 'src' directory.
-	go_proto_files="../../ap/common/storage.proto ../../ap/common/runtime_state.proto"
+	go_proto_files="../../ap/common/storage.proto ../../ap/common/runtime_state.proto ../../ap-daemons/ipv6/ipv6.proto"
 	go_proto_package=chromeos/ap/proto
 
 	# replace newlines with ':' to concatenate paths.
