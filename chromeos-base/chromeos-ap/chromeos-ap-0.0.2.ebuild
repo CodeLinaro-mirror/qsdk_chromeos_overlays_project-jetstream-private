@@ -28,6 +28,7 @@ RDEPEND="
 	net-firewall/ebtables
 	net-firewall/ipset
 	net-misc/bridge-utils
+	net-misc/igmpproxy
 	net-misc/minissdpd
 	net-misc/miniupnpd
 	net-wireless/crda
