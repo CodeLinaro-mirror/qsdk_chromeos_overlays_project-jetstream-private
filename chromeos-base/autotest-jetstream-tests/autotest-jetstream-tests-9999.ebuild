@@ -2,11 +2,11 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-EAPI=4
+EAPI=5
 
 CROS_WORKON_PROJECT="chromeos/ap-daemons"
 CROS_WORKON_LOCALNAME="platform/ap-daemons"
-CROS_WORKON_SUBDIRS_TO_COPY="autotest"
+CROS_WORKON_SUBTREE="autotest"
 
 AUTOTEST_PATH="autotest"
 AUTOTEST_CLIENT_SITE_TESTS="autotest/client/site_tests"
