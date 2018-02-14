@@ -2,13 +2,13 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-EAPI=4
+EAPI=5
 
 CROS_WORKON_COMMIT="b5bad73a1af236236159a6cff086a91082a7bcc6"
-CROS_WORKON_TREE="2bfe8eb4fe9839fb7480676b3bf5e628ff2392fa"
+CROS_WORKON_TREE="7ea9e35c18a0bf508bebddcd574c45f905f259d1"
 CROS_WORKON_PROJECT="chromeos/ap-daemons"
 CROS_WORKON_LOCALNAME="platform/ap-daemons"
-CROS_WORKON_SUBDIRS_TO_COPY="autotest"
+CROS_WORKON_SUBTREE="autotest"
 
 AUTOTEST_PATH="autotest"
 AUTOTEST_CLIENT_SITE_TESTS="autotest/client/site_tests"
