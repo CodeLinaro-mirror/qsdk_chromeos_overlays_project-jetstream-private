@@ -22,6 +22,13 @@ CROS_WORKON_DESTDIR=(
 	"${S}/platform/ap/wireless"
 	"${S}/platform/ap-daemons"
 )
+# TODO(crbug.com/809389): Avoid directly including headers from other packages.
+CROS_WORKON_SUBTREE=(
+	"common-mk buffet"
+	""
+	""
+	""
+)
 
 PLATFORM_SUBDIR="wireless"
 

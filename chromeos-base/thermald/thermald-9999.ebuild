@@ -17,6 +17,10 @@ CROS_WORKON_DESTDIR=(
 	"${S}/platform2"
 	"${S}/platform/thermald"
 )
+CROS_WORKON_SUBTREE=(
+	"common-mk"
+	""
+)
 
 PLATFORM_SUBDIR="thermald"
 
