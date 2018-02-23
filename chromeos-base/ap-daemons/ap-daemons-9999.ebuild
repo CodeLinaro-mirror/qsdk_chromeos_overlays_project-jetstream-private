@@ -92,6 +92,7 @@ DEPEND="
 	dev-cpp/gtest
 	dev-go/dbus
 	dev-go/glog
+	dev-go/grpc
 	dev-go/net
 	dev-go/protobuf
 	"
