@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("b7bd48b3050324eb1aef7937d1aafca9c5a46ddf" "5bdbf38b1e67fbeb53b824b781f0325a65fe4e97" "3544383ea95213234b136dd3347cc486f41c607c" "bf232bb53628efc4951ece63cc57b7fbbba1cbba")
-CROS_WORKON_TREE=("7c0bc7db872ba65311c17ff2a4385b69058e2c0f" "63dc21461d6e95b6ea71231a0455c1dafd024761" "3776ad19983b92eb746ba0d2b2b3d9ad353fc5dc" "96531d5c0ed180a1f251fe282c2b9d55dd3a2382")
+CROS_WORKON_COMMIT=("e1611f690582d74044373ee124b290151a974080" "c99731a0e06db1ea79ad82e9ce8affa8f2bb77c5" "3544383ea95213234b136dd3347cc486f41c607c" "c4816a3f30948483417b68e5625113876b994a04")
+CROS_WORKON_TREE=("185b81974203e1532534974e3f179f8acec97342" "42c91084d345d4d09134ecd589b6fd1fd5c95ba0" "3776ad19983b92eb746ba0d2b2b3d9ad353fc5dc" "bc564d4416187f7471a5c2d95ff464fb3b9f61f8")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -126,6 +126,7 @@ src_install() {
 	dosbin "${OUT}"/ap-ipv6-daemon
 	dosbin "${OUT}"/ap-light-control
 	dosbin "${OUT}"/ap-monitor
+	dosbin "${OUT}"/ap-net-controller
 	dosbin "${OUT}"/ap-reflector
 	dosbin "${OUT}"/ap-rodizio
 	dosbin "${OUT}"/ap-ui-server
@@ -163,6 +164,7 @@ pkg_preinst() {
 	enewuser ap-dns
 	enewuser ap-ipv6
 	enewuser ap-monitor
+	enewuser ap-net-controller
 	enewuser ap-pfd
 	enewuser ap-reflector
 	enewuser ap-rodizio
@@ -180,6 +182,7 @@ pkg_preinst() {
 	enewgroup ap-dns
 	enewgroup ap-ipv6
 	enewgroup ap-monitor
+	enewgroup ap-net-controller
 	enewgroup ap-pfd
 	enewgroup ap-reflector
 	enewgroup ap-rodizio
