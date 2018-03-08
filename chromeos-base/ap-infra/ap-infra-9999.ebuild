@@ -73,6 +73,7 @@ src_install() {
 	dosbin "${OUT}"/ap-hal
 	dosbin "${OUT}"/ap-monlog
 	dosbin "${OUT}"/ap-pipe-reader
+	dosbin "${OUT}"/hal-client
 
 	insinto /etc/
 	doins -r "${S}"/rootfs_overlay/cros/etc/*
