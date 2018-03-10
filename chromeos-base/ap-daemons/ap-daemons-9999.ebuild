@@ -100,7 +100,13 @@ src_compile() {
 
 	# go_proto_files must contain all proto definitions needed by Go binaries,
 	# relative to the 'src' directory.
-	go_proto_files="../../ap/common/storage.proto ../../ap/common/runtime_state.proto ../../ap-daemons/ipv6/ipv6.proto"
+	# Due to http://b/76122182 ap/common/linebacker MUST come before
+	# ap/common in proto_paths
+	go_proto_files="../../ap/common/linebacker/content_labeling.proto \
+	../../ap/common/linebacker/entitlements.proto \
+	../../ap/common/storage.proto \
+	../../ap/common/runtime_state.proto \
+	../../ap-daemons/ipv6/ipv6.proto"
 	go_proto_package=chromeos/ap/proto
 
 	# replace newlines with ':' to concatenate paths.
