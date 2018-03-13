@@ -1,3 +1,4 @@
 net-dns/dnsmasq dbus
 sys-apps/busybox -pam
 net-misc/miniupnpd strict igdv2
+net-proxy/squid caps -ssl
