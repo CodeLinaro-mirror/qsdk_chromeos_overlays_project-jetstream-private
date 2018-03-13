@@ -139,6 +139,7 @@ src_install() {
 	dosbin "${OUT}"/ap-get-setup-setting
 	dosbin "${OUT}"/ap-ipv6-daemon
 	dosbin "${OUT}"/ap-light-control
+	dosbin "${OUT}"/ap-log-configure
 	dosbin "${OUT}"/ap-monitor
 	dosbin "${OUT}"/ap-net-controller
 	dosbin "${OUT}"/ap-reflector
