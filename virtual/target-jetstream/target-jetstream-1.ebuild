@@ -15,4 +15,5 @@ RDEPEND="
 	app-shells/bash
 	chromeos-base/chromeos-ap
 	actions? ( chromeos-base/actions )
+	net-proxy/squid
 "
