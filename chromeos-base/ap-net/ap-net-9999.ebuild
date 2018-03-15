@@ -7,24 +7,32 @@ CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
 	"platform/ap"
+	"platform/ap/wireless"
+	"platform/ap-daemons"
 )
 CROS_WORKON_PROJECT=(
 	"chromiumos/platform2"
 	"chromeos/ap"
+	"chromeos/ap/wireless"
+	"chromeos/ap-daemons"
 )
 CROS_WORKON_DESTDIR=(
 	"${S}/platform2"
 	"${S}/platform/ap"
+	"${S}/platform/ap/wireless"
+	"${S}/platform/ap-daemons"
 )
 CROS_WORKON_SUBTREE=(
-	"common-mk"
+	"common-mk buffet"
+	""
+	""
 	""
 )
 
 PLATFORM_SUBDIR="net"
 DESCRIPTION="Jetstream Networking related daemons"
 
-inherit cros-workon platform
+inherit cros-workon generate-upstart-conditions platform user
 
 LICENSE="BSD-Google"
 SLOT="0"
@@ -61,7 +69,7 @@ src_test() {
 	platform_test "run" "${OUT}/ap-net_unittest"
 }
 
-pkt_preinst() {
+pkg_preinst() {
 	enewuser ap-net-monitor
 	enewgroup ap-net-monitor
 }
