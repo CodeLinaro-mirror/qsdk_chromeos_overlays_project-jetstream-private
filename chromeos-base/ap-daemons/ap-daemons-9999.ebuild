@@ -104,6 +104,7 @@ src_compile() {
 	# ap/common in proto_paths
 	go_proto_files="../../ap/common/linebacker/content_labeling.proto \
 	../../ap/common/linebacker/entitlements.proto \
+	../../ap/common/ap_dns.proto \
 	../../ap/common/storage.proto \
 	../../ap/common/runtime_state.proto \
 	../../ap-daemons/ipv6/ipv6.proto"
