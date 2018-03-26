@@ -1,0 +1,27 @@
+From f051826003fb376ff416742f78bf4fac0d4f593e Mon Sep 17 00:00:00 2001
+From: Neelothpala Chaithanya
+ <c.neelothpala@globaledgesoftware.corp-partner.google.com>
+Date: Mon, 26 Mar 2018 17:13:51 +0530
+Subject: [PATCH] Enable arp checking in dhcpcd.conf
+
+---
+ dhcpcd.conf | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/dhcpcd.conf b/dhcpcd.conf
+index 5d0ad4e..40dd54c 100644
+--- a/dhcpcd.conf
++++ b/dhcpcd.conf
+@@ -1,9 +1,6 @@
+ # A sample configuration for dhcpcd.
+ # See dhcpcd.conf(5) for details.
+
+-# Disabling ARP checking
+-noarp
+-
+ # Disabling link state monitoring
+ nolink
+
+--
+1.9.1
+

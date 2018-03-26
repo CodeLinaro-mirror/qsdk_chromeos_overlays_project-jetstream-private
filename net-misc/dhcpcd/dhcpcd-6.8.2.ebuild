@@ -54,6 +54,7 @@ src_prepare()
 	epatch "${FILESDIR}"/patches/${P}-UPSTREAM-Mix-IA_NA-and-IA_PD-options.patch
 	epatch "${FILESDIR}"/patches/${P}-Fix-dhcpcd-crash.patch
 	epatch "${FILESDIR}"/patches/${P}-Add-vendorclassid-to-dhcpcd.conf.patch
+	epatch "${FILESDIR}"/patches/${P}-Enable-arp-checking.patch
 }
 
 src_configure()
