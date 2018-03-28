@@ -1,3 +1,3 @@
 group:wpa_supplicant
 gid:1114
-users:wpa_supplicant,ap-wifi-manager,ap-wifi-diagnostics
+users:wpa_supplicant,ap-wifi-manager,ap-wifi-diagnostics,ap-hal
