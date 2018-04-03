@@ -1,0 +1,6 @@
+user:ap-lb-update-manager
+uid:2013
+gid:2013
+gecos:ap-daemons
+home:/dev/null
+shell:/bin/false
