@@ -88,7 +88,6 @@ RDEPEND="
 DEPEND="
 	${RDEPEND}
 	chromeos-base/ap-common-go
-	chromeos-base/ap-infra
 	dev-cpp/gtest
 	dev-go/dbus
 	dev-go/glog

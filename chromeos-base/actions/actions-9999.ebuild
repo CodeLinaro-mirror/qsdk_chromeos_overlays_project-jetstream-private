@@ -55,7 +55,6 @@ RDEPEND="
 
 DEPEND="
 	${RDEPEND}
-	chromeos-base/ap-infra
 	dev-cpp/gtest
 	"
 
