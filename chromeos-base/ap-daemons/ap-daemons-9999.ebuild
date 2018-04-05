@@ -139,6 +139,7 @@ src_install() {
 	dosbin "${OUT}"/ap-controller
 	dosbin "${OUT}"/ap-get-setup-setting
 	dosbin "${OUT}"/ap-ipv6-daemon
+	dosbin "${OUT}"/ap-lb-ip-filter
 	dosbin "${OUT}"/ap-light-control
 	dosbin "${OUT}"/ap-log-configure
 	dosbin "${OUT}"/ap-monitor
@@ -179,6 +180,7 @@ pkg_preinst() {
 	enewuser ap-controller
 	enewuser ap-dns
 	enewuser ap-ipv6
+	enewuser ap-lb-ip-filter
 	enewuser ap-monitor
 	enewuser ap-net-controller
 	enewuser ap-pfd
@@ -197,6 +199,7 @@ pkg_preinst() {
 	enewgroup ap-controller
 	enewgroup ap-dns
 	enewgroup ap-ipv6
+	enewgroup ap-lb-ip-filter
 	enewgroup ap-monitor
 	enewgroup ap-net-controller
 	enewgroup ap-pfd
