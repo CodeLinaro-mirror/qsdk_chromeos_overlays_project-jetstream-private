@@ -1,2 +1,3 @@
 net-misc/dhcpcd::chromiumos
+net-wireless/hostapd::chromiumos
 net-wireless/wpa_supplicant::chromiumos
