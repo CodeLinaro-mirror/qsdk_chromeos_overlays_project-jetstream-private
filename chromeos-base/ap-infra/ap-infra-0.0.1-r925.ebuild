@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("3ee9fb9d13fc5a350291c72eac8bbb9ac51d210d" "8cd7ce7767caf1e89c90720939a2461837ba6fd0" "23bff100c99f95e0c2b36ea156f57fd3e664ba78" "7f5b571f093ee4008b79718c091c49db833e7b29")
-CROS_WORKON_TREE=("94a1336ddfc584b23df58564be093463f801d558" "cd5bf78687fb78ba3e7b3c591c8832645b9c387c" "a03eac927ea2d5dcd154c90f64b9c1e7e13daf1e" "651e9ae00a48dbf4ab3306a825354c42ea02f6c5" "ae7ee164091ce1ea209b3e5c9b8a36a826afe77c")
+CROS_WORKON_COMMIT=("6f70960f22f19ee326da9dfff3a362652ee7d118" "bb69fb61347d954d2c7ca26d657cbccfb7f4753b" "23bff100c99f95e0c2b36ea156f57fd3e664ba78" "0fceb3a012792edcec4a1667a7ec9f8a5b4d3bd6")
+CROS_WORKON_TREE=("94a1336ddfc584b23df58564be093463f801d558" "cd5bf78687fb78ba3e7b3c591c8832645b9c387c" "d9d7aec4154bb4f2f3016e74309bd323bf6f9b9e" "651e9ae00a48dbf4ab3306a825354c42ea02f6c5" "4c4a4da4fccc28ac6aab067397df86ec3ef497aa")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -75,6 +75,7 @@ src_install() {
 	dosbin "${OUT}"/ap-hal
 	dosbin "${OUT}"/ap-monlog
 	dosbin "${OUT}"/ap-pipe-reader
+	dosbin "${OUT}"/hal-client
 
 	insinto /etc/
 	doins -r "${S}"/rootfs_overlay/cros/etc/*
