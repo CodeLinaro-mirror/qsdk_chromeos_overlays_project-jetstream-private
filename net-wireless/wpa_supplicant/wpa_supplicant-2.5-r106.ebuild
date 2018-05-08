@@ -3,8 +3,8 @@
 # $Id$
 
 EAPI=4
-CROS_WORKON_COMMIT="fcc138f6b2b1fb0eec219648c351e9691f9a20a0"
-CROS_WORKON_TREE="1e7f7ae2cf9186ab61a01405a0e36424f5e58604"
+CROS_WORKON_COMMIT="62c5042254391b8ce8777c2830a5e8644b627b18"
+CROS_WORKON_TREE="32c62c724f35e10115d36bdf35c9faeafd968e4f"
 CROS_WORKON_PROJECT="chromiumos/third_party/hostap"
 
 inherit cros-workon eutils toolchain-funcs qt4-r2 qmake-utils multilib systemd user
