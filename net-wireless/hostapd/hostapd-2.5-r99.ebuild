@@ -127,6 +127,7 @@ src_configure() {
 	echo "CONFIG_FST_TEST=y" >> ${CONFIG}
 	echo "CONFIG_ACS=y" >> ${CONFIG}
 	echo "CONFIG_P2P_MANAGER=y" >> ${CONFIG}
+	echo "CONFIG_STA_POLICY=y" >> ${CONFIG}
 
 	if use netlink; then
 		# Netlink support
