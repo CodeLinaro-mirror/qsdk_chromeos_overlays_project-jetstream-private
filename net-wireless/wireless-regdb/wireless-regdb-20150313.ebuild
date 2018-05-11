@@ -21,6 +21,8 @@ src_prepare() {
         epatch "${FILESDIR}/regdb-us-5ghz-unii1-30dbm.patch"
         epatch "${FILESDIR}/dfs-channel-disabled-us.patch"
         epatch "${FILESDIR}/dfs-channel-disabled-international.patch"
+        epatch "${FILESDIR}/regdb-10mins-cac-for-etsi-domain.patch"
+	epatch "${FILESDIR}/dbparse-db2bin-change-for-10min-cac.patch"
 }
 
 src_compile() {
