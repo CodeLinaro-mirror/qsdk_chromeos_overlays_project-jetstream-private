@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT="74fe4fc0f9ee856ede04214e9cd8b2d0ecaa51af"
-CROS_WORKON_TREE="29b1dbd3862e2ee92cfb8bc63c415a11c181a9b7"
+CROS_WORKON_COMMIT="39b110c44e405ec8acac9e0d05cef50fd1ebab6d"
+CROS_WORKON_TREE="212cad5bfed160fb6aa5125977bb514fc7d9eea4"
 DESCRIPTION="Go support libraries for Jetstream"
 
 LICENSE="BSD-Google"
