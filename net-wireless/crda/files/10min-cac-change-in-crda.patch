@@ -1,0 +1,75 @@
+Fetched by Maharaja Kennadyrajan
+
+diff --git a/regdb.h b/regdb.h
+index 3ffb781..dc6d2f5 100644
+--- a/regdb.h
++++ b/regdb.h
+@@ -107,6 +107,7 @@ struct regdb_file_reg_rule {
+ 	uint32_t	power_rule_ptr; /* pointer to a struct regdb_file_power_rule */
+ 	/* rule flags using enum reg_rule_flags */
+ 	uint32_t flags;
++	uint32_t dfs_cac_ms;
+ };
+ 
+ struct regdb_file_reg_rules_collection {
+@@ -126,7 +127,6 @@ struct regdb_file_reg_country {
+ 	uint32_t	reg_collection_ptr;
+ };
+ 
+-
+ /*
+  * Verify that no unexpected padding is added to structures
+  * for some reason.
+@@ -143,7 +143,7 @@ static inline void check_db_binary_structs(void)
+ 	CHECK_STRUCT(regdb_file_header, 20);
+ 	CHECK_STRUCT(regdb_file_freq_range, 12);
+ 	CHECK_STRUCT(regdb_file_power_rule, 8);
+-	CHECK_STRUCT(regdb_file_reg_rule, 12);
++	CHECK_STRUCT(regdb_file_reg_rule, 16);
+ 	CHECK_STRUCT(regdb_file_reg_rules_collection, 4);
+ 	CHECK_STRUCT(regdb_file_reg_country, 8);
+ }
+diff --git a/reglib.c b/reglib.c
+index e00e9b8..355ebb7 100644
+--- a/reglib.c
++++ b/reglib.c
+@@ -315,6 +315,8 @@ static void reg_rule2rd(uint8_t *db, size_t dblen,
+ 	rd_power_rule->max_eirp = ntohl(power->max_eirp);
+ 
+ 	rd_reg_rule->flags = ntohl(rule->flags);
++	if (rule->dfs_cac_ms)
++		rd_reg_rule->dfs_cac_ms = ntohl(rule->dfs_cac_ms);
+ 
+ 	if (rd_reg_rule->flags & RRF_NO_IR_ALL)
+ 		rd_reg_rule->flags |= RRF_NO_IR_ALL;
+@@ -483,6 +485,13 @@ static int reg_rules_union(const struct ieee80211_reg_rule *rule1,
+ 	power_rule->max_antenna_gain = reglib_max(power_rule1->max_antenna_gain,
+ 		power_rule2->max_antenna_gain);
+ 
++	if (rule1->dfs_cac_ms || rule2->dfs_cac_ms) {
++		if (rule1->dfs_cac_ms < rule2->dfs_cac_ms)
++			union_rule->dfs_cac_ms = rule2->dfs_cac_ms;
++		else
++			union_rule->dfs_cac_ms = rule1->dfs_cac_ms;
++	}
++
+ 	union_rule->flags = rule1->flags | rule2->flags;
+ 
+ 	if (!is_valid_reg_rule(union_rule))
+@@ -529,6 +538,13 @@ static int reg_rules_intersect(const struct ieee80211_reg_rule *rule1,
+ 	power_rule->max_antenna_gain = reglib_min(power_rule1->max_antenna_gain,
+ 		power_rule2->max_antenna_gain);
+ 
++	if (rule1->dfs_cac_ms || rule2->dfs_cac_ms) {
++		if (rule1->dfs_cac_ms < rule2->dfs_cac_ms)
++			intersected_rule->dfs_cac_ms = rule2->dfs_cac_ms;
++		else
++			intersected_rule->dfs_cac_ms = rule1->dfs_cac_ms;
++	}
++
+ 	intersected_rule->flags = rule1->flags | rule2->flags;
+ 
+ 	if (!is_valid_reg_rule(intersected_rule))
+-- 
+1.9.1
+

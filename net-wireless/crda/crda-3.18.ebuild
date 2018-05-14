@@ -22,6 +22,7 @@ DEPEND="${RDEPEND}
 
 src_prepare() {
 	epatch "${FILESDIR}"/crda-makefile-clang.patch
+	epatch "${FILESDIR}"/10min-cac-change-in-crda.patch
 	##Make sure we install the rules where udev rules go...
 	sed -i -e "/^UDEV_RULE_DIR/s:lib:$(get_libdir):" "${S}"/Makefile || \
 	    die "Makefile sed failed"
