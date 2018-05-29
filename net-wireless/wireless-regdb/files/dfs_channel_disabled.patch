@@ -1,6 +1,6 @@
 Patched by Yixiang Li
 
-To disable DFS channels on US now.
+To disable DFS channels now. Will enable these channels later.
 
 --- a/db.txt
 +++ b/db.txt
