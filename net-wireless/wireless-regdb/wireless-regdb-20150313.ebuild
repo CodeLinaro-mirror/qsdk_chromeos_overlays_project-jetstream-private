@@ -19,7 +19,6 @@ S="${WORKDIR}/${MY_P}"
 
 src_prepare() {
         epatch "${FILESDIR}/regdb-us-5ghz-unii1-30dbm.patch"
-        epatch "${FILESDIR}/dfs_channel_disabled.patch"
         epatch "${FILESDIR}/regdb-10mins-cac-for-etsi-domain.patch"
 	epatch "${FILESDIR}/dbparse-db2bin-change-for-10min-cac.patch"
 }
