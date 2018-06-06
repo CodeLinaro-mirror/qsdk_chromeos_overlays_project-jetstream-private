@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("a617bfc5904a43de9d4ef169696e00539c76ce2e" "e09bc2ab781beff4433ae2cc6e913a24e555c118" "13cce57bf11e4fab4317bd70dd68366ee704bfae" "9ff71948f24b91db28edaf89e42277d5f16f2a18")
-CROS_WORKON_TREE=("ce18fba0c0aae39b3917fd9511c2a282b7fb703b" "c47ce17035d4c2a68c232d10aaa4bd0e6456e2e9" "6369fc55b3efc41772ac4d6dc2b8f190663859f7" "e7d305e23fe1bdb2a5c822a926c2639d3361e3ec" "7bcd44c93ee45b88ad118f313f8f6c809552bbfd")
+CROS_WORKON_COMMIT=("4c4c7f87fb734a9ec1fd2a1e3bc9c167c2844d3a" "a9961298566824b8d20856325edc5f6b3b68d74e" "924aa1e6987e60b8fef0598cf510171f16d3b6e2" "71664847c9ffd3c9829580c34220a9d910dd7626")
+CROS_WORKON_TREE=("6dd24c3358b82474c558c65a0d6e0d3f3d9193c4" "c47ce17035d4c2a68c232d10aaa4bd0e6456e2e9" "fb5446ad7dcdc20e7565bb255ad8621cdc02c8bb" "8fd9ccf3eaa9140b68c6bdd284589890bb86b947" "981898e6d2b6aa8985c9a64ddce93c00ef64b6ba")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -111,6 +111,9 @@ src_compile() {
 	../../ap/common/ap_dns.proto \
 	../../ap/common/storage.proto \
 	../../ap/common/runtime_state.proto \
+	../../ap/common/storage/datapol/annotations/proto/semantic_annotations.proto \
+	../../ap/common/storage/datapol/annotations/proto/st_annotations_example.proto \
+	../../ap/common/storage/datapol/annotations/proto/retention_annotations.proto \
 	../../ap-daemons/ipv6/ipv6.proto"
 	go_proto_package=chromeos/ap/proto
 
@@ -120,7 +123,7 @@ src_compile() {
 	pushd "${S}/src"
 
 	mkdir "./${go_proto_package}"
-	protoc --go_out=import_path="${go_proto_package}:./${go_proto_package}" --proto_path="${proto_paths}" ${go_proto_files}
+	protoc --go_out=import_path="${go_proto_package}:./${go_proto_package}" --proto_path="${proto_paths}" --proto_path="../../ap/common" ${go_proto_files}
 	protoc --go_out="./" \
 			"chromeos/ap/ap-group-monitor/internal/broadcast/packet/packet.proto"
 	popd

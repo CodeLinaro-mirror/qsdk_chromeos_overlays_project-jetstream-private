@@ -82,6 +82,7 @@ src_install() {
 
 	generate_upstart_conditions "${D}/etc/init/"*
 
+	dosbin "${OUT}"/ap-backhaul-manager
 	dosbin "${OUT}"/ap-group-manager
 	dosbin "${OUT}"/ap-group-monitor
 	dosbin "${OUT}"/ap-wireless-optimizer
@@ -99,10 +100,13 @@ src_test() {
 
 pkg_preinst() {
 	enewuser ap-group-manager
+	enewuser ap-backhaul-manager
 	enewuser ap-wireless-optimizer
 	enewuser ap-wifi-diagnostics
-	enewgroup ap-group-manager
 	enewuser ap-group-monitor
+
+	enewgroup ap-group-manager
+	enewgroup ap-backhaul-manager
 	enewgroup ap-wireless-optimizer
 	enewgroup ap-wifi-diagnostics
 	enewgroup ap-group-monitor

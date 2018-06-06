@@ -109,6 +109,9 @@ src_compile() {
 	../../ap/common/ap_dns.proto \
 	../../ap/common/storage.proto \
 	../../ap/common/runtime_state.proto \
+	../../ap/common/storage/datapol/annotations/proto/semantic_annotations.proto \
+	../../ap/common/storage/datapol/annotations/proto/st_annotations_example.proto \
+	../../ap/common/storage/datapol/annotations/proto/retention_annotations.proto \
 	../../ap-daemons/ipv6/ipv6.proto"
 	go_proto_package=chromeos/ap/proto
 
@@ -118,7 +121,7 @@ src_compile() {
 	pushd "${S}/src"
 
 	mkdir "./${go_proto_package}"
-	protoc --go_out=import_path="${go_proto_package}:./${go_proto_package}" --proto_path="${proto_paths}" ${go_proto_files}
+	protoc --go_out=import_path="${go_proto_package}:./${go_proto_package}" --proto_path="${proto_paths}" --proto_path="../../ap/common" ${go_proto_files}
 	protoc --go_out="./" \
 			"chromeos/ap/ap-group-monitor/internal/broadcast/packet/packet.proto"
 	popd
