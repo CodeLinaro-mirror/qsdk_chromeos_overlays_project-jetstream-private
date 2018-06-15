@@ -46,6 +46,8 @@ generate_upstart_conditions() {
 		echo "Updating $(basename "${filename}")"
 		settings=$(grep -o -e 'SETTING_[0-9A-Z_]*' "${filename}" | sort -u |
 			sed -e 's/$/_CHANGED=true/')
+		import_env=$(grep -o -e 'SETTING_[0-9A-Z_]*' "${filename}" | sort -u |
+			sed -e 's/^/import /' | sed -e 's/$/_CHANGED/')
 		start_condition=$(
 			echo "("
 			write_event_block "start" ${settings}
@@ -61,6 +63,7 @@ generate_upstart_conditions() {
 		# as I would expect.
 		start_condition="${start_condition//$'\n'/\\n}"
 		stop_condition="${stop_condition//$'\n'/\\n}"
+		import_env="${import_env//$'\n'/\\n}"
 
 		output_filename="${T}/generate-upstart"
 		awk -f - "${filename}" <<EOF >"${output_filename}" || die
@@ -70,6 +73,10 @@ generate_upstart_conditions() {
 			}
 			/^stop on.*AUTOMATIC.*$/ {
 				print gensub(/AUTOMATIC/, "${stop_condition}", 1);
+				next
+			}
+			/^import .*AUTOMATIC.*$/ {
+				print gensub(/import AUTOMATIC/, "${import_env}", 1);
 				next
 			}
 			{ print }
