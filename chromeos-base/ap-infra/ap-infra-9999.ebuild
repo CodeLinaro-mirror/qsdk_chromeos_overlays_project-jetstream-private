@@ -67,6 +67,7 @@ src_unpack() {
 
 src_install() {
 	dosbin "${OUT}"/ap-api-server
+	dosbin "${OUT}"/ap-csi
 	dosbin "${OUT}"/ap-attestation-client
 	dosbin "${OUT}"/ap-diagnostics
 	dosbin "${OUT}"/ap-flags
@@ -90,12 +91,14 @@ src_test() {
 
 pkg_preinst() {
 	enewuser ap-api-server
+	enewuser ap-csi
 	enewuser ap-diagnostics
 	enewuser ap-flags
 	enewuser ap-hal
 	enewuser ap-monlog
 	enewuser ap-pipe-reader
 	enewgroup ap-api-server
+	enewgroup ap-csi
 	enewgroup ap-diagnostics
 	enewgroup ap-flags
 	enewgroup ap-hal
