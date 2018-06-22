@@ -16,8 +16,3 @@ RDEPEND="
 	net-misc/radvd"
 
 S=${WORKDIR}
-
-src_install() {
-	insinto /etc/init
-	doins "${FILESDIR}"/etc/init/*
-}
