@@ -4,8 +4,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT="39d77f31ac9446a51716ecd75eff66ac23446e14"
-CROS_WORKON_TREE="aee6ca3cbc2e2821bc722d757def00b5c9b269bc"
+CROS_WORKON_COMMIT="827843fcd8d74b293471cd47ba0c5f91b6962dc9"
+CROS_WORKON_TREE="7903b1adf241a8045fbb04044529608b1c7de9b8"
 CROS_WORKON_PROJECT="chromeos/ap-daemons"
 CROS_WORKON_LOCALNAME="platform/ap-daemons"
 CROS_WORKON_SUBTREE="autotest"
@@ -73,6 +73,7 @@ SERVER_TESTS="
 	+tests_jetstream_GuestNetworkAfterApReboot
 	+tests_jetstream_GuestNetworkDeviceBoost
 	+tests_jetstream_GuestNetworking
+	+tests_jetstream_GuestNetworkingViaCloud
 	+tests_jetstream_GuestNetworkIsolation
 	+tests_jetstream_GuestNetworkSharedStations
 	+tests_jetstream_GuestNetworkWithWanConnections
