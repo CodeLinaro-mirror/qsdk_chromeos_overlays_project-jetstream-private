@@ -4,7 +4,7 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT="97f5c5b50fc56bfb264ceff025b1e89510d05da5"
+CROS_WORKON_COMMIT="62dba809b3dbc107917c95d312f39a029b1ddbe6"
 CROS_WORKON_TREE="4f9b3fa598087c58c1269b10e171df789a5d0d57"
 CROS_WORKON_PROJECT="chromeos/ap-daemons"
 CROS_WORKON_LOCALNAME="platform/ap-daemons"
@@ -66,6 +66,7 @@ SERVER_TESTS="
 	+tests_jetstream_DhcpNaming
 	+tests_jetstream_DnsQueriesToUpstreamServer
 	+tests_jetstream_EthernetStressPlug
+	+tests_jetstream_GattacaViaCloud
 	+tests_jetstream_Groobe
 	+tests_jetstream_GroobeInteroperability
 	+tests_jetstream_GroupVoobe
