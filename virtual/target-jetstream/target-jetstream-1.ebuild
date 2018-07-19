@@ -14,6 +14,7 @@ IUSE="actions"
 RDEPEND="
 	app-shells/bash
 	chromeos-base/chromeos-ap
+	chromeos-base/gdisp
 	actions? ( chromeos-base/actions )
 	net-proxy/squid
 "
