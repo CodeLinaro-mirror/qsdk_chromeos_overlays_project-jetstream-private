@@ -9,7 +9,7 @@ inherit eutils toolchain-funcs multilib udev
 DESCRIPTION="Central Regulatory Domain Agent for wireless networks."
 HOMEPAGE="http://wireless.kernel.org/en/developers/Regulatory"
 SRC_URI="http://wireless.kernel.org/download/crda/${P}.tar.gz"
-LICENSE="as-is"
+LICENSE="ISC"
 SLOT="0"
 
 KEYWORDS="*"
