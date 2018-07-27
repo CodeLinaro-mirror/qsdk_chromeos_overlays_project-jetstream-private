@@ -77,6 +77,7 @@ SERVER_TESTS="
 	+tests_jetstream_GuestNetworkSharedStations
 	+tests_jetstream_GuestNetworkWithWanConnections
 	+tests_jetstream_Insights
+	+tests_jetstream_Ipv6ViaCloud
 	+tests_jetstream_LedBrightness
 	+tests_jetstream_MdnsNaming
 	+tests_jetstream_Mesh
