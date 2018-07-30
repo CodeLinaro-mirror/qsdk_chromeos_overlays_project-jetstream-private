@@ -9,22 +9,26 @@ CROS_WORKON_LOCALNAME=(
 	"platform/ap"
 	"platform/ap/wireless"
 	"platform/ap-daemons"
+	"partner_private/qca-hal"
 )
 CROS_WORKON_PROJECT=(
 	"chromiumos/platform2"
 	"chromeos/ap"
 	"chromeos/ap/wireless"
 	"chromeos/ap-daemons"
+	"chromeos/vendor/qca-hal"
 )
 CROS_WORKON_DESTDIR=(
 	"${S}/platform2"
 	"${S}/platform/ap"
 	"${S}/platform/ap/wireless"
 	"${S}/platform/ap-daemons"
+	"${S}/partner_private/qca-hal"
 )
 # TODO(crbug.com/809389): Avoid directly including headers from other packages.
 CROS_WORKON_SUBTREE=(
 	"common-mk buffet"
+	""
 	""
 	""
 	""
@@ -60,9 +64,13 @@ DEPEND="
 	"
 
 src_unpack() {
-	local s="${S}"
+	s="${S}"
 	platform_src_unpack
 	S="${s}/platform/ap"
+}
+
+src_prepare() {
+	cp "${s}/partner_private/qca-hal/hal" "${s}/platform/ap/" -r
 }
 
 src_install() {
