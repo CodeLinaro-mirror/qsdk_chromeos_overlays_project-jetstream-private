@@ -301,6 +301,9 @@ src_configure() {
 		Kconfig_style_config SMARTCARD n
 	fi
 
+	# Enabling 11v
+	Kconfig_style_config WNM
+
 	# Enable mitigation against certain attacks against TKIP
 	Kconfig_style_config DELAYED_MIC_ERROR_REPORT
 
