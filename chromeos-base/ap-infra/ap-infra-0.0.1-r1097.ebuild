@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("fc160427adb26f611c444f0b510a93ca9602aa2e" "dc6d5eec00f4268e9f41b35bd96253cfee476a38" "9a7cf90299a9de884994161cc33812d9ca907cf1" "442595c98b3f17a9512a9ca2f0d2010527c1708d")
-CROS_WORKON_TREE=("f76158d0e16c8033308464a79a91fc0165d07fc8" "c47ce17035d4c2a68c232d10aaa4bd0e6456e2e9" "1e6cccd292af01532cb61289bb3704c1d710e07a" "44c2745e7e70b63fac8f9d3e8791b23125bc2ee3" "1bc9a96a19c14d63cf563f4404479e0f24c3cc12")
+CROS_WORKON_COMMIT=("798b834e9efa6122107a76d8304a68973ab1941e" "bd4a24dc8940c2156dec0af2f0936a63fddde1dd" "9a7cf90299a9de884994161cc33812d9ca907cf1" "367ee535d89ff33112d463852dbcd7ba0e7335a2")
+CROS_WORKON_TREE=("f76158d0e16c8033308464a79a91fc0165d07fc8" "c47ce17035d4c2a68c232d10aaa4bd0e6456e2e9" "9be7f604a86556c34c8ea19d0c7d6321b4d82023" "44c2745e7e70b63fac8f9d3e8791b23125bc2ee3" "e12739489fb927d3e61bbb617cec1f9d75afada9")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -69,6 +69,7 @@ src_unpack() {
 
 src_install() {
 	dosbin "${OUT}"/ap-api-server
+	dosbin "${OUT}"/ap-csi
 	dosbin "${OUT}"/ap-attestation-client
 	dosbin "${OUT}"/ap-diagnostics
 	dosbin "${OUT}"/ap-flags
@@ -92,12 +93,14 @@ src_test() {
 
 pkg_preinst() {
 	enewuser ap-api-server
+	enewuser ap-csi
 	enewuser ap-diagnostics
 	enewuser ap-flags
 	enewuser ap-hal
 	enewuser ap-monlog
 	enewuser ap-pipe-reader
 	enewgroup ap-api-server
+	enewgroup ap-csi
 	enewgroup ap-diagnostics
 	enewgroup ap-flags
 	enewgroup ap-hal
