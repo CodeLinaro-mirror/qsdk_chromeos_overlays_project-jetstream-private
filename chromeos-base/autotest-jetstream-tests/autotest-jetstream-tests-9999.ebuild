@@ -49,6 +49,7 @@ CLIENT_TESTS="
 SERVER_TESTS="
 	+tests_jetstream_AutoUpdate
 	+tests_jetstream_BlockSingleStation
+	+tests_jetstream_BlockStationViaCloud
 	+tests_jetstream_BlockStationWithPppoe
 	+tests_jetstream_BlockTwoStations
 	+tests_jetstream_BlockWiredClient
