@@ -11,10 +11,11 @@ HOMEPAGE="http://dev.chromium.org/"
 LICENSE="BSD-Google"
 SLOT="0"
 KEYWORDS="*"
-IUSE=""
+IUSE="wifi_testbed_ap"
 
 RDEPEND="
 	app-admin/sysstat
+	!wifi_testbed_ap? ( chromeos-base/ap-daemons )
 	chromeos-base/nlcli
 	chromeos-base/spi-server
 	net-dns/bind-tools
@@ -34,8 +35,24 @@ src_install() {
 
         # Install udev and dhclient tools to manage USB test interfaces.
 	udev_dorules "${FILESDIR}"/test/lib/udev/rules.d/*
-	exeinto /lib/udev
+	exeinto "$(get_udevdir)"
 	doexe "${FILESDIR}"/test/lib/udev/*
 	insinto /etc
 	doins "${FILESDIR}"/test/etc/dhclient_usb_test_interface.conf
+
+	# gale-test-interfaces: relies on shell constants from packages not
+	#   used on testbed images (ap-daemons)
+	# usb-test-interfaces: overrides shill behavior for USB ethernet for
+	#   jestream-specific reasons
+	if use wifi_testbed_ap; then
+		local i
+		for i in \
+			configure_gale_test_interface.sh \
+			configure_usb_test_interface.sh \
+			rules.d/05-gale-test-interfaces.rules \
+			rules.d/10-network-usb-test-interfaces.rules
+		do
+			rm "${D}/$(get_udevdir)/${i}" || die
+		done
+	fi
 }
