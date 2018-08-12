@@ -63,6 +63,7 @@ src_install() {
 
 	generate_upstart_conditions "${D}/etc/init/"*
 	dosbin "${OUT}"/ap-net-monitor
+	dobin "${OUT}"/ap-net-ecm-manager
 }
 
 src_test() {
