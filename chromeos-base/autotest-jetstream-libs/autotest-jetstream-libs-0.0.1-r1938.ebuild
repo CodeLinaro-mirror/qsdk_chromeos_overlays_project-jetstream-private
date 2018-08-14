@@ -4,8 +4,8 @@
 
 EAPI=4
 
-CROS_WORKON_COMMIT=("b1be78f4f0afa1445a45dd27c66b3958d2b84caa" "150933372d8dd840d8447baf7b4245bdbc44aea9")
-CROS_WORKON_TREE=("3a3d6c1d56c8ee3bbbf0197e86be2ae893e8b23b" "51e94ab8e64cb3eb52ae6cdc0ee07dec4f2ec21b")
+CROS_WORKON_COMMIT=("789baf91bc8bde2bdbe87629a1dd990c14b64eec" "150933372d8dd840d8447baf7b4245bdbc44aea9")
+CROS_WORKON_TREE=("a7dd540a69ab8770eaaa592180ad64e44baa80fb" "51e94ab8e64cb3eb52ae6cdc0ee07dec4f2ec21b")
 CROS_WORKON_PROJECT=(
 	"chromeos/ap"
 	"chromeos/ap-daemons"
