@@ -106,6 +106,7 @@ src_compile() {
 	go_proto_files="../../ap/common/linebacker/content_labeling.proto \
 	../../ap/common/linebacker/entitlements.proto \
 	../../ap/common/ap_dns.proto \
+	../../ap/common/pfd.proto \
 	../../ap/common/storage.proto \
 	../../ap/common/runtime_state.proto \
 	../../ap/common/storage/datapol/annotations/proto/semantic_annotations.proto \
