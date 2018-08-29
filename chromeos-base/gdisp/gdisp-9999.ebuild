@@ -48,3 +48,7 @@ src_unpack() {
 src_install() {
 	dosbin "${OUT}/gdisp-broker"
 }
+
+src_test() {
+	platform_test "run" "${OUT}/gdisp_grpc_unittests"
+}
