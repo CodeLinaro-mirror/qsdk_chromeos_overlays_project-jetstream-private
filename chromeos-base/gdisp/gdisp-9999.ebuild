@@ -30,7 +30,9 @@ KEYWORDS="~*"
 IUSE="test"
 
 RDEPEND="
+	chromeos-base/libbrillo
 	chromeos-base/libchrome
+	dev-cpp/gflags
 	dev-libs/grpc
 	"
 
