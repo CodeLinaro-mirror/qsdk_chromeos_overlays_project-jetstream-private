@@ -52,6 +52,7 @@ src_install() {
 }
 
 src_test() {
+	platform_test "run" "${OUT}/gdisp_broker_internal_unittests"
 	platform_test "run" "${OUT}/gdisp_common_unittests"
 	platform_test "run" "${OUT}/gdisp_grpc_unittests"
 }
