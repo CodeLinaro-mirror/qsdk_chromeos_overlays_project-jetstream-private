@@ -88,6 +88,7 @@ USE="${USE}
   -tests_network_DefaultProfileServices
   -tests_network_VPNConnect
   -tests_platform_CompromisedStatefulPartition
+  -tests_platform_DriveFs
   -tests_platform_HwImageBoardCheck
   -tests_platform_InternalDisplay
   -tests_platform_KernelVersionByBoard
