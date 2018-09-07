@@ -17,6 +17,7 @@ RDEPEND="
 	app-shells/dash
 	chromeos-base/ap-daemons
 	chromeos-base/ap-infra
+	chromeos-base/ap-net
 	chromeos-base/ap-security
 	chromeos-base/ap-wireless
 	chromeos-base/cryptohome
