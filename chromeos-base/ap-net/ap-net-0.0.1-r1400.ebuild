@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("1445bfbf98f10f4bd36dae6a75fde64b362c9890" "fcbcfa25558ee35ef167c1fb6a86eccc78e1ab70" "d5ab28fc445e2cd65c61fa843f714095eb57de55" "9225ac7ac3e3894721cdcabf0a011055c58f419d")
-CROS_WORKON_TREE=("7c4b4867ed7cedcdb8a8e0b52359477450d4fac8" "3de725c82e0bce2a626310cdc477c22abd889556" "63bd80f3f6bddfba58b71763b8ea168f2b537c4d" "b91844cf92c9517eac45b90ce5a7f9da311cb34a" "e704226513d02e10ae8e5b2cc6d27355ffdb2fb4")
+CROS_WORKON_COMMIT=("1445bfbf98f10f4bd36dae6a75fde64b362c9890" "1a3adfe7fcce00d216aa073d8fd4710051555a6b" "d5ab28fc445e2cd65c61fa843f714095eb57de55" "9225ac7ac3e3894721cdcabf0a011055c58f419d")
+CROS_WORKON_TREE=("7c4b4867ed7cedcdb8a8e0b52359477450d4fac8" "3de725c82e0bce2a626310cdc477c22abd889556" "78f29575e79879bdb226d8f5c0e001afeb0d6631" "b91844cf92c9517eac45b90ce5a7f9da311cb34a" "e704226513d02e10ae8e5b2cc6d27355ffdb2fb4")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -44,6 +44,9 @@ IUSE="test"
 RDEPEND="
 	chromeos-base/libbrillo
 	chromeos-base/libchrome
+	chromeos-base/metrics
+	chromeos-base/shill
+	chromeos-base/webserver
 	dev-cpp/gflags
 	sys-apps/dbus
   "
