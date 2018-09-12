@@ -75,5 +75,7 @@ src_test() {
 
 pkg_preinst() {
 	enewuser ap-net-monitor
+	enewuser ap-net-acc-manager
 	enewgroup ap-net-monitor
+	enewgroup ap-net-acc-manager
 }
