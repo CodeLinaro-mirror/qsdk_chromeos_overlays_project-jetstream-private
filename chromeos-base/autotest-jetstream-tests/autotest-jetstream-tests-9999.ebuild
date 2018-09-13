@@ -62,6 +62,7 @@ SERVER_TESTS="
 	+tests_jetstream_CloudBridgeMode
 	+tests_jetstream_CloudGroobe
 	+tests_jetstream_Connect
+	+tests_jetstream_DevicePrioritization
 	+tests_jetstream_DhcpNaming
 	+tests_jetstream_DnsQueriesToUpstreamServer
 	+tests_jetstream_EthernetStressPlug
