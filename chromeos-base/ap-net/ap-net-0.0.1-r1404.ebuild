@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("95812fdebefc538a79bd84913aa15af6b2344775" "6c34c904e2d4c72c4677faefd2a69b6387e052d7" "e29f2a13f30edde856bac4f1dc5b6d9ff5494482" "3c625523668765c18749e2acd78bb7c31d76b8e1")
-CROS_WORKON_TREE=("7c4b4867ed7cedcdb8a8e0b52359477450d4fac8" "3de725c82e0bce2a626310cdc477c22abd889556" "6de2537717588f09fd1fbbfeeb3d67a1acad58c4" "aaf12395a728363a2ef7b40baeb91e171e0d5391" "965a9a63ecd3df67b316f6b7a7358b208505b7ee")
+CROS_WORKON_COMMIT=("99d4e8a12035ebc9682f32b941451b5f5cbd4eb5" "6c34c904e2d4c72c4677faefd2a69b6387e052d7" "e29f2a13f30edde856bac4f1dc5b6d9ff5494482" "838fdeb4d0fe3a16585d6263070acd14567c7539")
+CROS_WORKON_TREE=("7c4b4867ed7cedcdb8a8e0b52359477450d4fac8" "3de725c82e0bce2a626310cdc477c22abd889556" "6de2537717588f09fd1fbbfeeb3d67a1acad58c4" "aaf12395a728363a2ef7b40baeb91e171e0d5391" "5596b87756e125b9e3d8276c0be67b3d1d4ba1c9")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -77,5 +77,7 @@ src_test() {
 
 pkg_preinst() {
 	enewuser ap-net-monitor
+	enewuser ap-net-acc-manager
 	enewgroup ap-net-monitor
+	enewgroup ap-net-acc-manager
 }
