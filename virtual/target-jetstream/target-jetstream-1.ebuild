@@ -17,4 +17,6 @@ RDEPEND="
 	chromeos-base/gdisp
 	actions? ( chromeos-base/actions )
 	net-proxy/squid
+	chromeos-base/nest
+
 "
