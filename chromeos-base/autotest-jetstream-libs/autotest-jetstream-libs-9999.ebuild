@@ -32,6 +32,36 @@ UNITTESTS=(
 )
 
 src_compile() {
+	protoc -I"${S}" -I"${S}"/platform/ap/common \
+		"${S}"/platform/ap/common/storage/datapol/annotations/proto/retention_annotations.proto \
+		--python_out="${T}"
+	protoc -I"${S}" -I"${S}"/platform/ap/common \
+		"${S}"/platform/ap/common/storage/datapol/annotations/proto/semantic_annotations.proto \
+		--python_out="${T}"
+	protoc -I"${S}" -I"${S}"/platform/ap/common \
+		"${S}"/platform/ap/common/storage/datapol/annotations/proto/st_annotations_example.proto \
+		--python_out="${T}"
+	protoc -I"${S}" -I"${S}"/platform/ap/common/vorlon-message \
+		-I"${S}"/platform/ap/common \
+		"${S}"/platform/ap/common/vorlon-message/family_hub.proto \
+		"${S}"/platform/ap/common/vorlon-message/hue_bridge.proto \
+		"${S}"/platform/ap/common/vorlon-message/hybrid_device_message.proto \
+		"${S}"/platform/ap/common/vorlon-message/infra.proto \
+		"${S}"/platform/ap/common/vorlon-message/network_service.proto \
+		"${S}"/platform/ap/common/vorlon-message/wifi_service.proto \
+		--python_out="${T}"
+	protoc -I"${S}" -I"${S}"/platform/ap/common/vorlon-message \
+		-I"${S}"/platform/ap/common \
+		"${S}"/platform/ap/common/vorlon-message/command.proto \
+		--python_out="${T}"
+	protoc -I"${S}" -I"${S}"/platform/ap/common/vorlon-message \
+		-I"${S}"/platform/ap/common \
+		"${S}"/platform/ap/common/vorlon-message/configuration.proto \
+		--python_out="${T}"
+	protoc -I"${S}" -I"${S}"/platform/ap/common/vorlon-message \
+		-I"${S}"/platform/ap/common \
+		"${S}"/platform/ap/common/vorlon-message/upstream_message.proto \
+		--python_out="${T}"
 	protoc --proto_path="${S}" \
 		"${S}"/platform/ap/diagnostics/diagnostic_report.proto \
 		--python_out="${T}"
@@ -48,7 +78,15 @@ src_install() {
 
 	insinto "${AUTOTEST_BASE}"/client/common_lib/cros/jetstream
 
+	touch "${T}"/platform/ap/common/storage/__init__.py
+	touch "${T}"/platform/ap/common/storage/datapol/__init__.py
+	touch "${T}"/platform/ap/common/storage/datapol/annotations/__init__.py
+	touch "${T}"/platform/ap/common/storage/datapol/annotations/proto/__init__.py
+	doins -r "${T}"/platform/ap/common/storage
+	doins -r "${T}"/platform/ap/common/vorlon_message/*.py
 	doins -r "${T}"/platform/ap/diagnostics/*.py
+	insinto "${AUTOTEST_BASE}"/client/common_lib/cros/jetstream/storage/datapol/annotations/proto
+	doins -r "${T}"/platform/ap/common/storage
 }
 
 src_test() {
