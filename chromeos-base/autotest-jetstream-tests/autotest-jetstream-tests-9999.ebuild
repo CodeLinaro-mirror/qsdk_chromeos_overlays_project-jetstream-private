@@ -56,6 +56,7 @@ SERVER_TESTS="
 	+tests_jetstream_BluetoothSanity
 	+tests_jetstream_BridgeMode
 	+tests_jetstream_ChannelChangeStress
+	+tests_jetstream_CleanCloudRouters
 	+tests_jetstream_ClientCount
 	+tests_jetstream_ClientFetchUrl
 	+tests_jetstream_ClientHistoricalUsage
