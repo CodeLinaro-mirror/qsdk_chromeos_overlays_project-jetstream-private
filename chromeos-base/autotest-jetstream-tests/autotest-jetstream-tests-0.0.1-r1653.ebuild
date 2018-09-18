@@ -4,7 +4,7 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT="654cabacff3dbd18bf89ffb1b675812f447db1ce"
+CROS_WORKON_COMMIT="e88e6e9106178ef26ebdd7378b7350f2f97095b3"
 CROS_WORKON_TREE="7440d3b1b57b88112b08ed594307d181438988bd"
 CROS_WORKON_PROJECT="chromeos/ap-daemons"
 CROS_WORKON_LOCALNAME="platform/ap-daemons"
@@ -58,6 +58,7 @@ SERVER_TESTS="
 	+tests_jetstream_BluetoothSanity
 	+tests_jetstream_BridgeMode
 	+tests_jetstream_ChannelChangeStress
+	+tests_jetstream_CleanCloudRouters
 	+tests_jetstream_ClientCount
 	+tests_jetstream_ClientFetchUrl
 	+tests_jetstream_ClientHistoricalUsage
