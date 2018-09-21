@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("13f4f32e79830c2aa492b9fb489bf940ba1009a7" "a98f4116f08b8e495fa25d7245b5cdb0b296b915")
-CROS_WORKON_TREE=("ee59354b7b29110b57802719bbeed24864a90e6a" "400542a2c02be360730ba0c2864d8ca875085673")
+CROS_WORKON_COMMIT=("a235a247676a55db075dd4161c1ca3640551b141" "581d606482bd1902724d1ccf3b02da1efe7413ae")
+CROS_WORKON_TREE=("14e49fbc855ea5646bfb82894e6960ec9a739bb2" "e97d8a7854806943f13a1f56f4db91e2e5a6072d")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -58,4 +58,5 @@ src_test() {
 	platform_test "run" "${OUT}/gdisp_common_unittests"
 	platform_test "run" "${OUT}/gdisp_grpc_unittests"
 	platform_test "run" "${OUT}/gdisp_remote_broker_manager_unittests"
+	platform_test "run" "${OUT}/gdisp-client_unittests"
 }
