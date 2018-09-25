@@ -109,6 +109,7 @@ src_compile() {
 	../../ap/common/pfd.proto \
 	../../ap/common/storage.proto \
 	../../ap/common/runtime_state.proto \
+	../../ap/common/network_runtime_state.proto \
 	../../ap/common/storage/datapol/annotations/proto/semantic_annotations.proto \
 	../../ap/common/storage/datapol/annotations/proto/st_annotations_example.proto \
 	../../ap/common/storage/datapol/annotations/proto/retention_annotations.proto \
