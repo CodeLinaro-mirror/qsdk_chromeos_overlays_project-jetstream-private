@@ -3,8 +3,8 @@
 
 EAPI=5
 
-CROS_WORKON_COMMIT=("e22d34798c6b7bd0f010c15192d5c0f7afa2385e" "f5096df4eae8242133ce8d10db16b34cfb4f12b7" "9370056018b65d3441d6b26cd002db975a52ed94" "0c1db49fb3b8172cae0823a7e2ba78a1e6d5bd90")
-CROS_WORKON_TREE=("0a0fbef74ac40dc525a95f9339687c591f6a8534" "059a7f76cc0454c97e213622dce1337709655bb9" "b7cabc9c118723c73831cf446c3afdf6bd5e841c" "19dbed5b555a45b51e6aa298701e5773c402f7ea" "f32b44e26f11d66ae71d6567ea331ab08e6bb485")
+CROS_WORKON_COMMIT=("e5eab24e5c2cdf3f96a93f90e362e97fa4e79211" "2b4dcc2dcfbfd9e3a490619f02447e982aedc240" "9370056018b65d3441d6b26cd002db975a52ed94" "9c37081d3a6057e87aef6724e2ad505ba4ddec97")
+CROS_WORKON_TREE=("0a0fbef74ac40dc525a95f9339687c591f6a8534" "059a7f76cc0454c97e213622dce1337709655bb9" "468054d29a6afcb338ac337cbe1110363835ef1b" "19dbed5b555a45b51e6aa298701e5773c402f7ea" "fac31f37f78b81a34f72f610ad4a6a4dd5cbefc5")
 CROS_WORKON_INCREMENTAL_BUILD=1
 CROS_WORKON_LOCALNAME=(
 	"platform2"
@@ -65,7 +65,7 @@ src_install() {
 
 	generate_upstart_conditions "${D}/etc/init/"*
 	dosbin "${OUT}"/ap-net-monitor
-	dobin "${OUT}"/ap-net-ecm-manager
+	dobin "${OUT}"/ap-net-acc-manager
 }
 
 src_test() {
@@ -74,5 +74,7 @@ src_test() {
 
 pkg_preinst() {
 	enewuser ap-net-monitor
+	enewuser ap-net-acc-manager
 	enewgroup ap-net-monitor
+	enewgroup ap-net-acc-manager
 }
