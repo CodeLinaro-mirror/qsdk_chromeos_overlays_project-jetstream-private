@@ -60,6 +60,7 @@ RDEPEND="
 
 DEPEND="
 	${RDEPEND}
+	dev-cpp/eigen
 	dev-cpp/gtest
 	"
 
@@ -83,6 +84,7 @@ src_install() {
 	dosbin "${OUT}"/ap-monlog
 	dosbin "${OUT}"/ap-pipe-reader
 	dosbin "${OUT}"/hal-client
+	dosbin "${OUT}"/run_batch_preprocessing
 
 	insinto /etc/
 	doins -r "${S}"/rootfs_overlay/cros/etc/*
